@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension
+	type="plugin"
+	version="2.5"
+	group="system"
+	method="upgrade">
+	<name>plg_system_pixcookiesrestrict</name>
+ 	<creationDate>2012-05-30</creationDate>
+	<version>1.0.10</version>
+	<description>PixCookiesRestrict plugin prevents cookies being placed or saved on the visitors device</description>
+	<author>Pixpro Labs</author>
+    <copyright>Copyright (C) 2013 - PixPro Stockholm AB. All rights reserved.</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<authorEmail>labs@pixpro.net</authorEmail>
+	<authorUrl>http://labs.pixpro.net</authorUrl>
+
+	<files>
+		<filename plugin="pixcookiesrestrict">pixcookiesrestrict.php</filename>
+		<filename>pixcookiesrestrict.script.php</filename>
+		<filename>index.html</filename>
+		<folder>fields</folder>
+	</files>
+
+	<languages>
+		<language tag="en-GB">language/en-GB/en-GB.plg_system_pixcookiesrestrict.ini</language>
+		<language tag="en-GB">language/en-GB/en-GB.plg_system_pixcookiesrestrict.sys.ini</language>
+	</languages>
+
+	<config>
+		<fields name="params" addfieldpath="/plugins/system/pixcookiesrestrict/fields">
+			<fieldset name="basic">
+		    	<field
+					name="instruction"
+					type="instruction"
+
+					label="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_INSTRUCTION_LABEL"
+					description="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_INSTRUCTION_DESC"
+					text="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_INSTRUCTION_TEXT"
+				/>
+				<field
+					name="days_to_keep_the_cookie"
+					type="text"
+					default="365"
+					label="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_DAYS_TO_KEEP_COOKIE_LABEL"
+					description="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_DAYS_TO_KEEP_COOKIE_DESC"
+				/>
+					
+				<field
+					name="is_cookies_delete_js"
+					type="radio"
+					default="1"
+					label="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_IS_COOKIES_DELETE_JS_LABEL"
+					description="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_IS_COOKIES_DELETE_JS_DESC">
+					<option
+						value="0">PLG_SYSTEM_PIXCOOKIESRESTRICT_DISABLED</option>
+					<option
+						value="1">PLG_SYSTEM_PIXCOOKIESRESTRICT_ENABLED</option>
+				</field>
+			</fieldset>
+			<fieldset name="advanced">
+				<field
+					name="is_exclude_admin_cookie"
+					type="radio"
+					default="1"
+					label="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_IS_EXCLUDE_ADMIN_COOKIE_LABEL"
+					description="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_IS_EXCLUDE_ADMIN_COOKIE_DESC">
+					<option
+						value="0">JNO</option>
+					<option
+						value="1">JYES</option>
+				</field>
+			</fieldset>
+		</fields>
+	</config>
+
+	<scriptfile>pixcookiesrestrict.script.php</scriptfile>
+
+	<updateservers>
+		<server type="extension" priority="1" name="PixCookiesRestrict plugin update site">http://labs.pixpro.net/updates/plugins/plg_system_pixcookiesrestrict_update.xml</server>
+    </updateservers>
+</extension>
