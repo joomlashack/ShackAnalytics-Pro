@@ -6,7 +6,7 @@
 	method="upgrade">
 	<name>plg_system_pixcookiesrestrict</name>
  	<creationDate>2012-05-30</creationDate>
-	<version>1.0.10</version>
+	<version>1.0.11</version>
 	<description>PixCookiesRestrict plugin prevents cookies being placed or saved on the visitors device</description>
 	<author>Pixpro Labs</author>
     <copyright>Copyright (C) 2013 - PixPro Stockholm AB. All rights reserved.</copyright>
@@ -75,7 +75,4 @@
 
 	<scriptfile>pixcookiesrestrict.script.php</scriptfile>
 
-	<updateservers>
-		<server type="extension" priority="1" name="PixCookiesRestrict plugin update site">http://labs.pixpro.net/updates/plugins/plg_system_pixcookiesrestrict_update.xml</server>
-    </updateservers>
 </extension>
