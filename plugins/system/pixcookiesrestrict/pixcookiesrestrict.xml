@@ -6,7 +6,7 @@
 	method="upgrade">
 	<name>plg_system_pixcookiesrestrict</name>
  	<creationDate>2012-05-30</creationDate>
-	<version>1.0.11</version>
+	<version>1.0.12</version>
 	<description>PixCookiesRestrict plugin prevents cookies being placed or saved on the visitors device</description>
 	<author>Pixpro Labs</author>
     <copyright>Copyright (C) 2013 - PixPro Stockholm AB. All rights reserved.</copyright>
@@ -56,6 +56,16 @@
 					<option
 						value="1">PLG_SYSTEM_PIXCOOKIESRESTRICT_ENABLED</option>
 				</field>
+				<field
+					name="scripts"
+					type="textarea"
+					default=""
+					label="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_SCRIPTS_LABEL"
+					description="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_SCRIPTS_DESC"
+					rows="10"
+					cols="5"
+					filter="raw"
+				/>
 			</fieldset>
 			<fieldset name="advanced">
 				<field

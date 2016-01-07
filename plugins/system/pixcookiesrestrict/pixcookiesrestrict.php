@@ -52,6 +52,14 @@ class plgSystemPixCookiesRestrict extends JPlugin
 			}
 			$this->addScripts();
 		}
+		else
+		{
+			$scripts = $this->params->get( 'scripts', '' );
+			if( $scripts != '' )
+			{
+				JFactory::getDocument()->addScriptDeclaration( $scripts );
+			}
+		}
 	}
 
 	public function onAfterRender()
