@@ -27,11 +27,6 @@
 			option_on="Yes"
 			option_off="Yes"
 		/>
-		<field
-			name="image"
-			type="text"
-			label="url"
-		/>
        <field name="created_by" type="createdby" default="" 
             label="COM_PIXANALYTIC_FORM_LBL_TAG_CREATED_BY"
             description="COM_PIXANALYTIC_FORM_DESC_TAG_CREATED_BY"  /> 

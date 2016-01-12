@@ -87,6 +87,25 @@ class plgSystemPixanalytic extends JPlugin
 			$out = $this->str_lreplace( '</head>', $script.'</head>', $out );
 			JResponse::setBody( $out );
 		}
+		$input = JFactory::getApplication()->input;
+		if( $input->get( 'option', '' ) == 'com_content' && $this->isCookiesAllowed() )
+		{
+			$id = (int)$input->getInt( 'id', 0 );
+			$db = JFactory::getDbo();
+			$query = $db->getQuery( true );
+			$query->select( 'tbl.*' )
+				->from( '#__pixanalytic_content pc' )
+				->innerJoin( '#__pixanalytic_tags tbl ON tbl.pixanalytic_tag_id = pc.pixanalytic_tag_id' )
+				->where( 'pc.pixanalytic_content_id = '.(int)$id );
+			$data = $db->setQuery( $query )->loadObject();
+			if( $data )
+			{
+				$body = JFactory::getApplication()->getBody();
+				$body = str_ireplace( '</body>', $data->script.'</body>', $body );
+				JFactory::getApplication()->setBody( $body );
+			}
+		}
+		
 	}
 
 	private function str_lreplace($search, $replace, $subject)
