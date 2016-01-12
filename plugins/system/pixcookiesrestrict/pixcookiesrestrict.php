@@ -52,14 +52,7 @@ class plgSystemPixCookiesRestrict extends JPlugin
 			}
 			$this->addScripts();
 		}
-		else
-		{
-			$scripts = $this->params->get( 'scripts', '' );
-			if( $scripts != '' )
-			{
-				JFactory::getDocument()->addScriptDeclaration( $scripts );
-			}
-		}
+		
 	}
 
 	public function onAfterRender()
@@ -136,6 +129,16 @@ class plgSystemPixCookiesRestrict extends JPlugin
 						}
 					}
 				}
+			}
+		}
+		else
+		{
+			$scripts = $this->params->get( 'scripts', '' );
+			if( $scripts != '' )
+			{
+				$body = JFactory::getApplication()->getBody();
+				$body = str_ireplace( '</body>', $scripts.'</body>', $body );
+				JFactory::getApplication()->setBody( $body );
 			}
 		}
 	}
