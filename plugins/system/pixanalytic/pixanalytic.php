@@ -96,7 +96,8 @@ class plgSystemPixanalytic extends JPlugin
 			$query->select( 'tbl.*' )
 				->from( '#__pixanalytic_content pc' )
 				->innerJoin( '#__pixanalytic_tags tbl ON tbl.pixanalytic_tag_id = pc.pixanalytic_tag_id' )
-				->where( 'pc.pixanalytic_content_id = '.(int)$id );
+				->where( 'pc.pixanalytic_content_id = '.(int)$id )
+				->where( 'tbl.state = 1' );
 			$data = $db->setQuery( $query )->loadObject();
 			if( $data )
 			{
