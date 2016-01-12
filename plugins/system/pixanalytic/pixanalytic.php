@@ -104,9 +104,28 @@ class plgSystemPixanalytic extends JPlugin
 				$body = JFactory::getApplication()->getBody();
 				$body = str_ireplace( '</body>', $data->script.'</body>', $body );
 				JFactory::getApplication()->setBody( $body );
+				return;
+			}
+			else
+			{
+				$comp_params = JComponentHelper::getParams( 'com_pixanalytic' );
+				$id = (int)$comp_params->get( 'default_id', 0 );
+				if( $id != 0 )
+				{
+					$query->clear( 'where' )
+						->where( 'pc.pixanalytic_content_id = '.(int)$id )
+						->where( 'tbl.state = 1' );
+					$data = $db->setQuery( $query )->loadObject();
+					if( $data )
+					{
+						$body = JFactory::getApplication()->getBody();
+						$body = str_ireplace( '</body>', $data->script.'</body>', $body );
+						JFactory::getApplication()->setBody( $body );
+						return;
+					}
+				}
 			}
 		}
-		
 	}
 
 	private function str_lreplace($search, $replace, $subject)
