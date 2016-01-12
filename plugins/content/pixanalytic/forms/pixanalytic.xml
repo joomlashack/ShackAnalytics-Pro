@@ -5,6 +5,11 @@
 			label="PLG_CONTENT_PIXANALYTIC_SLIDER_LABEL"
 		>
 			<field
+				name="instruction"
+				type="note"
+				description="PLG_CONTENT_PIXANALYTIC_INSTRUCTION_DESC"
+			/>
+			<field
 				name="tracking_id"
 				type="sql"
 				label="PLG_CONTENT_PIXANALYTIC_FIELD_TRACKING_ID_LABEL"
@@ -15,6 +20,7 @@
 			>
 				<option value="0">Select default item</option>
 			</field>
+			
 		</fieldset>
 	</fields>
 </form>
