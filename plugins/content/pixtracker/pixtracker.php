@@ -39,25 +39,31 @@ class PlgContentPixTracker extends JPlugin
 		{
 			return true;
 		}
-		
 		JForm::addFormPath( __DIR__.'/forms' );
 		$form->loadFile( 'pixtracker', false );
 		return true;
 	}
 	
-	public function onContentPrepareData( $context, $data )
+	public function onContentPrepareData( $context, &$data )
 	{
 		if( !in_array( $context, $this->getContextNames() ) )
 		{
 			return true;
 		}
-		//print_r( $data ); die();
-		$item = $this->getItem( $data->id );
+		$was_array = false;
+		if( is_array( $data ) )
+		{
+			$data = new JObject( $data );
+			$was_array = true;
+		}
+		$item = $this->getItem( $data->id, $context );
 		if( $item )
 		{
 			$data->pixtracker = array();
 			$data->pixtracker['tracking_id'] = $item->pixtracker_tag_id;
 		}
+		if( $was_array )
+			$data = $data->getProperties();
 		return true;
 	}
 	
@@ -73,19 +79,22 @@ class PlgContentPixTracker extends JPlugin
 		$db = JFactory::getDbo();
 		$query = $db->getQuery( true );
 		
-		if( !$this->getItem( $article->id ) )
+		if( !$this->getItem( $article->id, $context ) )
 		{
 			$query->insert( '#__pixtracker_content' );
-			$query->set( 'pixtracker_content_id = '.(int)$article->id );
+			foreach( $this->getContextNames() as $key => $row )
+				if( $context == $row )
+					$query->set( $key.' = '.(int)$article->id );
 		}
 		else
 		{
 			$query->update( '#__pixtracker_content' );
-			$query->where( 'pixtracker_content_id = '.(int)$article->id );
+			foreach( $this->getContextNames() as $key => $row )
+				if( $context == $row )
+					$query->where( $key.' = '.(int)$article->id );
 		}
 		
 		$query->set( 'pixtracker_tag_id = '.(int)$data['pixtracker']['tracking_id'] );
-		//print_r( (string)$query ); die();
 		if( !$db->setQuery( $query )->execute() )
 		{
 			//print_r( $db->getErrorMsg() ); die();
@@ -93,18 +102,21 @@ class PlgContentPixTracker extends JPlugin
 		
 	}
 	
-	protected function getItem( $id )
+	protected function getItem( $id, $context )
 	{
 		$db = JFactory::getDbo();
 		$query = $db->getQuery( true );
 		$query->select( 'tbl.*' )
-			->from( '#__pixtracker_content AS tbl' )
-			->where( 'pixtracker_content_id = '.(int)$id );
+			->from( '#__pixtracker_content AS tbl' );
+		
+		foreach( $this->getContextNames() as $key => $row )
+			if( $context == $row )
+				$query->where( $key.' = '.(int)$id );
 		return $db->setQuery( $query )->loadObject();
 	}
 	
 	protected function getContextNames()
 	{
-		return array( 'com_content.article' );
+		return array( 'content_id' => 'com_content.article', 'menu_id' => 'com_menus.item' );
 	}
 }
