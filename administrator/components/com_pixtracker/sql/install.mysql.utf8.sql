@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `jos_pixtracker_content` (
+CREATE TABLE IF NOT EXISTS `#__pixtracker_content` (
   `pixtracker_content_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
   `pixtracker_tag_id` int(11) NOT NULL,
   `content_id` int(11) unsigned DEFAULT NULL,
@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS `jos_pixtracker_content` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 
-CREATE TABLE IF NOT EXISTS `jos_pixtracker_tags` (
+CREATE TABLE IF NOT EXISTS `#__pixtracker_tags` (
   `pixtracker_tag_id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
   `ordering` int(11) NOT NULL,

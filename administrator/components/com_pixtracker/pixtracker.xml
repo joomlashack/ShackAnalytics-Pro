@@ -24,8 +24,14 @@
 			<file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
 		</sql>
 	</uninstall>
+	<update> <!-- Runs on update -->
+		<schemas>
+			<schemapath type="mysql">sql/updates/mysql</schemapath>
+		</schemas>
+	</update>
 	
 	<administration>
+		<menu>COM_PIXTRACKER</menu>
 		<files>
 			<filename>access.xml</filename>
 			<filename>config.xml</filename>
@@ -33,7 +39,7 @@
 			<filename>index.html</filename>
 			<filename>pixtracker.php</filename>
 			<folder>controllers</folder>
-			<folder>languages</folder>
+			<folder>language</folder>
 			<folder>assets</folder>
 			<folder>helpers</folder>
 			<folder>models</folder>
@@ -41,7 +47,7 @@
 			<folder>tables</folder>
 			<folder>views</folder>
 		</files>
-		<languages folder="languages">    
+		<languages folder="language">    
 			<language tag="en-GB">en-GB/en-GB.com_pixtracker.ini</language>
 			<language tag="en-GB">en-GB/en-GB.com_pixtracker.sys.ini</language>
 		</languages>
