@@ -35,7 +35,7 @@ class PlgContentPixTracker extends JPlugin
 		}
 		$name = $form->getName();
 		
-		if( !in_array( $name, $this->getContextNames() ) )
+		if( !in_array( $name, $this->getContextNames() ) || !JComponentHelper::getComponent( 'com_pixtracker', true )->enabled )
 		{
 			return true;
 		}
@@ -46,7 +46,7 @@ class PlgContentPixTracker extends JPlugin
 	
 	public function onContentPrepareData( $context, &$data )
 	{
-		if( !in_array( $context, $this->getContextNames() ) )
+		if( !in_array( $context, $this->getContextNames() ) || !JComponentHelper::getComponent( 'com_pixtracker', true )->enabled )
 		{
 			return true;
 		}
@@ -69,7 +69,7 @@ class PlgContentPixTracker extends JPlugin
 	
 	public function onContentAfterSave( $context, $article, $isNew )
 	{
-		if( !in_array( $context, $this->getContextNames() ) )
+		if( !in_array( $context, $this->getContextNames() ) || !JComponentHelper::getComponent( 'com_pixtracker', true )->enabled )
 		{
 			return true;
 		}
