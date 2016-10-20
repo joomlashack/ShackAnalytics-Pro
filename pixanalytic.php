@@ -87,6 +87,79 @@ class plgSystemPixanalytic extends JPlugin
 			$out = $this->str_lreplace( '</head>', $script.'</head>', $out );
 			JResponse::setBody( $out );
 		}
+		
+		if( $this->isCookiesAllowed() && JComponentHelper::getComponent( 'com_pixtracker', true )->enabled )
+		{
+			$ids = array();
+			$db = JFactory::getDbo();
+			$query = $db->getQuery( true );
+			$input = JFactory::getApplication()->input;
+			
+			switch( $input->get( 'option', '' ) )
+			{
+				case 'com_content':
+					$id = (int)$input->getInt( 'id', 0 );
+					$query->select( 'tbl.pixtracker_tag_id' )
+						->from( '#__pixtracker_content tbl' )
+						->where( 'tbl.content_id = '.(int)$id );
+					$data = $db->setQuery( $query )->loadResult();
+					if( $data )
+						$ids[] = $data;
+					break;
+			}
+			
+			
+			$id = $app->getMenu()->getActive()->id;
+			$query->clear();
+			$query->select( 'tbl.pixtracker_tag_id' )
+				->from( '#__pixtracker_content tbl' )
+				->where( 'tbl.menu_id = '.(int)$id );
+			$data = $db->setQuery( $query )->loadResult();
+			if( $data )
+				$ids[] = $data;
+			
+			if( count($ids) > 0 )
+			{
+				$str = 'tbl.pixtracker_tag_id = '.implode(' OR tbl.pixtracker_tag_id = ', $ids );
+				$query->clear();
+				$query->select( 'tbl.script' )
+					->from( '#__pixtracker_tags tbl' )
+					->where( $str )
+					->andWhere( 'tbl.state = 1' );
+				
+				$data = $db->setQuery( $query )->loadColumn();
+				
+				if( $data )
+				{
+					$body = JFactory::getApplication()->getBody();
+					$body = str_ireplace( '</body>', implode( PHP_EOL, $data ).'</body>', $body );
+					JFactory::getApplication()->setBody( $body );
+					return;
+				}
+
+			}
+			else
+			{
+				$comp_params = JComponentHelper::getParams( 'com_pixtracker' );
+				$id = (int)$comp_params->get( 'default_id', 0 );
+				if( $id != 0 )
+				{
+					$query->clear();
+					$query->select( 'tbl.*' )
+						->from( '#__pixtracker_tags tbl' )
+						->where( 'tbl.pixtracker_tag_id = '.(int)$id )
+						->where( 'tbl.state = 1' );
+					$data = $db->setQuery( $query )->loadObject();
+					if( $data )
+					{
+						$body = JFactory::getApplication()->getBody();
+						$body = str_ireplace( '</body>', $data->script.'</body>', $body );
+						JFactory::getApplication()->setBody( $body );
+						return;
+					}
+				}
+			}
+		}
 	}
 
 	private function str_lreplace($search, $replace, $subject)
