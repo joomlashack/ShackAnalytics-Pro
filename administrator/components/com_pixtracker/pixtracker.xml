@@ -5,13 +5,13 @@
 	method="upgrade"
 >
 	<name>com_pixtracker</name>
-	<creationDate>2016-01-11</creationDate>
-	<copyright>Copyright (C) Johan Sundell 2016.  Alla rättigheter förbehållna.</copyright>
-	<license>GNU General Public License version 2 eller senare; se LICENSE.txt</license>
+	<creationDate>Sep 2016</creationDate>
+	<copyright>Copyright (C) 2016 Johan Sundell. All rights reserved.</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
 	<author>Johan Sundell</author>
 	<authorEmail>johan@pixpro.net</authorEmail>
 	<authorUrl>http://www.pixpro.net</authorUrl>
-	<version>0.0.1</version>
+	<version>1.0.0</version>
 	<description>TODO</description>
 	
 	<install> <!-- Runs on install -->
