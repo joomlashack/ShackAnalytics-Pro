@@ -10,6 +10,20 @@ defined('_JEXEC') or die;
  */
 class PixTrackerHelper
 {
+	public static function isEnabled( $folder, $element )
+	{
+		$db = JFactory::getDbo();
+		$query = $db->getQuery( true );
+		$query->select( 'enabled' )
+		->from( '#__extensions' )
+		->where( 'folder = '.$db->q( $folder ) )
+		->where( 'element = '.$db->q( $element ) );
+		$db->setQuery( $query );
+		//echo (string)$query; die();
+		$result = (boolean) $db->loadResult();
+		return $result;
+	}
+	
 	/**
 	 * Configure the Linkbar.
 	 *

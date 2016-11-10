@@ -17,6 +17,10 @@ class PixTrackerViewTags extends JViewLegacy
 	protected $pagination;
 
 	protected $state;
+	
+	protected $content_plugin;
+	
+	protected $system_plugin;
 
 	/**
 	 * Display the view
@@ -32,6 +36,8 @@ class PixTrackerViewTags extends JViewLegacy
 		$this->state = $this->get('State');
 		$this->items = $this->get('Items');
 		$this->pagination = $this->get('Pagination');
+		$this->content_plugin = PixTrackerHelper::isEnabled( 'content', 'pixtracker' );
+		$this->system_plugin = PixTrackerHelper::isEnabled( 'system', 'pixanalytic' );
 
 		// Check for errors.
 		if (count($errors = $this->get('Errors')))

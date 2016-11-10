@@ -69,6 +69,14 @@ if (!empty($this->extra_sidebar))
 		<div id="j-main-container">
 			<?php endif; ?>
 
+			<div>
+				<?php if( !$this->content_plugin ) : ?>
+				<div><?php echo JText::_( 'COM_PIXTRACKER_CONTENT_PLUGIN_ERROR' ); ?></div>
+				<?php endif;?>
+				<?php if( !$this->system_plugin ) : ?>
+				<div><?php echo JText::_( 'COM_PIXTRACKER_SYSTEM_PLUGIN_ERROR' ); ?></div>
+				<?php endif; ?>
+			</div>
 			<div id="filter-bar" class="btn-toolbar">
 				<div class="filter-search btn-group pull-left">
 					<label for="filter_search"
@@ -222,3 +230,4 @@ if (!empty($this->extra_sidebar))
 			<?php echo JHtml::_('form.token'); ?>
 		</div>
 </form>
+
