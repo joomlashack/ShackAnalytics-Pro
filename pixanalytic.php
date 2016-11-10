@@ -118,6 +118,11 @@ class plgSystemPixanalytic extends JPlugin
 			if( $data )
 				$ids[] = $data;
 			
+			$comp_params = JComponentHelper::getParams( 'com_pixtracker' );
+			$id = (int)$comp_params->get( 'default_id', 0 );
+			if( $id != 0 )
+				$ids[] = $id;
+			
 			if( count($ids) > 0 )
 			{
 				$str = 'tbl.pixtracker_tag_id = '.implode(' OR tbl.pixtracker_tag_id = ', $ids );
@@ -137,27 +142,6 @@ class plgSystemPixanalytic extends JPlugin
 					return;
 				}
 
-			}
-			else
-			{
-				$comp_params = JComponentHelper::getParams( 'com_pixtracker' );
-				$id = (int)$comp_params->get( 'default_id', 0 );
-				if( $id != 0 )
-				{
-					$query->clear();
-					$query->select( 'tbl.*' )
-						->from( '#__pixtracker_tags tbl' )
-						->where( 'tbl.pixtracker_tag_id = '.(int)$id )
-						->where( 'tbl.state = 1' );
-					$data = $db->setQuery( $query )->loadObject();
-					if( $data )
-					{
-						$body = JFactory::getApplication()->getBody();
-						$body = str_ireplace( '</body>', $data->script.'</body>', $body );
-						JFactory::getApplication()->setBody( $body );
-						return;
-					}
-				}
 			}
 		}
 	}
