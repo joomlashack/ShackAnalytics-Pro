@@ -33,6 +33,17 @@
 			default="" 
 			label="COM_PIXTRACKER_FORM_LBL_TAG_CREATED_BY"
 			description="COM_PIXTRACKER_FORM_DESC_TAG_CREATED_BY" 
+		/>
+		<field 
+			name="head_script" 
+			type="textarea"
+			label="COM_PIXTRACKER_FORM_LBL_TAG_HEAD_SCRIPT"
+			description="COM_PIXTRACKER_FORM_DESC_TAG_HEAD_SCRIPT" 
+			required="false" 
+			rows="20"
+			filter="raw"
+			option_on="Yes"
+			option_off="Yes" 
 		/> 
 		<field 
 			name="script" 

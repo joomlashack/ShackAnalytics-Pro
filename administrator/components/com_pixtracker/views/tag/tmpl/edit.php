@@ -68,6 +68,8 @@ $document->addStyleSheet(JPATH_ROOT . 'media/com_pixtracker/css/edit.css');
 				<?php } ?>			<div class="control-group">
 				<div class="control-label"><?php echo $this->form->getLabel('script'); ?></div>
 				<div class="controls"><?php echo $this->form->getInput('script'); ?></div>
+				<div class="control-label"><?php echo $this->form->getLabel('head_script'); ?></div>
+				<div class="controls"><?php echo $this->form->getInput('head_script'); ?></div>
 			</div>
 
 
