@@ -248,8 +248,12 @@ class plgSystemPixanalytic extends JPlugin
 
 		// If there is Universal analytics
 		$arr = explode('.', $_SERVER['HTTP_HOST']);
-		$topLevelDomain = $arr[count($arr)-2].'.'.$arr[count($arr)-1];
-
+		if ( count($arr) > 1 ) {
+			$topLevelDomain = $arr[count($arr)-2].'.'.$arr[count($arr)-1];
+		} else {
+			$topLevelDomain = $arr[0];
+		}
+		
 		// Is enchanced attribution on? Default is OFF.
 		$params->classicCookieDomain = trim($this->params->get( 'classic_cookie_domain', '' ));
 		if ($params->classicCookieDomain == '') {
