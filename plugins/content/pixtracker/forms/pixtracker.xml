@@ -5,11 +5,6 @@
 			label="PLG_CONTENT_PIXTRACKER_SLIDER_LABEL"
 		>
 			<field
-				name="instruction"
-				type="note"
-				description="PLG_CONTENT_PIXTRACKER_INSTRUCTION_DESC"
-			/>
-			<field
 				name="tracking_id"
 				type="sql"
 				label="PLG_CONTENT_PIXTRACKER_FIELD_TRACKING_ID_LABEL"

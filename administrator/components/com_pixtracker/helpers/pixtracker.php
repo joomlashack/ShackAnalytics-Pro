@@ -34,7 +34,7 @@ class PixTrackerHelper
 	public static function addSubmenu($vName = '')
 	{
 		JHtmlSidebar::addEntry(
-			JText::_('COM_PIXTRACKER_TITLE_TAGS'),
+			JText::_('COM_PIXTRACKER_LEGEND_TAGS'),
 			'index.php?option=com_pixtracker&view=tags',
 			$vName == 'tags'
 		);

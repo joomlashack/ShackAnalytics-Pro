@@ -40,19 +40,21 @@ $document->addStyleSheet(JPATH_ROOT . 'media/com_pixtracker/css/edit.css');
 	action="<?php echo JRoute::_('index.php?option=com_pixtracker&layout=edit&pixtracker_tag_id=' . (int) $this->item->pixtracker_tag_id); ?>"
 	method="post" enctype="multipart/form-data" name="adminForm" id="tag-form" class="form-validate">
 
+	<div class="form-inline form-inline-header">
+		<div class="control-group">
+			<div class="control-label"><?php echo $this->form->getLabel('name'); ?></div>
+			<div class="controls"><?php echo $this->form->getInput('name'); ?></div>
+		</div>
+	</div>
 	<div class="form-horizontal">
 		<?php echo JHtml::_('bootstrap.startTabSet', 'myTab', array('active' => 'general')); ?>
 
-		<?php echo JHtml::_('bootstrap.addTab', 'myTab', 'general', JText::_('COM_PIXTRACKER_TITLE_TAG', true)); ?>
+		<?php echo JHtml::_('bootstrap.addTab', 'myTab', 'general', JText::_('COM_PIXTRACKER_LEGEND_TAG', true)); ?>
 		<div class="row-fluid">
 			<div class="span10 form-horizontal">
 				<fieldset class="adminform">
 
 									<input type="hidden" name="jform[pixtracker_tag_id]" value="<?php echo $this->item->pixtracker_tag_id; ?>" />
-			<div class="control-group">
-				<div class="control-label"><?php echo $this->form->getLabel('name'); ?></div>
-				<div class="controls"><?php echo $this->form->getInput('name'); ?></div>
-			</div>
 				<input type="hidden" name="jform[ordering]" value="<?php echo $this->item->ordering; ?>" />
 				<input type="hidden" name="jform[state]" value="<?php echo $this->item->state; ?>" />
 				<input type="hidden" name="jform[checked_out]" value="<?php echo $this->item->checked_out; ?>" />
@@ -65,11 +67,14 @@ $document->addStyleSheet(JPATH_ROOT . 'media/com_pixtracker/css/edit.css');
 				else{ ?>
 					<input type="hidden" name="jform[created_by]" value="<?php echo $this->item->created_by; ?>" />
 
-				<?php } ?>			<div class="control-group">
-				<div class="control-label"><?php echo $this->form->getLabel('script'); ?></div>
-				<div class="controls"><?php echo $this->form->getInput('script'); ?></div>
+				<?php } ?>
+			<div class="control-group">
 				<div class="control-label"><?php echo $this->form->getLabel('head_script'); ?></div>
 				<div class="controls"><?php echo $this->form->getInput('head_script'); ?></div>
+			</div>
+			<div class="control-group">
+				<div class="control-label"><?php echo $this->form->getLabel('script'); ?></div>
+				<div class="controls"><?php echo $this->form->getInput('script'); ?></div>
 			</div>
 
 
