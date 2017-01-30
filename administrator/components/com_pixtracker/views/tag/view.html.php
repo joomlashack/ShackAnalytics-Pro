@@ -68,7 +68,11 @@ class PixTrackerViewTag extends JViewLegacy
 
 		$canDo = PixTrackerHelper::getActions();
 
-		JToolBarHelper::title(JText::_('COM_PIXTRACKER_TITLE_TAG'), 'tag.png');
+		if ($isNew) {
+			JToolBarHelper::title(JText::_('COM_PIXTRACKER_TITLE_TAG_NEW'), 'tag.png');
+		} else {
+			JToolBarHelper::title(JText::_('COM_PIXTRACKER_TITLE_TAG_EDIT'), 'tag.png');
+		}
 
 		// If not checked out, can save the item.
 		if (!$checkedOut && ($canDo->get('core.edit') || ($canDo->get('core.create'))))
