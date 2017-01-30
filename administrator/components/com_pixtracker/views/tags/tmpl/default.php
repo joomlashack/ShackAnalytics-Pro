@@ -69,14 +69,16 @@ if (!empty($this->extra_sidebar))
 		<div id="j-main-container">
 			<?php endif; ?>
 
-			<div>
-				<?php if( !$this->content_plugin ) : ?>
-				<div><?php echo JText::_( 'COM_PIXTRACKER_CONTENT_PLUGIN_ERROR' ); ?></div>
-				<?php endif;?>
-				<?php if( !$this->system_plugin ) : ?>
-				<div><?php echo JText::_( 'COM_PIXTRACKER_SYSTEM_PLUGIN_ERROR' ); ?></div>
-				<?php endif; ?>
-			</div>
+			<?php
+			if (!$this->content_plugin || !$this->system_plugin) {
+				$msg = JText::_('COM_PIXTRACKER_PLUGIN_ERROR').'<ul>';
+				$msg .= (!$this->content_plugin ? '<li>'.JText::_('COM_PIXTRACKER_PLUGIN_ERROR_CONTENT').'</li>' : '');
+				$msg .= (!$this->system_plugin ? '<li>'.JText::_('COM_PIXTRACKER_PLUGIN_ERROR_SYSTEM').'</li>' : '');
+				$msg .= '</ul>';
+				JFactory::getApplication()->enqueueMessage($msg, 'warning');
+			}
+			?>
+			
 			<div id="filter-bar" class="btn-toolbar">
 				<div class="filter-search btn-group pull-left">
 					<label for="filter_search"
