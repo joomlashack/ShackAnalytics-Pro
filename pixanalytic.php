@@ -8,9 +8,12 @@
 // no direct access
 defined('_JEXEC') or die;
 
+use Joomla\Registry\Registry;
 
 class plgSystemPixanalytic extends JPlugin
 {
+	protected static $components = array();
+	
 	public function __construct( &$subject, $config )
 	{
 		parent::__construct( $subject, $config );
@@ -22,7 +25,7 @@ class plgSystemPixanalytic extends JPlugin
 		if( $app->isAdmin() || JDEBUG )
 			return;
 		
-		if( $this->isCookiesAllowed() && JComponentHelper::getComponent( 'com_pixtracker', true )->enabled )
+		if( $this->isCookiesAllowed() && /*JComponentHelper::getComponent( 'com_pixtracker', true )->enabled*/ self::getComponent( 'com_pixtracker', true )->enabled )
 		{
 			$ids = array();
 			$db = JFactory::getDbo();
@@ -278,6 +281,113 @@ class plgSystemPixanalytic extends JPlugin
 			(!empty($_SERVER['HTTP_USER_AGENT'])? $_SERVER['HTTP_USER_AGENT']:'')
 		);
 
+	}
+	
+	protected static function getComponent($option, $strict = false)
+	{
+		if (!isset(static::$components[$option]))
+		{
+			if (static::load($option))
+			{
+				$result = static::$components[$option];
+			}
+			else
+			{
+				$result = new stdClass;
+				$result->enabled = $strict ? false : true;
+				$result->params = new Registry;
+			}
+		}
+		else
+		{
+			$result = static::$components[$option];
+		}
+	
+		if (is_string($result->params))
+		{
+			$temp = new Registry;
+			$temp->loadString(static::$components[$option]->params);
+			static::$components[$option]->params = $temp;
+		}
+	
+		return $result;
+	}
+	
+	protected static function load($option)
+	{
+		$db = JFactory::getDbo();
+		$query = $db->getQuery(true)
+		->select('extension_id AS id, element AS "option", params, enabled')
+		->from('#__extensions')
+		->where($db->quoteName('type') . ' = ' . $db->quote('component'));
+		$db->setQuery($query);
+	
+		$cache = JFactory::getCache('_system', 'callback');
+	
+		try
+		{
+			$components = $cache->get(array($db, 'loadObjectList'), array('option'), $option, false);
+	
+			/**
+			 * Verify $components is an array, some cache handlers return an object even though
+			 * the original was a single object array.
+			 */
+			if (!is_array($components))
+			{
+				static::$components[$option] = $components;
+			}
+			else
+			{
+				static::$components = $components;
+			}
+		}
+		catch (RuntimeException $e)
+		{
+			/*
+			 * Fatal error
+			*
+			* It is possible for this error to be reached before the global JLanguage instance has been loaded so we check for its presence
+			* before logging the error to ensure a human friendly message is always given
+			*/
+	
+			if (JFactory::$language)
+			{
+				$msg = JText::sprintf('JLIB_APPLICATION_ERROR_COMPONENT_NOT_LOADING', $option, $e->getMessage());
+			}
+			else
+			{
+				$msg = sprintf('Error loading component: %1$s, %2$s', $option, $e->getMessage());
+			}
+	
+			//JLog::add($msg, JLog::WARNING, 'jerror');
+	
+			return false;
+		}
+	
+		if (empty(static::$components[$option]))
+		{
+			/*
+			 * Fatal error
+			*
+			* It is possible for this error to be reached before the global JLanguage instance has been loaded so we check for its presence
+			* before logging the error to ensure a human friendly message is always given
+			*/
+	
+			if (JFactory::$language)
+			{
+				$msg = JText::sprintf('JLIB_APPLICATION_ERROR_COMPONENT_NOT_LOADING', $option, JText::_('JLIB_APPLICATION_ERROR_COMPONENT_NOT_FOUND'));
+			}
+			else
+			{
+				$msg = sprintf('Error loading component: %1$s, %2$s', $option, 'Component not found.');
+			}
+	
+			//JLog::add($msg, JLog::WARNING, 'jerror');
+	
+			return false;
+		}
+	
+		return true;
 	}
 
 }
