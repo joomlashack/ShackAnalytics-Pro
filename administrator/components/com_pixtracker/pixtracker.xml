@@ -11,7 +11,7 @@
 	<author>Johan Sundell</author>
 	<authorEmail>johan@pixpro.net</authorEmail>
 	<authorUrl>http://www.pixpro.net</authorUrl>
-	<version>1.0.2</version>
+	<version>1.0.3</version>
 	<description>COM_PIXTRACKER_XML_DESCRIPTION</description>
 	
 	<install> <!-- Runs on install -->

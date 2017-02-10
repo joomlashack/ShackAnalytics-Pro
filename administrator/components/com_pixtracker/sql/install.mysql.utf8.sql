@@ -12,8 +12,7 @@ CREATE TABLE IF NOT EXISTS `#__pixtracker_content` (
   KEY `idx__tag` (`pixtracker_tag_id`),
   KEY `idx_content` (`content_id`),
   KEY `idx_menu` (`menu_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
+) DEFAULT CHARSET=utf8;
 
 CREATE TABLE IF NOT EXISTS `#__pixtracker_tags` (
   `pixtracker_tag_id` int(11) NOT NULL AUTO_INCREMENT,
@@ -25,8 +24,9 @@ CREATE TABLE IF NOT EXISTS `#__pixtracker_tags` (
   `created_by` int(11) NOT NULL,
   `script` text NOT NULL,
   `image` varchar(255) DEFAULT NULL,
+  `head_script` text,
   PRIMARY KEY (`pixtracker_tag_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) DEFAULT CHARSET=utf8;
 
 
 
