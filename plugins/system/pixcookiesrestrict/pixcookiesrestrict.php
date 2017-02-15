@@ -42,10 +42,14 @@ class plgSystemPixCookiesRestrict extends JPlugin
 	{
 		if( $this->isPreventCookiesNeed() )
 			return;
-		
+
 		foreach( $modules as $key => $row )
 			if( $row->module == 'mod_pixcookies_restrict' )
-				unset( $modules[$key] );
+			{
+				$params = json_decode( $row->params );
+				if( $params->layout == '_:accept' )
+					unset( $modules[$key] );
+			}
 	}
 
 	public function onBeforeRender()
