@@ -14,8 +14,10 @@ class ModPixCookiesRestrictHelper
 	
     public static function init($params)
 	{
-		$document = JFactory::getDocument();
-		$document->addStyleSheet( JURI::base().'modules/mod_pixcookies_restrict/media/css/pix_cookies_restrict.css' );
+		if( $params->get('pix_style') == 'classic' || $params->get('pix_style') == null ) {
+			$document = JFactory::getDocument();
+			$document->addStyleSheet( JURI::base().'modules/mod_pixcookies_restrict/media/css/pix_cookies_restrict.css' );			
+		}
 	}
 
     public static function isCookiesAllowed()
