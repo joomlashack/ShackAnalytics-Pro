@@ -82,7 +82,7 @@ defined('_JEXEC') or die('Restricted access');
 			if( ( $hasText && $hasTrailing ) || !$hasText ) {
 				echo "<p>";
 			}
-			echo JHtml::link( $pixCookiesRestrictLinkHref, $pixCookiesRestrictLinkLabel, ['class' => 'alert-link'] );
+			echo JHtml::link( $pixCookiesRestrictLinkHref, $pixCookiesRestrictLinkLabel );
 		}
 		if( ( $hasText && !$hasTrailing ) || $hasLink ) {
 			echo "</p>";
