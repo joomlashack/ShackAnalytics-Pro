@@ -46,6 +46,17 @@
 					type="modulelayout"
 					label="JFIELD_ALT_LAYOUT_LABEL"
 					description="JFIELD_ALT_MODULE_LAYOUT_DESC" />
+									
+				<field
+					name="pix_style"
+					type="list"
+					label="MOD_PIXCOOKIES_RESTRICT_STYLE_LABEL"
+					description="MOD_PIXCOOKIES_RESTRICT_STYLE_DESC"
+				>
+					<option value="classic">MOD_PIXCOOKIES_RESTRICT_STYLE_CLASSIC</option>
+					<option value="bootstrap">MOD_PIXCOOKIES_RESTRICT_STYLE_BOOTSTRAP</option>
+					<option value="clean">MOD_PIXCOOKIES_RESTRICT_STYLE_CLEAN</option>
+				</field>
 				
 				<field
 					name="show_text_field"
