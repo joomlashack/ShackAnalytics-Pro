@@ -31,13 +31,29 @@ defined('_JEXEC') or die('Restricted access');
 <?php elseif( $params->get('pix_style') == 'bootstrap' ) : ?>
 <div class="alert alert-warning <?php echo $moduleclass_sfx; ?>" role="alert">
 	<form action="<?php echo JURI::current(); ?>" method="post" >
-		<?php if( JString::substr($pixCookiesRestrictText, 0, 2) != '<p' ) { echo '<p>'; } ?>
-		<?php echo $pixCookiesRestrictText; ?>
-		<?php if (!empty($pixCookiesRestrictLinkLabel)) : ?>
-		<?php if( JString::substr($pixCookiesRestrictText, -4) == '</p>' ) { echo '<p>'; } ?>
-		<?php echo JHtml::link($pixCookiesRestrictLinkHref, $pixCookiesRestrictLinkLabel, ['class' => 'alert-link']);?>
-		<?php endif; ?>
-		<?php if( JString::substr($pixCookiesRestrictText, -4) != '</p>' || (JString::substr($pixCookiesRestrictText, -4) == '</p>' && !empty($pixCookiesRestrictLinkLabel)) ) { echo '</p>'; } ?>
+		<?php
+		// Setting conditions
+		$hasText		= !empty($pixCookiesRestrictText);
+		$hasLeading		= JString::substr($pixCookiesRestrictText, 0, 2) == "<p";
+		$hasTrailing	= JString::substr($pixCookiesRestrictText, -4) == "</p>";
+		$hasLink		= !empty($pixCookiesRestrictLinkLabel);
+		// Output
+		if( $hasText ) {
+			if( !$hasLeading ) {
+				echo "<p>";
+			}
+			echo $pixCookiesRestrictText . " ";
+		}
+		if( $hasLink ) {
+			if( ( $hasText && $hasTrailing ) || !$hasText ) {
+				echo "<p>";
+			}
+			echo JHtml::link( $pixCookiesRestrictLinkHref, $pixCookiesRestrictLinkLabel, ['class' => 'alert-link'] );
+		}
+		if( ( $hasText && !$hasTrailing ) || $hasLink ) {
+			echo "</p>";
+		}
+		?>
 		<div>
 			<button class="btn btn-warning" type="submit">
 				<?php echo $pixCookiesRestrictBtnLabel; ?>
@@ -49,13 +65,29 @@ defined('_JEXEC') or die('Restricted access');
 <?php elseif( $params->get('pix_style') == 'clean' ) : ?>
 <div class="pcr pcr-accept <?php echo $moduleclass_sfx; ?>">
 	<form action="<?php echo JURI::current(); ?>" method="post" >
-		<?php if( JString::substr($pixCookiesRestrictText, 0, 2) != '<p' ) { echo '<p>'; } ?>
-		<?php echo $pixCookiesRestrictText; ?>
-		<?php if (!empty($pixCookiesRestrictLinkLabel)) : ?>
-		<?php if( JString::substr($pixCookiesRestrictText, -4) == '</p>' ) { echo '<p>'; } ?>
-		<?php echo JHtml::link($pixCookiesRestrictLinkHref, $pixCookiesRestrictLinkLabel, ['class' => 'alert-link']);?>
-		<?php endif; ?>
-		<?php if( JString::substr($pixCookiesRestrictText, -4) != '</p>' || (JString::substr($pixCookiesRestrictText, -4) == '</p>' && !empty($pixCookiesRestrictLinkLabel)) ) { echo '</p>'; } ?>
+		<?php
+		// Setting conditions
+		$hasText		= !empty($pixCookiesRestrictText);
+		$hasLeading		= JString::substr($pixCookiesRestrictText, 0, 2) == "<p";
+		$hasTrailing	= JString::substr($pixCookiesRestrictText, -4) == "</p>";
+		$hasLink		= !empty($pixCookiesRestrictLinkLabel);
+		// Output
+		if( $hasText ) {
+			if( !$hasLeading ) {
+				echo "<p>";
+			}
+			echo $pixCookiesRestrictText . " ";
+		}
+		if( $hasLink ) {
+			if( ( $hasText && $hasTrailing ) || !$hasText ) {
+				echo "<p>";
+			}
+			echo JHtml::link( $pixCookiesRestrictLinkHref, $pixCookiesRestrictLinkLabel, ['class' => 'alert-link'] );
+		}
+		if( ( $hasText && !$hasTrailing ) || $hasLink ) {
+			echo "</p>";
+		}
+		?>
 		<div>
 			<button type="submit">
 				<?php echo $pixCookiesRestrictBtnLabel; ?>
