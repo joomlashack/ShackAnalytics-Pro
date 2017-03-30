@@ -1,6 +1,7 @@
 <?php
 /**
 * @author		Johan Sundell <johan@pixpro.net>
+* 				Claes Holmgren <claes@pixpro.net>
 * @link			https://www.pixpro.net/labs
 * @copyright	Copyright © You Rock AB 2003-2017 All Rights Reserved.
 * @license		GNU General Public License version 2 or later; see LICENSE.txt
@@ -23,6 +24,10 @@ class PixTrackerViewTag extends JViewLegacy
 	protected $item;
 
 	protected $form;
+	
+	protected $content_items;
+	
+	protected $menu_items;
 
 	/**
 	 * Display the view
@@ -38,12 +43,17 @@ class PixTrackerViewTag extends JViewLegacy
 		$this->state = $this->get('State');
 		$this->item  = $this->get('Item');
 		$this->form  = $this->get('Form');
+		$this->content_items = $this->getModel()->getContentItems( $this->item->pixtracker_tag_id );
+		$this->menu_items = $this->getModel()->getMenuItems( $this->item->pixtracker_tag_id );
 
 		// Check for errors.
 		if (count($errors = $this->get('Errors')))
 		{
 			throw new Exception(implode("\n", $errors));
 		}
+
+		JHtml::_('jquery.framework');
+		JFactory::getDocument()->addScript( JUri::root().'administrator/components/com_pixtracker/assets/js/pixtracker.js' );
 
 		$this->addToolbar();
 		parent::display($tpl);

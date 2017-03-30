@@ -209,4 +209,26 @@ class PixTrackerModelTag extends JModelAdmin
 			}
 		}
 	}
+	
+	public function getContentItems( $id )
+	{
+		$db = JFactory::getDbo();
+		$query = $db->getQuery( true );
+		$query->select( 'c.*' )
+			->from( '#__pixtracker_content pc' )
+			->innerJoin( '#__content c ON c.id = pc.content_id' )
+			->where( 'pc.pixtracker_tag_id' );
+		return $db->setQuery( $query )->loadObjectList();
+	}
+	
+	public function getMenuItems( $id )
+	{
+		$db = JFactory::getDbo();
+		$query = $db->getQuery( true );
+		$query->select( 'm.*' )
+		->from( '#__pixtracker_content pc' )
+		->innerJoin( '#__menu m ON m.id = pc.menu_id' )
+		->where( 'pc.pixtracker_tag_id' );
+		return $db->setQuery( $query )->loadObjectList();
+	}
 }
