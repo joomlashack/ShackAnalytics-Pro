@@ -1,10 +1,9 @@
 <?php
 /**
- * @version    CVS: 0.0.1
- * @package    Com_Pixanalytic
- * @author     Johan Sundell <johan@pixpro.net>
- * @copyright  Copyright (C) Johan Sundell 2016.  Alla rättigheter förbehållna.
- * @license    GNU General Public License version 2 eller senare; se LICENSE.txt
+ * @author		Johan Sundell <johan@pixpro.net>
+ * @link			https://www.pixpro.net/labs
+ * @copyright	Copyright © You Rock AB 2003-2017 All Rights Reserved.
+ * @license		GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 defined('JPATH_BASE') or die;
