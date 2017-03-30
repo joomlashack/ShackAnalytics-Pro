@@ -15,7 +15,7 @@ class ModPixCookiesRestrictHelper
 	
     public static function init($params)
 	{
-		if( $params->get('pix_style') == 'classic' || $params->get('pix_style') == null ) {
+		if( $params->get('pix_style') == 'legacy' || $params->get('pix_style') == null ) {
 			$document = JFactory::getDocument();
 			$document->addStyleSheet( JURI::base().'modules/mod_pixcookies_restrict/media/css/pix_cookies_restrict.css' );
 		}
