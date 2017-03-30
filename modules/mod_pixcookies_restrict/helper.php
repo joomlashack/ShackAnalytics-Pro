@@ -1,9 +1,10 @@
 <?php
 /**
- * @author Pixpro Labs
- * @copyright (C) 2013 - PixPro Stockholm AB. All rights reserved.
- * @license GNU General Public License version 2 or later; see LICENSE.txt
- */
+* @author		Johan Sundell <johan@pixpro.net>
+* @link			https://www.pixpro.net/labs
+* @copyright	Copyright © You Rock AB 2003-2017 All Rights Reserved.
+* @license		GNU General Public License version 2 or later; see LICENSE.txt
+*/
 
 // no direct access
 defined('_JEXEC') or die('Restricted access');
@@ -16,7 +17,7 @@ class ModPixCookiesRestrictHelper
 	{
 		if( $params->get('pix_style') == 'classic' || $params->get('pix_style') == null ) {
 			$document = JFactory::getDocument();
-			$document->addStyleSheet( JURI::base().'modules/mod_pixcookies_restrict/media/css/pix_cookies_restrict.css' );			
+			$document->addStyleSheet( JURI::base().'modules/mod_pixcookies_restrict/media/css/pix_cookies_restrict.css' );
 		}
 	}
 
