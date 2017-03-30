@@ -1,7 +1,8 @@
 <?php
 /**
  * @author		Johan Sundell <johan@pixpro.net>
- * @link			https://www.pixpro.net/labs
+ * 				Claes Holmgren <claes@pixpro.net>
+ * @link		https://www.pixpro.net/labs
  * @copyright	Copyright © You Rock AB 2003-2017 All Rights Reserved.
  * @license		GNU General Public License version 2 or later; see LICENSE.txt
  */
@@ -210,25 +211,31 @@ class PixTrackerModelTag extends JModelAdmin
 		}
 	}
 	
-	public function getContentItems( $id )
+	public function getContentItems( $id = null )
 	{
+		if( $id == null ) {
+			return array();
+		}
 		$db = JFactory::getDbo();
 		$query = $db->getQuery( true );
 		$query->select( 'c.*' )
 			->from( '#__pixtracker_content pc' )
 			->innerJoin( '#__content c ON c.id = pc.content_id' )
-			->where( 'pc.pixtracker_tag_id' );
+			->where( 'pc.pixtracker_tag_id = ' . $id );
 		return $db->setQuery( $query )->loadObjectList();
 	}
 	
-	public function getMenuItems( $id )
+	public function getMenuItems( $id = null )
 	{
+		if( $id == null ) {
+			return array();
+		}
 		$db = JFactory::getDbo();
 		$query = $db->getQuery( true );
 		$query->select( 'm.*' )
-		->from( '#__pixtracker_content pc' )
-		->innerJoin( '#__menu m ON m.id = pc.menu_id' )
-		->where( 'pc.pixtracker_tag_id' );
+			->from( '#__pixtracker_content pc' )
+			->innerJoin( '#__menu m ON m.id = pc.menu_id' )
+			->where( 'pc.pixtracker_tag_id = ' . $id );
 		return $db->setQuery( $query )->loadObjectList();
 	}
 }
