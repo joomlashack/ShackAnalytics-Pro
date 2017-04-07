@@ -38,29 +38,6 @@ if( $params->get('pix_position') == 'top' ) {
 <?php if( $params->get('pix_style') == 'bootstrap' ) : ?>
 <div class="alert alert-danger <?php echo $moduleclass_sfx; ?>"<?php echo $positionStyle; ?>>
 	<form action="<?php echo JURI::current(); ?>" method="post" >
-		<?php
-		// Setting conditions
-		$hasText		= !empty($pixCookiesRestrictText);
-		$hasLeading		= JString::substr($pixCookiesRestrictText, 0, 2) == '<p';
-		$hasTrailing	= JString::substr($pixCookiesRestrictText, -4) == '</p>';
-		$hasLink		= !empty($pixCookiesRestrictLinkLabel);
-		// Output
-		if( $hasText ) {
-			if( !$hasLeading ) {
-				echo '<p>';
-			}
-			echo $pixCookiesRestrictText . ' ';
-		}
-		if( $hasLink ) {
-			if( ( $hasText && $hasTrailing ) || !$hasText ) {
-				echo '<p>';
-			}
-			echo JHtml::link( $pixCookiesRestrictLinkHref, $pixCookiesRestrictLinkLabel, ['class' => 'alert-link'] );
-		}
-		if( ( $hasText && !$hasTrailing ) || $hasLink ) {
-			echo '</p>';
-		}
-		?>
 		<button class="btn btn-danger" type="submit">
 			<?php echo $pixCookiesRestrictBtnRejectLabel; ?>
 		</button>
@@ -70,29 +47,6 @@ if( $params->get('pix_position') == 'top' ) {
 <?php elseif( $params->get('pix_style') == 'clean' ) : ?>
 <div class="pcr pcr-reject <?php echo $moduleclass_sfx; ?>"<?php echo $positionStyle; ?>>
 	<form action="<?php echo JURI::current(); ?>" method="post" >
-		<?php
-		// Setting conditions
-		$hasText		= !empty($pixCookiesRestrictText);
-		$hasLeading		= JString::substr($pixCookiesRestrictText, 0, 2) == '<p';
-		$hasTrailing	= JString::substr($pixCookiesRestrictText, -4) == '</p>';
-		$hasLink		= !empty($pixCookiesRestrictLinkLabel);
-		// Output
-		if( $hasText ) {
-			if( !$hasLeading ) {
-				echo '<p>';
-			}
-			echo $pixCookiesRestrictText . ' ';
-		}
-		if( $hasLink ) {
-			if( ( $hasText && $hasTrailing ) || !$hasText ) {
-				echo '<p>';
-			}
-			echo JHtml::link( $pixCookiesRestrictLinkHref, $pixCookiesRestrictLinkLabel );
-		}
-		if( ( $hasText && !$hasTrailing ) || $hasLink ) {
-			echo '</p>';
-		}
-		?>
 		<button type="submit">
 			<?php echo $pixCookiesRestrictBtnRejectLabel; ?>
 		</button>
