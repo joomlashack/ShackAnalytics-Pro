@@ -9,17 +9,22 @@
 	<creationDate>May 2012</creationDate>
     <copyright>Copyright (C) 2013 - PixPro Stockholm AB. All rights reserved.</copyright>
 	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
-	<authorEmail>johan@pixpro.net</authorEmail>
+	<authorEmail>labs@pixpro.net</authorEmail>
 	<authorUrl>www.pixpro.net</authorUrl>
 	<version>1.1.6</version>
 	<description>PLG_SYSTEM_PIXANALYTIC_DESC</description>
 	<files>
 		<filename plugin="pixanalytic">pixanalytic.php</filename>
 		<filename>index.html</filename>
+		<folder>language</folder>
 	</files>
 	<languages>
 		<language tag="en-GB">language/en-GB/en-GB.plg_system_pixanalytic.ini</language>
 		<language tag="en-GB">language/en-GB/en-GB.plg_system_pixanalytic.sys.ini</language>
+		<language tag="de-DE">language/de-DE/de-DE.plg_system_pixanalytic.ini</language>
+		<language tag="de-DE">language/de-DE/de-DE.plg_system_pixanalytic.sys.ini</language>
+		<language tag="pl-PL">language/pl-PL/pl-PL.plg_system_pixanalytic.ini</language>
+		<language tag="pl-PL">language/pl-PL/pl-PL.plg_system_pixanalytic.sys.ini</language>
 	</languages>
 	<config>
 		<fields name="params">
