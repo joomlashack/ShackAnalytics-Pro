@@ -3,8 +3,8 @@
 /**
  * @version    CVS: 0.0.1
  * @package    Com_Pixanalytic
- * @author     Johan Sundell <johan@pixpro.net>
- * @copyright  Copyright (C) Johan Sundell 2016.  Alla rättigheter förbehållna.
+ * @author     Johan Sundell <labs@pixpro.net>
+ * @copyright  Copyright © You Rock AB 2003-2017 All Rights Reserved.
  * @license    GNU General Public License version 2 eller senare; se LICENSE.txt
  */
 defined('_JEXEC') or die;

@@ -2,11 +2,11 @@
 <extension type="component" version="3.0" method="upgrade">
     <name>com_pixanalytic</name>
     <creationDate>2016-01-11</creationDate>
-    <copyright>Copyright (C) Johan Sundell 2016.  Alla rättigheter förbehållna.</copyright>
+    <copyright>Copyright © You Rock AB 2003-2017 All Rights Reserved.</copyright>
     <license>GNU General Public License version 2 eller senare; se LICENSE.txt</license>
     <author>Johan Sundell</author>
-    <authorEmail>johan@pixpro.net</authorEmail>
-    <authorUrl>http://www.pixpro.net</authorUrl>
+    <authorEmail>labs@pixpro.net</authorEmail>
+    <authorUrl>http://www.pixpro.net/labs</authorUrl>
     <version>CVS: 0.0.1</version>
     <description>TODO</description>
     

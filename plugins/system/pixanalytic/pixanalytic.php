@@ -1,7 +1,7 @@
 <?php
 /**
  * @author    Johan Sundell
- * @copyright Copyright (C) 2013 - PixPro Stockholm AB. All rights reserved.
+ * @Copyright © You Rock AB 2003-2017 All Rights Reserved.
  * @license	  GNU General Public License version 2 or later; see LICENSE.txt
  */
 
