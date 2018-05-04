@@ -223,6 +223,8 @@ class plgSystemPixanalytic extends JPlugin
 		if (JLoader::import('modules.mod_pixcookies_restrict.helper', JPATH_ROOT)){
 			return ModPixCookiesRestrictHelper::isCookiesAllowed() || !ModPixCookiesRestrictHelper::isPluginEnabled();
 		}
+		if( JLoader::import( 'modules.mod_pixgdpr_cookies.helper', JPATH_ROOT ) )
+			return ModPixGDPRCookiesHelper::isCookiesAllowed() || !ModPixGDPRCookiesHelper::isPluginEnabled();
 		return true;
 	}
 
