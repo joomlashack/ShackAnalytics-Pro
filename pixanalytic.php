@@ -130,6 +130,7 @@ class plgSystemPixanalytic extends JPlugin
 					"m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)".
 					"})(window,document,'script','//www.google-analytics.com/analytics.js','_pixGAnalytics');".
 					"_pixGAnalytics('create', '{$params->universalAccountId}', {cookieDomain: '{$params->universalCookieDomain}', 'storage': 'none', clientId:'{$this->getClientId()}'});".
+					$params->anonymizeIp.
 					"_pixGAnalytics('send', 'pageview');\n";
 			} else {
 
@@ -142,6 +143,7 @@ class plgSystemPixanalytic extends JPlugin
 						"m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)".
 						"})(window,document,'script','//www.google-analytics.com/analytics.js','_pixGAnalytics');".
 						"_pixGAnalytics('create', '{$params->universalAccountId}', {cookieDomain: '{$params->universalCookieDomain}'});".
+						$params->anonymizeIp.
 						"_pixGAnalytics('send', 'pageview');\n";
 				}
 			}
@@ -244,10 +246,10 @@ class plgSystemPixanalytic extends JPlugin
 		// Is classic analytics turned on?
 		// This settings was absent in prev versions but we cannot set its default to 1 because we cannot
 		// differentiate absence of an value and equality to 0.
-		$params->classicModeEnabled = $this->params->get( 'classic_mode_enabled', '0' ) == '1';
+		$params->classicModeEnabled = $this->params->get( 'analytics_mode', '0' ) == 'classic';
 
 		// Default is OFF
-		$params->universalModeEnabled = $this->params->get( 'universal_mode_enabled', '0' ) == '1';
+		$params->universalModeEnabled = $this->params->get( 'analytics_mode', '0' ) == 'universal';
 
 		// Is enchanced attribution on? Default is OFF.
 		$params->enchancedAttributionEnabled = $this->params->get( 'enchanced_attribution_enabled', '0' ) == '1';
@@ -272,6 +274,8 @@ class plgSystemPixanalytic extends JPlugin
 		}
 
 		$params->ipAsClientId = $this->params->get( 'ip_as_clientid', '0' ) == '1';
+
+		$params->anonymizeIp = ( $this->params->get( 'anonymize_ip', '0' ) == '1' ? "_pixGAnalytics('set', 'anonymizeIp', true);\n" : '' );
 
 		return $params;
 	}
