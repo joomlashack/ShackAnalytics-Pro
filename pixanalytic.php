@@ -14,7 +14,7 @@ use Joomla\Registry\Registry;
 class plgSystemPixanalytic extends JPlugin
 {
 	protected static $components = array();
-	
+
 	public function __construct( &$subject, $config )
 	{
 		parent::__construct( $subject, $config );
