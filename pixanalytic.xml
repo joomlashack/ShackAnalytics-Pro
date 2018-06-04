@@ -11,7 +11,7 @@
 	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
 	<authorEmail>labs@pixpro.net</authorEmail>
 	<authorUrl>www.pixpro.net</authorUrl>
-	<version>1.2.2</version>
+	<version>1.2.3</version>
 	<description>PLG_SYSTEM_PIXANALYTIC_DESC</description>
 	
 	<scriptfile>pixanalytic.script.php</scriptfile>
