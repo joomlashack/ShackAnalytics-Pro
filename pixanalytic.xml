@@ -11,7 +11,7 @@
 	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
 	<authorEmail>labs@pixpro.net</authorEmail>
 	<authorUrl>www.pixpro.net</authorUrl>
-	<version>1.2.0</version>
+	<version>1.2.1</version>
 	<description>PLG_SYSTEM_PIXANALYTIC_DESC</description>
 	
 	<scriptfile>pixanalytic.script.php</scriptfile>
@@ -73,11 +73,11 @@
 					label="PLG_SYSTEM_PIXANALYTIC_FIELD_IP_AS_CLIENTID_LABEL"
 					description="PLG_SYSTEM_PIXANALYTIC_FIELD_IP_AS_CLIENTID_DESC"
 					default="0"
-					class="btn-group btn-group-yesno btn-group-reversed"
+					class="btn-group btn-group-yesno"
 					showon="analytics_mode:universal"
 				>
-					<option value="0">JYES</option>
-					<option value="1">JNO</option>
+					<option value="1">JYES</option>
+					<option value="0">JNO</option>
 				</field>
 
 				<field
