@@ -243,13 +243,22 @@ class plgSystemPixanalytic extends JPlugin
 
 		$params->universalAccountId = trim($this->params->get( 'universal_account_id', '' ));
 
-		// Is classic analytics turned on?
-		// This settings was absent in prev versions but we cannot set its default to 1 because we cannot
-		// differentiate absence of an value and equality to 0.
-		$params->classicModeEnabled = $this->params->get( 'analytics_mode', '0' ) == 'classic';
+		// Checking GA version
+		// Classic
+		// Update proofing version checks
+		if( $this->params->get( 'classic_mode_enabled', '0' ) == '1' ) {
+			$params->classicModeEnabled = $this->params->get( 'classic_mode_enabled', '0' ) == '1';
+		} else {
+			$params->classicModeEnabled = $this->params->get( 'analytics_mode', '0' ) == 'classic';
+		}
 
-		// Default is OFF
-		$params->universalModeEnabled = $this->params->get( 'analytics_mode', '0' ) == 'universal';
+		// Universal
+		// Update proofing version checks
+		if( $this->params->get( 'universal_mode_enabled', '0' ) == '1' ) {
+			$params->universalModeEnabled = $this->params->get( 'universal_mode_enabled', '0' ) == '1';
+		} else {
+			$params->universalModeEnabled = $this->params->get( 'analytics_mode', '0' ) == 'universal';
+		}
 
 		// Is enchanced attribution on? Default is OFF.
 		$params->enchancedAttributionEnabled = $this->params->get( 'enchanced_attribution_enabled', '0' ) == '1';

@@ -11,7 +11,7 @@
 	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
 	<authorEmail>labs@pixpro.net</authorEmail>
 	<authorUrl>www.pixpro.net</authorUrl>
-	<version>1.2.1</version>
+	<version>1.2.2</version>
 	<description>PLG_SYSTEM_PIXANALYTIC_DESC</description>
 	
 	<scriptfile>pixanalytic.script.php</scriptfile>
@@ -21,17 +21,6 @@
 		<filename>index.html</filename>
 		<folder>language</folder>
 	</files>
-	<languages folder="language">
-		<language tag="en-GB">en-GB/en-GB.pixpro_labs.sys.ini</language>
-		<language tag="en-GB">en-GB/en-GB.plg_system_pixanalytic.ini</language>
-		<language tag="en-GB">en-GB/en-GB.plg_system_pixanalytic.sys.ini</language>
-		<language tag="de-DE">de-DE/de-DE.plg_system_pixanalytic.ini</language>
-		<language tag="de-DE">de-DE/de-DE.plg_system_pixanalytic.sys.ini</language>
-		<language tag="pl-PL">pl-PL/pl-PL.plg_system_pixanalytic.ini</language>
-		<language tag="pl-PL">pl-PL/pl-PL.plg_system_pixanalytic.sys.ini</language>
-		<language tag="en-GB">it-IT/it-IT.plg_system_pixanalytic.ini</language>
-		<language tag="en-GB">it-IT/it-IT.plg_system_pixanalytic.sys.ini</language>
-	</languages>
 	<config>
 		<fields name="params">
 			<fieldset name="basic">
