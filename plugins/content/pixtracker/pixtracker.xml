@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension 
+	version="3.1"
+	type="plugin"
+	group="content"
+	method="upgrade"
+>
+	<name>plg_content_pixtracker</name>
+	<author>Johan Sundell</author>
+	<creationDate>Sep 2016</creationDate>
+	<copyright>Copyright © You Rock AB 2003-2017 All Rights Reserved.</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<authorEmail>labs@pixpro.net</authorEmail>
+	<authorUrl>http://www.pixpro.net</authorUrl>
+	<version>1.1.0</version>
+	<description>PLG_CONTENT_PIXTRACKER_DESC</description>
+	<files>
+		<filename plugin="pixtracker">pixtracker.php</filename>
+		<folder>forms</folder>
+		<folder>language</folder>
+	</files>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/en-GB.plg_content_pixtracker.ini</language>
+		<language tag="en-GB">en-GB/en-GB.plg_content_pixtracker.sys.ini</language>
+		<language tag="de-DE">de-DE/de-DE.plg_content_pixtracker.ini</language>
+		<language tag="de-DE">de-DE/de-DE.plg_content_pixtracker.sys.ini</language>
+		<language tag="pl-PL">pl-PL/pl-PL.plg_content_pixtracker.ini</language>
+		<language tag="pl-PL">pl-PL/pl-PL.plg_content_pixtracker.sys.ini</language>
+	</languages>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+			</fieldset>
+		</fields>
+	</config>
+</extension>
