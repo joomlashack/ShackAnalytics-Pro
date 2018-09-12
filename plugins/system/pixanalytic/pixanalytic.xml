@@ -7,98 +7,123 @@
 	<name>plg_system_pixanalytic</name>
 	<author>Johan Sundell</author>
 	<creationDate>May 2012</creationDate>
- Â  Â <copyright>Copyright Â© You Rock AB 2003-2017 All Rights Reserved.</copyright>
+ Ê Ê<copyright>Copyright © You Rock AB 2003-2017 All Rights Reserved</copyright>
 	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
 	<authorEmail>labs@pixpro.net</authorEmail>
 	<authorUrl>www.pixpro.net</authorUrl>
-	<version>1.1.3</version>
+	<version>1.2.3</version>
 	<description>PLG_SYSTEM_PIXANALYTIC_DESC</description>
+	
+	<scriptfile>pixanalytic.script.php</scriptfile>
+	
 	<files>
 		<filename plugin="pixanalytic">pixanalytic.php</filename>
 		<filename>index.html</filename>
+		<folder>language</folder>
 	</files>
-	<languages>
-		<language tag="en-GB">language/en-GB/en-GB.plg_system_pixanalytic.ini</language>
-		<language tag="en-GB">language/en-GB/en-GB.plg_system_pixanalytic.sys.ini</language>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/en-GB.pixpro_labs.sys.ini</language>
+		<language tag="en-GB">en-GB/en-GB.plg_system_pixanalytic.ini</language>
+		<language tag="en-GB">en-GB/en-GB.plg_system_pixanalytic.sys.ini</language>
+		<language tag="de-DE">de-DE/de-DE.plg_system_pixanalytic.ini</language>
+		<language tag="de-DE">de-DE/de-DE.plg_system_pixanalytic.sys.ini</language>
+		<language tag="pl-PL">pl-PL/pl-PL.plg_system_pixanalytic.ini</language>
+		<language tag="pl-PL">pl-PL/pl-PL.plg_system_pixanalytic.sys.ini</language>
+		<language tag="en-GB">it-IT/it-IT.plg_system_pixanalytic.ini</language>
+		<language tag="en-GB">it-IT/it-IT.plg_system_pixanalytic.sys.ini</language>
 	</languages>
 	<config>
 		<fields name="params">
-			<fieldset name="properties_classic_mode">
-
+			<fieldset name="basic">
 				<field
-					name="classic_mode_enabled"
-					type="checkbox"
-                    value="1"
-					label="PLG_SYSTEM_PIXANALYTIC_FIELD_CLASSIC_MODE_ENABLED_LABEL"
-					description="PLG_SYSTEM_PIXANALYTIC_FIELD_CLASSIC_MODE_ENABLED_DESC"
-				/>
-
-				<field
-					name="account_id"
-					type="text"
-					default=""
-					label="PLG_SYSTEM_PIXANALYTIC_FIELD_CLASSIC_ACCOUNTID_LABEL"
-					description="PLG_SYSTEM_PIXANALYTIC_FIELD_CLASSIC_ACCOUNTID_DESC"
-				/>
-
-				<field
-					name="classic_cookie_domain"
-					type="text"
-                    value=""
-					label="PLG_SYSTEM_PIXANALYTIC_FIELD_CLASSIC_COOKIE_DOMAIN_LABEL"
-					description="PLG_SYSTEM_PIXANALYTIC_FIELD_CLASSIC_COOKIE_DOMAIN_DESC"
-				/>
-
-				<field
-					name="enchanced_attribution_enabled"
-					type="checkbox"
-                    value="1"
-					label="PLG_SYSTEM_PIXANALYTIC_FIELD_ENCHANCED_ATTRIBUTION_LABEL"
-					description="PLG_SYSTEM_PIXANALYTIC_FIELD_ENCHANCED_ATTRIBUTION_DESC"
-				/>
-
-			</fieldset>
-			<fieldset name="properties_universal_mode">
-
-				<field
-					name="universal_mode_enabled"
-					type="checkbox"
-                    value="1"
-					label="PLG_SYSTEM_PIXANALYTIC_FIELD_UNIVERSAL_MODE_ENABLED_LABEL"
-					description="PLG_SYSTEM_PIXANALYTIC_FIELD_UNIVERSAL_MODE_ENABLED_DESC"
-				/>
+					name="analytics_mode"
+					type="list"
+					label="PLG_SYSTEM_PIXANALYTIC_FIELD_ANALYTICS_MODE_LABEL"
+					description="PLG_SYSTEM_PIXANALYTIC_FIELD_ANALYTICS_MODE_DESC"
+					size="1"
+					default="0"
+					class="chzn-color-state"
+				>
+					<option value="universal">PLG_SYSTEM_PIXANALYTIC_OPTION_UNIVERSAL_MODE</option>
+					<option value="classic">PLG_SYSTEM_PIXANALYTIC_OPTION_CLASSIC_MODE</option>
+					<option value="0">JDISABLED</option>
+				</field>
 
 				<field
 					name="universal_account_id"
 					type="text"
-					default=""
 					label="PLG_SYSTEM_PIXANALYTIC_FIELD_UNIVERSAL_ACCOUNTID_LABEL"
 					description="PLG_SYSTEM_PIXANALYTIC_FIELD_UNIVERSAL_ACCOUNTID_DESC"
+					default=""
+					showon="analytics_mode:universal"
 				/>
+				
+				<field
+					name="account_id"
+					type="text"
+					label="PLG_SYSTEM_PIXANALYTIC_FIELD_CLASSIC_ACCOUNTID_LABEL"
+					description="PLG_SYSTEM_PIXANALYTIC_FIELD_CLASSIC_ACCOUNTID_DESC"
+					default=""
+					showon="analytics_mode:classic"
+				/>
+				
+				<field
+					name="ip_as_clientid"
+					type="radio"
+					label="PLG_SYSTEM_PIXANALYTIC_FIELD_IP_AS_CLIENTID_LABEL"
+					description="PLG_SYSTEM_PIXANALYTIC_FIELD_IP_AS_CLIENTID_DESC"
+					default="0"
+					class="btn-group btn-group-yesno"
+					showon="analytics_mode:universal"
+				>
+					<option value="1">JYES</option>
+					<option value="0">JNO</option>
+				</field>
 
 				<field
 					name="universal_cookie_domain"
 					type="text"
-                    value=""
-					label="PLG_SYSTEM_PIXANALYTIC_FIELD_UNIVERSAL_COOKIE_DOMAIN_LABEL"
-					description="PLG_SYSTEM_PIXANALYTIC_FIELD_UNIVERSAL_COOKIE_DOMAIN_DESC"
+					label="PLG_SYSTEM_PIXANALYTIC_FIELD_COOKIE_DOMAIN_LABEL"
+					description="PLG_SYSTEM_PIXANALYTIC_FIELD_COOKIE_DOMAIN_DESC"
+                    default=""
+					showon="analytics_mode:universal[AND]ip_as_clientid:0"
 				/>
-
+				
 				<field
-					name="ip_as_clientid"
-					type="checkbox"
-                    value="1"
-					label="PLG_SYSTEM_PIXANALYTIC_FIELD_IP_AS_CLIENTID_LABEL"
-					description="PLG_SYSTEM_PIXANALYTIC_FIELD_IP_AS_CLIENTID_DESC"
+					name="classic_cookie_domain"
+					type="text"
+					label="PLG_SYSTEM_PIXANALYTIC_FIELD_COOKIE_DOMAIN_LABEL"
+					description="PLG_SYSTEM_PIXANALYTIC_FIELD_COOKIE_DOMAIN_DESC"
+                    default=""
+					showon="analytics_mode:classic"
 				/>
-
+				
+				<field
+					name="anonymize_ip"
+					type="radio"
+					label="PLG_SYSTEM_PIXANALYTIC_FIELD_ANONYMIZE_IP_LABEL"
+					description="PLG_SYSTEM_PIXANALYTIC_FIELD_ANONYMIZE_IP_DESC"
+					default="0"
+					class="btn-group btn-group-yesno"
+					showon="analytics_mode:universal"
+				>
+					<option value="1">JYES</option>
+					<option value="0">JNO</option>
+				</field>
+				
+				<field
+					name="enchanced_attribution_enabled"
+					type="radio"
+					label="PLG_SYSTEM_PIXANALYTIC_FIELD_ENCHANCED_ATTRIBUTION_LABEL"
+					description="PLG_SYSTEM_PIXANALYTIC_FIELD_ENCHANCED_ATTRIBUTION_DESC"
+					default="0"
+					class="btn-group btn-group-yesno"
+					showon="analytics_mode:classic"
+				>
+					<option value="1">JYES</option>
+					<option value="0">JNO</option>
+				</field>
 			</fieldset>
 		</fields>
 	</config>
-	<updateservers>
-		<server type="extension" priority="1" name="Plugin plg_system_pixanalytic update site">http://labs.pixpro.net/updates/plugins/plg_system_pixanalytic_update.xml</server>
-	</updateservers>
-<updateservers>
-<server type="extension" name="pixanalytic" priority="1">http://pixpro.net/pixext/updates/tabortmig5.xml</server>
-</updateservers>
 </extension>

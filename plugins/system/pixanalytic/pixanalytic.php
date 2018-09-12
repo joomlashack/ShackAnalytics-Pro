@@ -1,19 +1,86 @@
 <?php
 /**
- * @author    Johan Sundell
- * @Copyright © You Rock AB 2003-2017 All Rights Reserved.
- * @license	  GNU General Public License version 2 or later; see LICENSE.txt
- */
+* @author		Johan Sundell <labs@pixpro.net>
+* @link			https://www.pixpro.net/labs
+* @copyright	Copyright © You Rock AB 2003-2017 All Rights Reserved.
+* @license		GNU General Public License version 2 or later; see LICENSE.txt
+*/
 
 // no direct access
 defined('_JEXEC') or die;
 
+use Joomla\Registry\Registry;
 
 class plgSystemPixanalytic extends JPlugin
 {
+	protected static $components = array();
+
 	public function __construct( &$subject, $config )
 	{
 		parent::__construct( $subject, $config );
+	}
+	
+	public function onBeforeRender()
+	{
+		$app = JFactory::getApplication();
+		if( $app->isAdmin() || JDEBUG )
+			return;
+		
+		if( $this->isCookiesAllowed() && /*JComponentHelper::getComponent( 'com_pixtracker', true )->enabled*/ self::getComponent( 'com_pixtracker', true )->enabled )
+		{
+			$ids = array();
+			$db = JFactory::getDbo();
+			$query = $db->getQuery( true );
+			$input = JFactory::getApplication()->input;
+				
+			switch( $input->get( 'option', '' ) )
+			{
+				case 'com_content':
+					$id = (int)$input->getInt( 'id', 0 );
+					$query->select( 'tbl.pixtracker_tag_id' )
+					->from( '#__pixtracker_content tbl' )
+					->where( 'tbl.content_id = '.(int)$id );
+					$data = $db->setQuery( $query )->loadResult();
+					if( $data )
+						$ids[] = $data;
+					break;
+			}
+				
+				
+			$id = $app->getMenu()->getActive()->id;
+			$query->clear();
+			$query->select( 'tbl.pixtracker_tag_id' )
+			->from( '#__pixtracker_content tbl' )
+			->where( 'tbl.menu_id = '.(int)$id );
+			$data = $db->setQuery( $query )->loadResult();
+			if( $data )
+				$ids[] = $data;
+				
+			$comp_params = JComponentHelper::getParams( 'com_pixtracker' );
+			$id = (int)$comp_params->get( 'default_id', 0 );
+			if( $id != 0 )
+				$ids[] = $id;
+				
+			if( count($ids) > 0 )
+			{
+				$str = 'tbl.pixtracker_tag_id = '.implode(' OR tbl.pixtracker_tag_id = ', $ids );
+				$query->clear();
+				$query->select( 'tbl.head_script' )
+				->from( '#__pixtracker_tags tbl' )
+				->where( $str )
+				->andWhere( 'tbl.state = 1' );
+		
+				$data = $db->setQuery( $query )->loadColumn();
+				//print_r( $data ); die();
+				if( $data )
+				{
+					$doc = JFactory::getDocument();
+					$doc->addScriptDeclaration( implode( PHP_EOL, $data ) );
+					return;
+				}
+		
+			}
+		}
 	}
 
 	public function onAfterRender()
@@ -63,6 +130,7 @@ class plgSystemPixanalytic extends JPlugin
 					"m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)".
 					"})(window,document,'script','//www.google-analytics.com/analytics.js','_pixGAnalytics');".
 					"_pixGAnalytics('create', '{$params->universalAccountId}', {cookieDomain: '{$params->universalCookieDomain}', 'storage': 'none', clientId:'{$this->getClientId()}'});".
+					$params->anonymizeIp.
 					"_pixGAnalytics('send', 'pageview');\n";
 			} else {
 
@@ -75,6 +143,7 @@ class plgSystemPixanalytic extends JPlugin
 						"m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)".
 						"})(window,document,'script','//www.google-analytics.com/analytics.js','_pixGAnalytics');".
 						"_pixGAnalytics('create', '{$params->universalAccountId}', {cookieDomain: '{$params->universalCookieDomain}'});".
+						$params->anonymizeIp.
 						"_pixGAnalytics('send', 'pageview');\n";
 				}
 			}
@@ -87,43 +156,61 @@ class plgSystemPixanalytic extends JPlugin
 			$out = $this->str_lreplace( '</head>', $script.'</head>', $out );
 			JResponse::setBody( $out );
 		}
-		$input = JFactory::getApplication()->input;
-		if( $input->get( 'option', '' ) == 'com_content' && $this->isCookiesAllowed() )
+		
+		if( $this->isCookiesAllowed() && JComponentHelper::getComponent( 'com_pixtracker', true )->enabled )
 		{
-			$id = (int)$input->getInt( 'id', 0 );
+			$ids = array();
 			$db = JFactory::getDbo();
 			$query = $db->getQuery( true );
-			$query->select( 'tbl.*' )
-				->from( '#__pixanalytic_content pc' )
-				->innerJoin( '#__pixanalytic_tags tbl ON tbl.pixanalytic_tag_id = pc.pixanalytic_tag_id' )
-				->where( 'pc.pixanalytic_content_id = '.(int)$id )
-				->where( 'tbl.state = 1' );
-			$data = $db->setQuery( $query )->loadObject();
-			if( $data )
+			$input = JFactory::getApplication()->input;
+			
+			switch( $input->get( 'option', '' ) )
 			{
-				$body = JFactory::getApplication()->getBody();
-				$body = str_ireplace( '</body>', $data->script.'</body>', $body );
-				JFactory::getApplication()->setBody( $body );
-				return;
-			}
-			else
-			{
-				$comp_params = JComponentHelper::getParams( 'com_pixanalytic' );
-				$id = (int)$comp_params->get( 'default_id', 0 );
-				if( $id != 0 )
-				{
-					$query->clear( 'where' )
-						->where( 'pc.pixanalytic_content_id = '.(int)$id )
-						->where( 'tbl.state = 1' );
-					$data = $db->setQuery( $query )->loadObject();
+				case 'com_content':
+					$id = (int)$input->getInt( 'id', 0 );
+					$query->select( 'tbl.pixtracker_tag_id' )
+						->from( '#__pixtracker_content tbl' )
+						->where( 'tbl.content_id = '.(int)$id );
+					$data = $db->setQuery( $query )->loadResult();
 					if( $data )
-					{
-						$body = JFactory::getApplication()->getBody();
-						$body = str_ireplace( '</body>', $data->script.'</body>', $body );
-						JFactory::getApplication()->setBody( $body );
-						return;
-					}
+						$ids[] = $data;
+					break;
+			}
+			
+			
+			$id = $app->getMenu()->getActive()->id;
+			$query->clear();
+			$query->select( 'tbl.pixtracker_tag_id' )
+				->from( '#__pixtracker_content tbl' )
+				->where( 'tbl.menu_id = '.(int)$id );
+			$data = $db->setQuery( $query )->loadResult();
+			if( $data )
+				$ids[] = $data;
+			
+			$comp_params = JComponentHelper::getParams( 'com_pixtracker' );
+			$id = (int)$comp_params->get( 'default_id', 0 );
+			if( $id != 0 )
+				$ids[] = $id;
+			
+			if( count($ids) > 0 )
+			{
+				$str = 'tbl.pixtracker_tag_id = '.implode(' OR tbl.pixtracker_tag_id = ', $ids );
+				$query->clear();
+				$query->select( 'tbl.script' )
+					->from( '#__pixtracker_tags tbl' )
+					->where( $str )
+					->andWhere( 'tbl.state = 1' );
+				
+				$data = $db->setQuery( $query )->loadColumn();
+				
+				if( $data )
+				{
+					$body = JFactory::getApplication()->getBody();
+					$body = str_ireplace( '</body>', implode( PHP_EOL, $data ).'</body>', $body );
+					JFactory::getApplication()->setBody( $body );
+					return;
 				}
+
 			}
 		}
 	}
@@ -138,6 +225,8 @@ class plgSystemPixanalytic extends JPlugin
 		if (JLoader::import('modules.mod_pixcookies_restrict.helper', JPATH_ROOT)){
 			return ModPixCookiesRestrictHelper::isCookiesAllowed() || !ModPixCookiesRestrictHelper::isPluginEnabled();
 		}
+		if( JLoader::import( 'modules.mod_pixgdpr_cookies.helper', JPATH_ROOT ) )
+			return ModPixGDPRCookiesHelper::isCookiesAllowed() || !ModPixGDPRCookiesHelper::isPluginEnabled();
 		return true;
 	}
 
@@ -154,21 +243,34 @@ class plgSystemPixanalytic extends JPlugin
 
 		$params->universalAccountId = trim($this->params->get( 'universal_account_id', '' ));
 
-		// Is classic analytics turned on?
-		// This settings was absent in prev versions but we cannot set its default to 1 because we cannot
-		// differentiate absence of an value and equality to 0.
-		$params->classicModeEnabled = $this->params->get( 'classic_mode_enabled', '0' ) == '1';
+		// Checking GA version
+		// Classic
+		// Update proofing version checks
+		if( $this->params->get( 'classic_mode_enabled', '0' ) == '1' ) {
+			$params->classicModeEnabled = $this->params->get( 'classic_mode_enabled', '0' ) == '1';
+		} else {
+			$params->classicModeEnabled = $this->params->get( 'analytics_mode', '0' ) == 'classic';
+		}
 
-		// Default is OFF
-		$params->universalModeEnabled = $this->params->get( 'universal_mode_enabled', '0' ) == '1';
+		// Universal
+		// Update proofing version checks
+		if( $this->params->get( 'universal_mode_enabled', '0' ) == '1' ) {
+			$params->universalModeEnabled = $this->params->get( 'universal_mode_enabled', '0' ) == '1';
+		} else {
+			$params->universalModeEnabled = $this->params->get( 'analytics_mode', '0' ) == 'universal';
+		}
 
 		// Is enchanced attribution on? Default is OFF.
 		$params->enchancedAttributionEnabled = $this->params->get( 'enchanced_attribution_enabled', '0' ) == '1';
 
 		// If there is Universal analytics
 		$arr = explode('.', $_SERVER['HTTP_HOST']);
-		$topLevelDomain = $arr[count($arr)-2].'.'.$arr[count($arr)-1];
-
+		if ( count($arr) > 1 ) {
+			$topLevelDomain = $arr[count($arr)-2].'.'.$arr[count($arr)-1];
+		} else {
+			$topLevelDomain = $arr[0];
+		}
+		
 		// Is enchanced attribution on? Default is OFF.
 		$params->classicCookieDomain = trim($this->params->get( 'classic_cookie_domain', '' ));
 		if ($params->classicCookieDomain == '') {
@@ -182,6 +284,8 @@ class plgSystemPixanalytic extends JPlugin
 
 		$params->ipAsClientId = $this->params->get( 'ip_as_clientid', '0' ) == '1';
 
+		$params->anonymizeIp = ( $this->params->get( 'anonymize_ip', '0' ) == '1' ? "_pixGAnalytics('set', 'anonymizeIp', true);\n" : '' );
+
 		return $params;
 	}
 
@@ -193,6 +297,113 @@ class plgSystemPixanalytic extends JPlugin
 			(!empty($_SERVER['HTTP_USER_AGENT'])? $_SERVER['HTTP_USER_AGENT']:'')
 		);
 
+	}
+	
+	protected static function getComponent($option, $strict = false)
+	{
+		if (!isset(static::$components[$option]))
+		{
+			if (static::load($option))
+			{
+				$result = static::$components[$option];
+			}
+			else
+			{
+				$result = new stdClass;
+				$result->enabled = $strict ? false : true;
+				$result->params = new Registry;
+			}
+		}
+		else
+		{
+			$result = static::$components[$option];
+		}
+	
+		if (is_string($result->params))
+		{
+			$temp = new Registry;
+			$temp->loadString(static::$components[$option]->params);
+			static::$components[$option]->params = $temp;
+		}
+	
+		return $result;
+	}
+	
+	protected static function load($option)
+	{
+		$db = JFactory::getDbo();
+		$query = $db->getQuery(true)
+		->select('extension_id AS id, element AS "option", params, enabled')
+		->from('#__extensions')
+		->where($db->quoteName('type') . ' = ' . $db->quote('component'));
+		$db->setQuery($query);
+	
+		$cache = JFactory::getCache('_system', 'callback');
+	
+		try
+		{
+			$components = $cache->get(array($db, 'loadObjectList'), array('option'), $option, false);
+	
+			/**
+			 * Verify $components is an array, some cache handlers return an object even though
+			 * the original was a single object array.
+			 */
+			if (!is_array($components))
+			{
+				static::$components[$option] = $components;
+			}
+			else
+			{
+				static::$components = $components;
+			}
+		}
+		catch (RuntimeException $e)
+		{
+			/*
+			 * Fatal error
+			*
+			* It is possible for this error to be reached before the global JLanguage instance has been loaded so we check for its presence
+			* before logging the error to ensure a human friendly message is always given
+			*/
+	
+			if (JFactory::$language)
+			{
+				$msg = JText::sprintf('JLIB_APPLICATION_ERROR_COMPONENT_NOT_LOADING', $option, $e->getMessage());
+			}
+			else
+			{
+				$msg = sprintf('Error loading component: %1$s, %2$s', $option, $e->getMessage());
+			}
+	
+			//JLog::add($msg, JLog::WARNING, 'jerror');
+	
+			return false;
+		}
+	
+		if (empty(static::$components[$option]))
+		{
+			/*
+			 * Fatal error
+			*
+			* It is possible for this error to be reached before the global JLanguage instance has been loaded so we check for its presence
+			* before logging the error to ensure a human friendly message is always given
+			*/
+	
+			if (JFactory::$language)
+			{
+				$msg = JText::sprintf('JLIB_APPLICATION_ERROR_COMPONENT_NOT_LOADING', $option, JText::_('JLIB_APPLICATION_ERROR_COMPONENT_NOT_FOUND'));
+			}
+			else
+			{
+				$msg = sprintf('Error loading component: %1$s, %2$s', $option, 'Component not found.');
+			}
+	
+			//JLog::add($msg, JLog::WARNING, 'jerror');
+	
+			return false;
+		}
+	
+		return true;
 	}
 
 }
