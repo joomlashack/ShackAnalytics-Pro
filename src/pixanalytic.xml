@@ -71,68 +71,56 @@
 
             <extension type="library"
                        element="allediaframework"
-                       downgrade="false">AllediaFramework
-            </extension>
+                       downgrade="false">AllediaFramework</extension>
 
             <extension type="plugin"
                        group="system"
                        element="ossystem"
                        publish="true"
                        downgrade="false"
-                       ordering="first">OSSystem
-            </extension>
+                       ordering="first">OSSystem</extension>
 
             <extension type="plugin"
                        group="system"
                        element="osmylicensesmanager"
                        publish="true"
                        downgrade="false"
-                       ordering="last">OSMyLicensesManager
-            </extension>
+                       ordering="last">OSMyLicensesManager</extension>
 
             <extension type="component"
                        element="pixtracker"
-                       uninstall="true">com_pixtracker
-            </extension>
+                       uninstall="true">com_pixtracker</extension>
 
             <extension type="plugin"
                        group="system"
                        publish="true"
                        uninstall="true"
-                       element="pixanalytic">plg_system_pixanalytic
-            </extension>
+                       element="pixanalytic">plg_system_pixanalytic</extension>
 
             <extension type="plugin"
                        group="system"
                        publish="true"
                        uninstall="true"
-                       element="pixcookiesrestrict">plg_system_pixcookiesrestrict
-            </extension>
+                       element="pixcookiesrestrict">plg_system_pixcookiesrestrict</extension>
 
             <extension type="plugin"
                        group="content"
                        publish="true"
                        uninstall="true"
-                       element="pixanalytic">plg_content_pixanalytic
-            </extension>
+                       element="pixanalytic">plg_content_pixanalytic</extension>
 
             <extension type="plugin"
                        group="content"
                        publish="true"
                        uninstall="true"
-                       element="pixtracker">plg_content_tracker
-            </extension>
+                       element="pixtracker">plg_content_pixtracker</extension>
 
             <extension type="module"
                        element="pixcookies_restrict"
                        uninstall="true"
-                       client="site">mod_pixcookies_restrict
-            </extension>
-
+                       client="site">mod_pixcookies_restrict</extension>
         </relatedExtensions>
 
         <include>AllediaFreeDefaultFiles</include>
-
     </alledia>
-
 </extension>
