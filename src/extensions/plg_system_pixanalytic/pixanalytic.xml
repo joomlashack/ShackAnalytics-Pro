@@ -6,12 +6,12 @@
     method="upgrade">
     <name>plg_system_pixanalytic</name>
     <author>Joomlashack</author>
-    <creationDate>November 13, 2018</creationDate>
+    <creationDate>November 13 2018</creationDate>
     <copyright>Copyright (C) 2018. All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
     <authorEmail>help@joomlashack.com</authorEmail>
     <authorUrl>https://www.joomlashack.com</authorUrl>
-    <version>1.2.3</version>
+    <version>0.0.1</version>
     <description>PLG_SYSTEM_PIXANALYTIC_DESC</description>
 
     <scriptfile>pixanalytic.script.php</scriptfile>

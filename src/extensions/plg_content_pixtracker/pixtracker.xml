@@ -7,12 +7,12 @@
 >
     <name>plg_content_pixtracker</name>
     <author>Joomlashack</author>
-    <creationDate>November 13, 2018</creationDate>
+    <creationDate>November 13 2018</creationDate>
     <copyright>Copyright (C) 2018. All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
     <authorEmail>help@joomlashack.com</authorEmail>
     <authorUrl>https://www.joomlashack.com</authorUrl>
-    <version>1.1.0</version>
+    <version>0.0.1</version>
     <description>PLG_CONTENT_PIXTRACKER_DESC</description>
     <files>
         <filename plugin="pixtracker">pixtracker.php</filename>

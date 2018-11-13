@@ -5,13 +5,13 @@
     method="upgrade"
 >
     <name>com_pixtracker</name>
-    <creationDate>November 13, 2018</creationDate>
+    <creationDate>November 13 2018</creationDate>
     <copyright>Copyright (C) 2018. All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
     <author>Joomlashack</author>
     <authorEmail>help@joomlashack.com</authorEmail>
     <authorUrl>https://www.joomlashack.com</authorUrl>
-    <version>1.1.1</version>
+    <version>0.0.1</version>
     <description>COM_PIXTRACKER_XML_DESCRIPTION</description>
 
     <install> <!-- Runs on install -->

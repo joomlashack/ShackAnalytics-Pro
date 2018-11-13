@@ -5,8 +5,8 @@
     client="site"
     method="upgrade">
     <name>mod_pixcookies_restrict</name>
-    <creationDate>November 13, 2018</creationDate>
-    <version>1.1.2</version>
+    <creationDate>November 13 2018</creationDate>
+    <version>0.0.1</version>
     <description>MOD_PIXCOOKIES_RESTRICT_DESC</description>
     <author>Joomlashack</author>
     <copyright>Copyright (C) 2018. All rights reserved.</copyright>

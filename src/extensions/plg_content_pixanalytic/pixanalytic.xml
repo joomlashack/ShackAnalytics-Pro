@@ -2,7 +2,7 @@
 <extension version="3.9" type="plugin" group="content" method="upgrade">
     <name>plg_content_pixanalytic</name>
     <author>Joomlashack</author>
-    <creationDate>November 13, 2018</creationDate>
+    <creationDate>November 13 2018</creationDate>
     <copyright>Copyright (C) 2018. All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
     <authorEmail>help@joomlashack.com</authorEmail>
