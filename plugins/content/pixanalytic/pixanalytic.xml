@@ -10,12 +10,9 @@
 	<version>0.0.1</version>
 	<description>PLG_CONTENT_PIXANALYTIC_DESC</description>
 	<files>
+		<folder>language</folder>
 		<filename plugin="pixanalytic">pixanalytic.php</filename>
 	</files>
-	<languages>
-		<language tag="en-GB">en-GB.plg_content_pixanalytic.ini</language>
-		<language tag="en-GB">en-GB.plg_content_pixanalytic.sys.ini</language>
-	</languages>
 	<config>
 		<fields name="params">
 			<fieldset name="basic">
