@@ -49,7 +49,7 @@ var pixCookieRestrict = {
 			pixCookieRestrict.clearLocalStorage();
 		}
 	}//runCookiesCleaner
-}//cookieRestrict end
+};//cookieRestrict end
 
 window.addEvent('domready', function(){
 	//$$('.pix_cookies_restrict_btn').addEvent('click', pixCookieRestrict.doCookiesAllow);

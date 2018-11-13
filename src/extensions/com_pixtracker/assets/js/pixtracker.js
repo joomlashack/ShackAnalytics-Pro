@@ -16,7 +16,7 @@ jQuery(function($) {
 		} else if(task != 'tag.cancel' && document.formvalidator.isValid(document.id('tag-form'))) {
 			Joomla.submitform(task, document.getElementById('tag-form'));
 		}
-	}
+	};
 
 	// Run on DOM ready
 	$(document).ready(function() {
