@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" version="3.9" method="upgrade">
+    <name>com_pixanalytic</name>
+    <creationDate>2016-01-11</creationDate>
+    <copyright>Copyright © You Rock AB 2003-2017 All Rights Reserved.</copyright>
+    <license>GNU General Public License version 2 eller senare; se LICENSE.txt</license>
+    <author>Johan Sundell</author>
+    <authorEmail>labs@pixpro.net</authorEmail>
+    <authorUrl>http://www.pixpro.net/labs</authorUrl>
+    <version>CVS: 0.0.1</version>
+	<variant>PRO</variant>
+    <description>TODO</description>
+
+    <scriptfile>script.installer.php</scriptfile>
+
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+        </sql>
+    </install>
+
+    <uninstall>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+        </sql>
+    </uninstall>
+
+    <scriptfile>install.focalpoint.php</scriptfile>
+	
+    <administration>
+        <menu img="media/com_pixanalytic/images/s_com_pixanalytic.png" >COM_PIXANALYTIC</menu>
+        <submenu>
+			<menu link="option=com_pixanalytic&amp;view=tags" view="tags" img="media/com_pixanalytic/images/s_tags.png" alt="Pixanalytic/Tags">COM_PIXANALYTIC_TITLE_TAGS</menu>
+        </submenu>
+
+        <files folder="admin">
+            <folder>assets</folder>
+            <folder>controllers</folder>
+            <folder>helpers</folder>
+            <folder>language</folder>
+            <folder>models</folder>
+            <folder>sql</folder>
+            <folder>tables</folder>
+            <folder>views</folder>
+
+            <filename>access.xml</filename>
+            <filename>config.xml</filename>
+            <filename>controller.php</filename>
+            <filename>index.html</filename>
+            <filename>pixanalytic.php</filename>
+        </files>
+    </administration>
+
+    <updateservers>
+        <server type="extension"
+                priority="1"
+                name="ShackAnalytics-Pro"><![CDATA[https://deploy.ostraining.com/client/update/pro/stable/com_pixanalytic]]></server>
+    </updateservers>
+	
+    <alledia>
+        <element>shackanalyticspro</element>
+        <namespace>ShackAnalyticsPro</namespace>
+        <license>pro</license>
+        <targetplatform>3.9</targetplatform>
+        <phpminimum>7.0</phpminimum>
+
+        <relatedExtensions downgrade="true">
+
+            <extension type="library"
+                       element="allediaframework"
+                       downgrade="false">AllediaFramework</extension>
+
+            <extension type="plugin"
+                       group="system"
+                       element="ossystem"
+                       publish="true"
+                       downgrade="false"
+                       ordering="first">OSSystem</extension>
+
+            <extension type="plugin"
+                       group="system"
+                       element="osmylicensesmanager"
+                       publish="true"
+                       downgrade="false"
+                       ordering="last">OSMyLicensesManager</extension>
+
+            <extension type="component"
+                       element="pixtracker"
+                       uninstall="true">com_pixtracker</extension>
+
+            <extension type="plugin"
+                       group="system"
+                       publish="true"
+                       uninstall="true"
+                       element="pixanalytic">plg_system_pixanalytic</extension>
+
+            <extension type="plugin"
+                       group="system"
+                       publish="true"
+                       uninstall="true"
+                       element="pixcookiesrestrict">plg_system_pixcookiesrestrict</extension>
+
+            <extension type="plugin"
+                       group="content"
+                       publish="true"
+                       uninstall="true"
+                       element="pixanalytic">plg_content_pixanalytic</extension>
+ 
+            <extension type="plugin"
+                       group="content"
+                       publish="true"
+                       uninstall="true"
+                       element="pixtracker">plg_content_tracker</extension>
+
+            <extension type="module"
+                       element="pixcookies_restrict"
+                       uninstall="true"
+                       client="site">mod_pixcookies_restrict</extension>
+					   
+        </relatedExtensions>
+
+        <include>AllediaFreeDefaultFiles</include>
+
+    </alledia>
+	
+</extension>

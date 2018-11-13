@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension
+	type="module"
+	version="2.5"
+	client="site"
+	method="upgrade">
+	<name>mod_pixcookies_restrict</name>
+	<creationDate>2012-05-30</creationDate>
+	<version>1.1.2</version>
+	<description>MOD_PIXCOOKIES_RESTRICT_DESC</description>
+	<author>Pixpro Labs</author>
+ 	<copyright>Copyright © You Rock AB 2003-2017 All Rights Reserved.</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<authorEmail>labs@pixpro.net</authorEmail>
+	<authorUrl>http://labs.pixpro.net</authorUrl>
+
+	<files>
+		<filename module="mod_pixcookies_restrict">mod_pixcookies_restrict.php</filename>
+		<filename>mod_pixcookies_restrict.xml</filename>
+		<filename>helper.php</filename>
+		<filename>index.html</filename>
+		<folder>media</folder>
+		<folder>tmpl</folder>
+		<folder>fields</folder>
+		<folder>language</folder>
+	</files>
+
+    <languages>
+        <language tag="en-GB">language/en-GB/en-GB.mod_pixcookies_restrict.ini</language>
+        <language tag="en-GB">language/en-GB/en-GB.mod_pixcookies_restrict.sys.ini</language>
+        <language tag="de-DE">language/de-DE/de-DE.mod_pixcookies_restrict.ini</language>
+        <language tag="de-DE">language/de-DE/de-DE.mod_pixcookies_restrict.sys.ini</language>
+        <language tag="pl-PL">language/pl-PL/pl-PL.mod_pixcookies_restrict.ini</language>
+        <language tag="pl-PL">language/pl-PL/pl-PL.mod_pixcookies_restrict.sys.ini</language>
+    </languages>
+
+	<config>
+		<fields name="params" addfieldpath="/modules/mod_pixcookies_restrict/fields">
+
+			<fieldset name="basic">
+			
+				<field
+					name="pixcookiesrestrict"
+					type="pixcookiesrestrict"
+					label="MOD_PIXCOOKIES_RESTRICT_FIELD_PLUGIN_LABEL"
+					description="MOD_PIXCOOKIES_RESTRICT_FIELD_PLUGIN_DESC"
+				/>
+				
+				<field
+					name="layout"
+					type="modulelayout"
+					label="JFIELD_ALT_LAYOUT_LABEL"
+					description="JFIELD_ALT_MODULE_LAYOUT_DESC" />
+									
+				<field
+					name="pix_position"
+					type="list"
+					label="MOD_PIXCOOKIES_RESTRICT_POSITION_LABEL"
+					description="MOD_PIXCOOKIES_RESTRICT_POSITION_DESC"
+				>
+					<option value="module">MOD_PIXCOOKIES_RESTRICT_POSITION_MODULE</option>
+					<option value="top">MOD_PIXCOOKIES_RESTRICT_POSITION_TOP</option>
+					<option value="bottom">MOD_PIXCOOKIES_RESTRICT_POSITION_BOTTOM</option>
+				</field>
+
+				<field
+					name="pix_style"
+					type="list"
+					label="MOD_PIXCOOKIES_RESTRICT_STYLE_LABEL"
+					description="MOD_PIXCOOKIES_RESTRICT_STYLE_DESC"
+				>
+					<option value="legacy">MOD_PIXCOOKIES_RESTRICT_STYLE_LEGACY</option>
+					<option value="bootstrap">MOD_PIXCOOKIES_RESTRICT_STYLE_BOOTSTRAP</option>
+					<option value="clean">MOD_PIXCOOKIES_RESTRICT_STYLE_CLEAN</option>
+				</field>
+				
+				<field
+					name="show_text_field"
+					type="radio"
+					default="1"
+					label="MOD_PIXCOOKIES_RESTRICT_FIELD_SHOW_TEXT_LABEL"
+					description="MOD_PIXCOOKIES_RESTRICT_SHOW_FIELD_TEXT_DESC"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+				<field
+					name="text"
+					type="textarea"
+					filter="safehtml"
+					rows="5"
+					cols="40"
+					label="MOD_PIXCOOKIES_RESTRICT_FIELD_TEXT_LABEL"
+					description="MOD_PIXCOOKIES_RESTRICT_FIELD_TEXT_DESC"
+
+					default="&lt;p&gt;On May 26th 2011, new rules governing the use of cookies by websites came into force in Europe. This means that you are to be given the chance to actively agree (opt-in) to accept cookies on your device.&lt;/p&gt;
+							&lt;p&gt;Some cookies are necessary for this site to work properly and will be stored temporarily on your computer and disappear when you close your browser. Cookies are also used so that you will have a better experience as a visitor to this website. Not allowing cookies may prevent you from using certain parts of this website.&lt;/p&gt;
+							&lt;p&gt;Therefore we would like to place cookies on your device in order for this website to function in the way that we intended.&lt;/p&gt;"
+				/>
+
+				<field
+					name="link_title"
+					type="text"
+					label="MOD_PIXCOOKIES_RESTRICT_FIELD_LINK_TITLE_LABEL"
+					description="MOD_PIXCOOKIES_RESTRICT_FIELD_LINK_TITLE_DESC"
+				/>
+
+				<field
+					name="link_href"
+					type="menuitem"
+					label="MOD_PIXCOOKIES_RESTRICT_FIELD_LINK_HREF_LABEL"
+					description="MOD_PIXCOOKIES_RESTRICT_FIELD_LINK_HREF_DESC" />
+					
+				<field
+					name="accept_button_label"
+					type="text"
+					label="MOD_PIXCOOKIES_RESTRICT_FIELD_ACCEPT_BUTTON_LABEL"
+					description="MOD_PIXCOOKIES_RESTRICT_FIELD_ACCEPT_BUTTON_DESC"
+					default="I accept cookies from this site"
+				/>
+			
+				<field
+					name="reject_button_label"
+					type="text"
+					label="MOD_PIXCOOKIES_RESTRICT_FIELD_REJECT_BUTTON_LABEL"
+					description="MOD_PIXCOOKIES_RESTRICT_FIELD_REJECT_BUTTON_DESC"
+					default="I don't accept cookies from this site"
+				/>
+
+			</fieldset>
+			<fieldset name="advanced">
+				<field
+					name="moduleclass_sfx"
+					type="text"
+					label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"
+					description="COM_MODULES_FIELD_MODULECLASS_SFX_DESC" />
+
+				<field
+					name="cache"
+					type="list"
+					default="1"
+					label="COM_MODULES_FIELD_CACHING_LABEL"
+					description="COM_MODULES_FIELD_CACHING_DESC">
+					<option
+						value="1">JGLOBAL_USE_GLOBAL</option>
+					<option
+						value="0">COM_MODULES_FIELD_VALUE_NOCACHING</option>
+				</field>
+
+				<field
+					name="cache_time"
+					type="text"
+					default="900"
+					label="COM_MODULES_FIELD_CACHE_TIME_LABEL"
+					description="COM_MODULES_FIELD_CACHE_TIME_DESC" />
+
+				<field
+					name="cachemode"
+					type="hidden"
+					default="itemid">
+					<option
+						value="itemid"></option>
+				</field>
+		</fieldset>
+		</fields>
+	</config>
+</extension>

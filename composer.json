@@ -1,0 +1,23 @@
+{
+    "name"             : "joomlashack/shackanalytics",
+    "description"      : "Shack Analytics",
+    "minimum-stability": "stable",
+    "license"          : "GPL-2+",
+    "type"             : "joomla.component",
+    "extra"            : {
+        "element"        : "com_pixanalytic",
+        "element-short"  : "pixanalytic",
+        "name"           : "ShackAnalytics",
+        "client"         : "administrator",
+        "package-license": "pro"
+    },
+    "authors"          : [
+        {
+            "name" : "Joomlashack",
+            "email": "help@joomlashack.com"
+        }
+    ],
+    "require"          : {
+        "php"       : ">= 7.0"
+    }
+}
