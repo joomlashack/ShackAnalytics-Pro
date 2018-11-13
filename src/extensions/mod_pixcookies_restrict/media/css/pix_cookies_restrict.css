@@ -5,24 +5,28 @@
 * @copyright	Copyright © Joomlashack 2018 All Rights Reserved.
 * @license		GNU General Public License version 2 or later; see LICENSE.txt
 */
-.pix_cookies_restrict_box{
-	border: #999 dotted 1px;
-	padding: 5px;
-	background-color: #ffd;
-	overflow: hidden;
+.pix_cookies_restrict_box {
+    border: #999 dotted 1px;
+    padding: 5px;
+    background-color: #ffd;
+    overflow: hidden;
 }
-.pix_cookies_restrict_text p{
-	line-height: inherit;
-	padding: 0;
-	margin: 0;
+
+.pix_cookies_restrict_text p {
+    line-height: inherit;
+    padding: 0;
+    margin: 0;
 }
-.pix_cookies_restrict_box .pix_cookies_restrict_link{
-	float: left;
+
+.pix_cookies_restrict_box .pix_cookies_restrict_link {
+    float: left;
 }
-.pix_cookies_restrict_box .pix_cookies_restrict_btn{
-	float: right;
-	padding: 3px;
+
+.pix_cookies_restrict_box .pix_cookies_restrict_btn {
+    float: right;
+    padding: 3px;
 }
-.pix_cookies_restrict_box .clear{
-	clear: both;
+
+.pix_cookies_restrict_box .clear {
+    clear: both;
 }

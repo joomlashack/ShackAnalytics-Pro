@@ -1,10 +1,10 @@
 <?php
 /**
- * @author		Joomlashack <help@joomlashack.com>
- * @link			https://www.joomlashack.com
- * @copyright	Copyright © You Rock AB 2003-2017 All Rights Reserved.
- * @copyright © Joomlashack 2018 All rights reserved
- * @license		GNU General Public License version 2 or later; see LICENSE.txt
+ * @author          Joomlashack <help@joomlashack.com>
+ * @link            https://www.joomlashack.com
+ * @copyright       Copyright © You Rock AB 2003-2017 All Rights Reserved.
+ * @copyright       © Joomlashack 2018 All rights reserved
+ * @license         GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 defined('JPATH_BASE') or die;
@@ -18,26 +18,26 @@ jimport('joomla.form.formfield');
  */
 class JFormFieldFileMultiple extends JFormField
 {
-	/**
-	 * The form field type.
-	 *
-	 * @var        string
-	 * @since    1.6
-	 */
-	protected $type = 'file';
+    /**
+     * The form field type.
+     *
+     * @var        string
+     * @since    1.6
+     */
+    protected $type = 'file';
 
-	/**
-	 * Method to get the field input markup.
-	 *
-	 * @return    string    The field input markup.
-	 *
-	 * @since    1.6
-	 */
-	protected function getInput()
-	{
-		// Initialize variables.
-		$html = '<input type="file" name="' . $this->name . '[]" multiple>';
+    /**
+     * Method to get the field input markup.
+     *
+     * @return    string    The field input markup.
+     *
+     * @since    1.6
+     */
+    protected function getInput()
+    {
+        // Initialize variables.
+        $html = '<input type="file" name="' . $this->name . '[]" multiple>';
 
-		return $html;
-	}
+        return $html;
+    }
 }
