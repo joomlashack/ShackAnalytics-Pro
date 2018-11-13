@@ -1,9 +1,10 @@
 /**
-* @author		Johan Sundell <labs@pixpro.net>
-* @link			https://www.pixpro.net/labs
-* @copyright	Copyright © You Rock AB 2003-2017 All Rights Reserved.
-* @license		GNU General Public License version 2 or later; see LICENSE.txt
-*/
+ * @contact		Joomlashack <help@joomlashack.com>
+ * @link			https://www.joomlashack.com
+ * @copyright	Copyright © You Rock AB 2003-2017 All Rights Reserved.
+ * @copyright	Copyright © Joomlashack 2018 All Rights Reserved.
+ * @license		GNU General Public License version 2 or later; see LICENSE.txt
+ */
 
 var pixCookieRestrict = {
 

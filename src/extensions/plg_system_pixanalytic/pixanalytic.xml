@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension
-	version="2.5"
+	version="3.9"
 	type="plugin"
 	group="system"
 	method="upgrade">
 	<name>plg_system_pixanalytic</name>
-	<author>Johan Sundell</author>
-	<creationDate>May 2012</creationDate>
-	<copyright>Copyright © You Rock AB 2003-2017 All Rights Reserved</copyright>
+	<author>Joomlashack</author>
+	<creationDate>November 13, 2018</creationDate>
+	<copyright>Copyright (C) 2018. All rights reserved.</copyright>
 	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
-	<authorEmail>labs@pixpro.net</authorEmail>
-	<authorUrl>www.pixpro.net</authorUrl>
+	<authorEmail>help@joomlashack.com</authorEmail>
+	<authorUrl>https://www.joomlashack.com</authorUrl>
 	<version>1.2.3</version>
 	<description>PLG_SYSTEM_PIXANALYTIC_DESC</description>
 	

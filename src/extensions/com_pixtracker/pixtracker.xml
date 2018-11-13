@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension
 	type="component"
-	version="3.0"
+	version="3.9"
 	method="upgrade"
 >
 	<name>com_pixtracker</name>
-	<creationDate>Sep 2016</creationDate>
-	<copyright>Copyright © You Rock AB 2003-2017 All Rights Reserved.</copyright>
+	<creationDate>November 13, 2018</creationDate>
+	<copyright>Copyright (C) 2018. All rights reserved.</copyright>
 	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
-	<author>Johan Sundell</author>
-	<authorEmail>labs@pixpro.net</authorEmail>
-	<authorUrl>http://www.pixpro.net</authorUrl>
+	<author>Joomlashack</author>
+	<authorEmail>help@joomlashack.com</authorEmail>
+	<authorUrl>https://www.joomlashack.com</authorUrl>
 	<version>1.1.1</version>
 	<description>COM_PIXTRACKER_XML_DESCRIPTION</description>
 	

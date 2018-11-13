@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="component" version="3.9" method="upgrade">
     <name>com_pixanalytic</name>
-    <creationDate>2016-01-11</creationDate>
-    <copyright>Copyright © You Rock AB 2003-2017 All Rights Reserved.</copyright>
-    <license>GNU General Public License version 2 eller senare; se LICENSE.txt</license>
-    <author>Johan Sundell</author>
-    <authorEmail>labs@pixpro.net</authorEmail>
-    <authorUrl>http://www.pixpro.net/labs</authorUrl>
+    <creationDate>November 13, 2018</creationDate>
+    <copyright>Copyright (C) 2018. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <author>Joomlashack</author>
+    <authorEmail>help@joomlashack.com</authorEmail>
+    <authorUrl>https://www.joomlashack.com</authorUrl>
     <version>CVS: 0.0.1</version>
 	<variant>PRO</variant>
     <description>TODO</description>

@@ -1,7 +1,7 @@
 <?php
 /**
 * @author		Claes Holmgren <labs@pixpro.net>
-* @link			https://www.pixpro.net/labs
+* @link			https://www.joomlashack.com
 * @copyright	Copyright © You Rock AB 2003-2018 All Rights Reserved.
 * @license		GNU General Public License version 2 or later; see LICENSE.txt
 */
@@ -36,7 +36,7 @@ class plgSystemPixAnalyticInstallerScript
 	private function labs() {
 		$this->loadLang();
 		echo '<div style="border:1px solid #ddd;padding:10px;">'.
-				'<p style="text-align:center;"><img src="https://pixpro.net/images/logo/pixpro-labs-logo-web.png"></p>'.
+				'<p style="text-align:center;"><img src="https://www.joomlashack.com/images/logo_circle.png"></p>'.
 				JText::sprintf( 'PIXPRO_LABS_WELCOME_TEXT', $this->ext_name, $this->ext_alias ).
 				'</div><br>';
 	}
