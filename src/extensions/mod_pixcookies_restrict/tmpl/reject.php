@@ -1,69 +1,70 @@
 <?php
 /**
-* @author		Joomlashack <help@joomlashack.com>
-* 				Claes Holmgren <labs@pixpro.net>
-* @link			https://www.joomlashack.com
-* @copyright	Copyright © You Rock AB 2003-2017 All Rights Reserved.
-* @copyright © Joomlashack 2018 All rights reserved
-* @license		GNU General Public License version 2 or later; see LICENSE.txt
-*/
- 
+ * @author          Joomlashack <help@joomlashack.com>
+ *                Claes Holmgren <labs@pixpro.net>
+ * @link            https://www.joomlashack.com
+ * @copyright       Copyright © You Rock AB 2003-2017 All Rights Reserved.
+ * @copyright       © Joomlashack 2018 All rights reserved
+ * @license         GNU General Public License version 2 or later; see LICENSE.txt
+ */
+
 // no direct access
 defined('_JEXEC') or die('Restricted access');
 
 // Position modifications
 $positionStyle = '';
-if( $params->get('pix_position') == 'top' ) {
-	$moduleclass_sfx .= ' pcr-top';
-	// output javascript to move the module
-	?>
-<script type="text/javascript">
-	jQuery(function($) {
-		$.noConflict();
+if ($params->get('pix_position') == 'top') {
+    $moduleclass_sfx .= ' pcr-top';
+    // output javascript to move the module
+    ?>
+    <script type="text/javascript">
+        jQuery(function($) {
+            $.noConflict();
 
-		// Run on DOM ready
-		$(document).ready(function() {
-			$('body').prepend( $('.pcr-top') );
-		});
-	});
-</script>
-	<?php
-} elseif( $params->get('pix_position') == 'bottom' ) {
-	// Position: Footer
-	$positionStyle = ' style="position:fixed;bottom:0;left:0;right:0;z-index:9999;"';
+            // Run on DOM ready
+            $(document).ready(function() {
+                $('body').prepend($('.pcr-top'));
+            });
+        });
+    </script>
+    <?php
+} elseif ($params->get('pix_position') == 'bottom') {
+    // Position: Footer
+    $positionStyle = ' style="position:fixed;bottom:0;left:0;right:0;z-index:9999;"';
 }
 ?>
 
-<?php if( ModPixCookiesRestrictHelper::isCookiesAllowed() ) : ?>
-	
-<?php if( $params->get('pix_style') == 'bootstrap' ) : ?>
-<div class="alert alert-danger <?php echo $moduleclass_sfx; ?>"<?php echo $positionStyle; ?>>
-	<form action="<?php echo JURI::current(); ?>" method="post" >
-		<button class="btn btn-danger" type="submit">
-			<?php echo $pixCookiesRestrictBtnRejectLabel; ?>
-		</button>
-		<input type="hidden" name="pixCookieRestrictIsAllow" value="0" />
-	</form>
-</div>
-<?php elseif( $params->get('pix_style') == 'clean' ) : ?>
-<div class="pcr pcr-reject <?php echo $moduleclass_sfx; ?>"<?php echo $positionStyle; ?>>
-	<form action="<?php echo JURI::current(); ?>" method="post" >
-		<button type="submit">
-			<?php echo $pixCookiesRestrictBtnRejectLabel; ?>
-		</button>
-		<input type="hidden" name="pixCookieRestrictIsAllow" value="0" />
-	</form>
-</div>
-<?php else : // legacy as default style ?>
-<div class="pix_cookies_restrict_box pix_cookies_restrict<?php echo $moduleclass_sfx; ?>"<?php echo $positionStyle; ?>>
-	<form action="<?php echo JURI::current(); ?>" method="post" >
-		<input type="hidden" name="pixCookieRestrictIsAllow" value="0" />
-		<button class="pix_cookies_reject_btn" type="submit">
-			<?php echo $pixCookiesRestrictBtnRejectLabel; ?>
-		</button>
-	</form>
-	<div class="clear"></div>
-</div>
-<?php endif; ?>
+<?php if (ModPixCookiesRestrictHelper::isCookiesAllowed()) : ?>
+
+    <?php if ($params->get('pix_style') == 'bootstrap') : ?>
+        <div class="alert alert-danger <?php echo $moduleclass_sfx; ?>"<?php echo $positionStyle; ?>>
+            <form action="<?php echo JURI::current(); ?>" method="post">
+                <button class="btn btn-danger" type="submit">
+                    <?php echo $pixCookiesRestrictBtnRejectLabel; ?>
+                </button>
+                <input type="hidden" name="pixCookieRestrictIsAllow" value="0"/>
+            </form>
+        </div>
+    <?php elseif ($params->get('pix_style') == 'clean') : ?>
+        <div class="pcr pcr-reject <?php echo $moduleclass_sfx; ?>"<?php echo $positionStyle; ?>>
+            <form action="<?php echo JURI::current(); ?>" method="post">
+                <button type="submit">
+                    <?php echo $pixCookiesRestrictBtnRejectLabel; ?>
+                </button>
+                <input type="hidden" name="pixCookieRestrictIsAllow" value="0"/>
+            </form>
+        </div>
+    <?php else : // legacy as default style ?>
+        <div
+            class="pix_cookies_restrict_box pix_cookies_restrict<?php echo $moduleclass_sfx; ?>"<?php echo $positionStyle; ?>>
+            <form action="<?php echo JURI::current(); ?>" method="post">
+                <input type="hidden" name="pixCookieRestrictIsAllow" value="0"/>
+                <button class="pix_cookies_reject_btn" type="submit">
+                    <?php echo $pixCookiesRestrictBtnRejectLabel; ?>
+                </button>
+            </form>
+            <div class="clear"></div>
+        </div>
+    <?php endif; ?>
 
 <?php endif; ?>

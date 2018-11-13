@@ -1,15 +1,13 @@
 .icon-48-tags {
-      background-image: url(../images/l_tags.png);
-      padding-left:60px!important;
+    background-image: url(../images/l_tags.png);
+    padding-left: 60px !important;
 }
 
 .icon-48-tag {
-      background-image: url(../images/l_tags.png);
-      padding-left:60px!important;
+    background-image: url(../images/l_tags.png);
+    padding-left: 60px !important;
 }
 
-
-
-.other-filters{
+.other-filters {
     padding: 0 14px;
 }

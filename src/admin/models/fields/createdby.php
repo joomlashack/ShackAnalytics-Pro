@@ -2,7 +2,7 @@
 /**
  * @version    CVS: 0.0.1
  * @package    Com_Pixanalytic
- * @contact   www.joomlashack.com, help@joomlashack.com
+ * @contact    www.joomlashack.com, help@joomlashack.com
  * @copyright  Copyright © You Rock AB 2003-2017 All Rights Reserved.
  * @copyright  2018 Joomlashack. All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
@@ -19,41 +19,38 @@ jimport('joomla.form.formfield');
  */
 class JFormFieldCreatedby extends JFormField
 {
-	/**
-	 * The form field type.
-	 *
-	 * @var        string
-	 * @since    1.6
-	 */
-	protected $type = 'createdby';
+    /**
+     * The form field type.
+     *
+     * @var        string
+     * @since    1.6
+     */
+    protected $type = 'createdby';
 
-	/**
-	 * Method to get the field input markup.
-	 *
-	 * @return    string    The field input markup.
-	 *
-	 * @since    1.6
-	 */
-	protected function getInput()
-	{
-		// Initialize variables.
-		$html = array();
+    /**
+     * Method to get the field input markup.
+     *
+     * @return    string    The field input markup.
+     *
+     * @since    1.6
+     */
+    protected function getInput()
+    {
+        // Initialize variables.
+        $html = array();
 
-		// Load user
-		$user_id = $this->value;
+        // Load user
+        $user_id = $this->value;
 
-		if ($user_id)
-		{
-			$user = JFactory::getUser($user_id);
-		}
-		else
-		{
-			$user   = JFactory::getUser();
-			$html[] = '<input type="hidden" name="' . $this->name . '" value="' . $user->id . '" />';
-		}
+        if ($user_id) {
+            $user = JFactory::getUser($user_id);
+        } else {
+            $user   = JFactory::getUser();
+            $html[] = '<input type="hidden" name="' . $this->name . '" value="' . $user->id . '" />';
+        }
 
-		$html[] = "<div>" . $user->name . " (" . $user->username . ")</div>";
+        $html[] = "<div>" . $user->name . " (" . $user->username . ")</div>";
 
-		return implode($html);
-	}
+        return implode($html);
+    }
 }

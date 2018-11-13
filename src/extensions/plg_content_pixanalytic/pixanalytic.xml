@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension version="3.9" type="plugin" group="content" method="upgrade">
-	<name>plg_content_pixanalytic</name>
-	<author>Joomlashack</author>
-	<creationDate>November 13, 2018</creationDate>
-	<copyright>Copyright (C) 2018. All rights reserved.</copyright>
-	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
-	<authorEmail>help@joomlashack.com</authorEmail>
-	<authorUrl>https://www.joomlashack.com</authorUrl>
-	<version>0.0.1</version>
-	<description>PLG_CONTENT_PIXANALYTIC_DESC</description>
-	<files>
-		<folder>language</folder>
-		<filename plugin="pixanalytic">pixanalytic.php</filename>
-	</files>
-	<config>
-		<fields name="params">
-			<fieldset name="basic">
-			</fieldset>
-		</fields>
-	</config>
+    <name>plg_content_pixanalytic</name>
+    <author>Joomlashack</author>
+    <creationDate>November 13, 2018</creationDate>
+    <copyright>Copyright (C) 2018. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <authorEmail>help@joomlashack.com</authorEmail>
+    <authorUrl>https://www.joomlashack.com</authorUrl>
+    <version>0.0.1</version>
+    <description>PLG_CONTENT_PIXANALYTIC_DESC</description>
+    <files>
+        <folder>language</folder>
+        <filename plugin="pixanalytic">pixanalytic.php</filename>
+    </files>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+            </fieldset>
+        </fields>
+    </config>
 
 </extension>

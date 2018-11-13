@@ -2,7 +2,7 @@
 /**
  * @version    CVS: 0.0.1
  * @package    Com_Pixanalytic
- * @contact   www.joomlashack.com, help@joomlashack.com
+ * @contact    www.joomlashack.com, help@joomlashack.com
  * @copyright  Copyright © You Rock AB 2003-2017 All Rights Reserved.
  * @copyright  2018 Joomlashack. All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
@@ -19,46 +19,42 @@ jimport('joomla.form.formfield');
  */
 class JFormFieldTimeupdated extends JFormField
 {
-	/**
-	 * The form field type.
-	 *
-	 * @var      string
-	 * @since    1.6
-	 */
-	protected $type = 'timeupdated';
+    /**
+     * The form field type.
+     *
+     * @var      string
+     * @since    1.6
+     */
+    protected $type = 'timeupdated';
 
-	/**
-	 * Method to get the field input markup.
-	 *
-	 * @return    string    The field input markup.
-	 *
-	 * @since    1.6
-	 */
-	protected function getInput()
-	{
-		// Initialize variables.
-		$html = array();
+    /**
+     * Method to get the field input markup.
+     *
+     * @return    string    The field input markup.
+     *
+     * @since    1.6
+     */
+    protected function getInput()
+    {
+        // Initialize variables.
+        $html = array();
 
-		$old_time_updated = $this->value;
-		$hidden           = (boolean) $this->element['hidden'];
+        $old_time_updated = $this->value;
+        $hidden           = (boolean)$this->element['hidden'];
 
-		if ($hidden == null || !$hidden)
-		{
-			if (!strtotime($old_time_updated))
-			{
-				$html[] = '-';
-			}
-			else
-			{
-				$jdate       = new JDate($old_time_updated);
-				$pretty_date = $jdate->format(JText::_('DATE_FORMAT_LC2'));
-				$html[]      = "<div>" . $pretty_date . "</div>";
-			}
-		}
+        if ($hidden == null || !$hidden) {
+            if (!strtotime($old_time_updated)) {
+                $html[] = '-';
+            } else {
+                $jdate       = new JDate($old_time_updated);
+                $pretty_date = $jdate->format(JText::_('DATE_FORMAT_LC2'));
+                $html[]      = "<div>" . $pretty_date . "</div>";
+            }
+        }
 
-		$time_updated = JFactory::getDate('now', JFactory::getConfig()->get('offset'))->toSql(true);
-		$html[]       = '<input type="hidden" name="' . $this->name . '" value="' . $time_updated . '" />';
+        $time_updated = JFactory::getDate('now', JFactory::getConfig()->get('offset'))->toSql(true);
+        $html[]       = '<input type="hidden" name="' . $this->name . '" value="' . $time_updated . '" />';
 
-		return implode($html);
-	}
+        return implode($html);
+    }
 }

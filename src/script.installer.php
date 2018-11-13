@@ -21,7 +21,9 @@
  * You should have received a copy of the GNU General Public License
  * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
+
 use Alledia\Installer\AbstractScript;
+
 defined('_JEXEC') or die();
 // Adapt for install and uninstall environments
 if (file_exists(__DIR__ . '/admin/library/Installer/AbstractScript.php')) {
@@ -29,6 +31,7 @@ if (file_exists(__DIR__ . '/admin/library/Installer/AbstractScript.php')) {
 } else {
     require_once __DIR__ . '/library/Installer/AbstractScript.php';
 }
+
 /**
  * Custom installer script
  */

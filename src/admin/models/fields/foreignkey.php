@@ -3,7 +3,7 @@
 /**
  * @version    CVS: 0.0.1
  * @package    Com_Pixanalytic
- * @contact   www.joomlashack.com, help@joomlashack.com
+ * @contact    www.joomlashack.com, help@joomlashack.com
  * @copyright  Copyright © You Rock AB 2003-2017 All Rights Reserved.
  * @copyright  2018 Joomlashack. All rights reserved
  * @license    GNU General Public License version 2 or later; see LICENSE.txt
@@ -19,125 +19,115 @@ jimport('joomla.form.formfield');
  */
 class JFormFieldForeignKey extends JFormField
 {
-	/**
-	 * The form field type.
-	 *
-	 * @var      string
-	 * @since    1.6
-	 */
-	protected $type = 'foreignkey';
+    /**
+     * The form field type.
+     *
+     * @var      string
+     * @since    1.6
+     */
+    protected $type = 'foreignkey';
 
-	private $input_type;
+    private $input_type;
 
-	private $table;
+    private $table;
 
-	private $key_field;
+    private $key_field;
 
-	private $value_field;
+    private $value_field;
 
-	/**
-	 * Method to get the field input markup.
-	 *
-	 * @return   string  The field input markup.
-	 *
-	 * @since    1.6
-	 */
-	protected function getInput()
-	{
-		// Assign field properties.
-		// Type of input the field shows
-		$this->input_type = $this->getAttribute('input_type');
+    /**
+     * Method to get the field input markup.
+     *
+     * @return   string  The field input markup.
+     *
+     * @since    1.6
+     */
+    protected function getInput()
+    {
+        // Assign field properties.
+        // Type of input the field shows
+        $this->input_type = $this->getAttribute('input_type');
 
-		// Database Table
-		$this->table = $this->getAttribute('table');
+        // Database Table
+        $this->table = $this->getAttribute('table');
 
-		// The field that the field will save on the database
-		$this->key_field = (string) $this->getAttribute('key_field');
+        // The field that the field will save on the database
+        $this->key_field = (string)$this->getAttribute('key_field');
 
-		// The column that the field shows in the input
-		$this->value_field = (string) $this->getAttribute('value_field');
+        // The column that the field shows in the input
+        $this->value_field = (string)$this->getAttribute('value_field');
 
-		// Initialize variables.
-		$html = '';
+        // Initialize variables.
+        $html = '';
 
-		// Load all the field options
-		$db    = JFactory::getDbo();
-		$query = $db->getQuery(true);
+        // Load all the field options
+        $db    = JFactory::getDbo();
+        $query = $db->getQuery(true);
 
-		$query
-			->select(
-				array(
-					$db->quoteName($this->key_field),
-					$db->quoteName($this->value_field)
-				)
-			)
-			->from($this->table);
+        $query
+            ->select(
+                array(
+                    $db->quoteName($this->key_field),
+                    $db->quoteName($this->value_field)
+                )
+            )
+            ->from($this->table);
 
-		$db->setQuery($query);
-		$results = $db->loadObjectList();
+        $db->setQuery($query);
+        $results = $db->loadObjectList();
 
-		$input_options = 'class="' . $this->getAttribute('class') . '"';
+        $input_options = 'class="' . $this->getAttribute('class') . '"';
 
-		// Depends of the type of input, the field will show a type or another
-		switch ($this->input_type)
-		{
-			case 'list':
-			default:
-				$options = array();
+        // Depends of the type of input, the field will show a type or another
+        switch ($this->input_type) {
+            case 'list':
+            default:
+                $options = array();
 
-				// Iterate through all the results
-				foreach ($results as $result)
-				{
-					$options[] = JHtml::_('select.option', $result->{$this->key_field}, $result->{$this->value_field});
-				}
+                // Iterate through all the results
+                foreach ($results as $result) {
+                    $options[] = JHtml::_('select.option', $result->{$this->key_field}, $result->{$this->value_field});
+                }
 
-				$value = $this->value;
+                $value = $this->value;
 
-				// If the value is a string -> Only one result
-				if (is_string($value))
-				{
-					$value = array($value);
-				}
-				elseif (is_object($value))
-				{
-					// If the value is an object, let's get its properties.
-					$value = get_object_vars($value);
-				}
+                // If the value is a string -> Only one result
+                if (is_string($value)) {
+                    $value = array($value);
+                } elseif (is_object($value)) {
+                    // If the value is an object, let's get its properties.
+                    $value = get_object_vars($value);
+                }
 
-				// If the select is multiple
-				if ($this->multiple)
-				{
-					$input_options .= 'multiple="multiple"';
-				}
-				else
-				{
-					array_unshift($options, JHtml::_('select.option', '', ''));
-				}
+                // If the select is multiple
+                if ($this->multiple) {
+                    $input_options .= 'multiple="multiple"';
+                } else {
+                    array_unshift($options, JHtml::_('select.option', '', ''));
+                }
 
-				$html = JHtml::_('select.genericlist', $options, $this->name, $input_options, 'value', 'text', $value, $this->id);
-				break;
-		}
+                $html = JHtml::_('select.genericlist', $options, $this->name, $input_options, 'value', 'text', $value,
+                    $this->id);
+                break;
+        }
 
-		return $html;
-	}
+        return $html;
+    }
 
-	/**
-	 * Wrapper method for getting attributes from the form element
-	 *
-	 * @param   string  $attr_name  Attribute name
-	 * @param   mixed   $default    Optional value to return if attribute not found
-	 *
-	 * @return mixed The value of the attribute if it exists, null otherwise
-	 */
-	public function getAttribute($attr_name, $default = null)
-	{
-		if (!empty($this->element[$attr_name]))
-		{
-			return $this->element[$attr_name];
-		}
-		else
-		{
-			return $default;
-		}
-	}
+    /**
+     * Wrapper method for getting attributes from the form element
+     *
+     * @param   string $attr_name Attribute name
+     * @param   mixed  $default   Optional value to return if attribute not found
+     *
+     * @return mixed The value of the attribute if it exists, null otherwise
+     */
+    public function getAttribute($attr_name, $default = null)
+    {
+        if (!empty($this->element[$attr_name])) {
+            return $this->element[$attr_name];
+        } else {
+            return $default;
+        }
+    }
 }
