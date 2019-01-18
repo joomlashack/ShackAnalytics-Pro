@@ -9,7 +9,7 @@
     <authorUrl>https://www.joomlashack.com</authorUrl>
     <version>0.0.1</version>
     <variant>PRO</variant>
-    <description>TODO</description>
+    <description>COM_PIXANALYTIC_COMPONENT_DESC</description>
 
     <scriptfile>script.installer.php</scriptfile>
 
