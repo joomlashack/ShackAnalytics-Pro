@@ -5,6 +5,12 @@
         <field name="default_id" type="sql" label="Default Id" description="" query="SELECT pixanalytic_tag_id AS value, name AS name FROM #__pixanalytic_tags WHERE state = 1" key_field="value" value_field="name">
             <option value="0">Select default item</option>
         </field>
+		
+		<field
+            type="customfooter"
+            name="customfooter"
+            media="com_pixanalytic"
+            jedurl="https://extensions.joomla.org/extension/shackanalytics/" />
     </fieldset>
     <fieldset
         name="permissions"
