@@ -14,7 +14,7 @@ class plgSystemPixAnalyticInstallerScript
     /**
      * Define variables
      */
-    public $ext_name  = 'PixAnalytic';
+    public $ext_name  = 'Shack Analytics';
     public $ext_alias = 'pixanalytic';
     public $ext_path  = JPATH_SITE . '/plugins/system/pixanalytic';
     public $ext_admin = 'index.php?option=com_plugins&view=plugins';
@@ -30,7 +30,7 @@ class plgSystemPixAnalyticInstallerScript
     }
 
     /**
-     * Output Pixpro Labs info
+     * Output Joomlashack info
      *
      * @return void
      */

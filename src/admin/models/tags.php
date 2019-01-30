@@ -13,7 +13,7 @@ defined('_JEXEC') or die;
 jimport('joomla.application.component.modellist');
 
 /**
- * Methods supporting a list of Pixanalytic records.
+ * Methods supporting a list of Shackanalytic records.
  *
  * @since  1.6
  */
