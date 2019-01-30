@@ -26,12 +26,6 @@
     </uninstall>
 
     <administration>
-        <menu img="media/com_pixanalytic/images/s_com_pixanalytic.png">COM_PIXANALYTIC</menu>
-        <submenu>
-            <menu link="option=com_pixanalytic&amp;view=tags" view="tags" img="media/com_pixanalytic/images/s_tags.png" alt="Shackanalytic/Tags">
-                COM_PIXANALYTIC_TITLE_TAGS
-            </menu>
-        </submenu>
 
         <files folder="admin">
             <folder>assets</folder>
