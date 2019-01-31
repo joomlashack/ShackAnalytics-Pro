@@ -10,20 +10,27 @@
 // No direct access
 defined('_JEXEC') or die;
 
-jimport('joomla.application.component.view');
-
-/**
- * View class for a list of Pixanalytic.
- *
- * @since  1.6
- */
 class PixTrackerViewTags extends JViewLegacy
 {
-    protected $items;
+    /**
+     * @var object[]
+     */
+    protected $items = null;
 
-    protected $pagination;
+    /**
+     * @var JPagination
+     */
+    protected $pagination = null;
 
-    protected $state;
+    /**
+     * @var JObject
+     */
+    protected $state = null;
+
+    /**
+     * @var string
+     */
+    protected $extra_sidebar = '';
 
     protected $content_plugin;
 
@@ -128,16 +135,22 @@ class PixTrackerViewTags extends JViewLegacy
         // Set sidebar action - New in 3.0
         JHtmlSidebar::setAction('index.php?option=com_pixtracker&view=tags');
 
-        $this->extra_sidebar = '';
         JHtmlSidebar::addFilter(
-
             JText::_('JOPTION_SELECT_PUBLISHED'),
-
             'filter_published',
+            JHtml::_(
+                'select.options',
+                JHtml::_('jgrid.publishedOptions'),
+                "value",
+                "text",
+                $this->state->get('filter.state'),
+                true
+            )
+        );
 
-            JHtml::_('select.options', JHtml::_('jgrid.publishedOptions'), "value", "text",
-                $this->state->get('filter.state'), true)
-
+        JHtmlSidebar::addEntry(
+            'PLUGIN!',
+            'index.php?option=com_plugins&task=plugin.edit&extension_id=10015'
         );
     }
 
