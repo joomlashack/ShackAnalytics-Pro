@@ -31,11 +31,19 @@
         </schemas>
     </update>
 
+    <media destination="com_pixtracker" folder="media">
+        <folder>css</folder>
+        <folder>fonts</folder>
+        <folder>images</folder>
+        <folder>js</folder>
+    </media>
+
     <administration>
         <menu>COM_PIXTRACKER</menu>
         <files folder="admin">
             <folder>assets</folder>
             <folder>controllers</folder>
+            <folder>form</folder>
             <folder>helpers</folder>
             <folder>language</folder>
             <folder>library</folder>
