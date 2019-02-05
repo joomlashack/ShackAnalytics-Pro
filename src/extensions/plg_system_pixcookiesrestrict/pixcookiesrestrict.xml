@@ -34,6 +34,7 @@
 
                 <field name="is_cookies_delete_js"
                        type="radio"
+                       class="btn-group btn-group-yesno"
                        default="1"
                        label="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_IS_COOKIES_DELETE_JS_LABEL"
                        description="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_IS_COOKIES_DELETE_JS_DESC">
@@ -52,6 +53,7 @@
             <fieldset name="advanced">
                 <field name="is_exclude_admin_cookie"
                        type="radio"
+                       class="btn-group btn-group-yesno"
                        default="1"
                        label="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_IS_EXCLUDE_ADMIN_COOKIE_LABEL"
                        description="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_IS_EXCLUDE_ADMIN_COOKIE_DESC">
