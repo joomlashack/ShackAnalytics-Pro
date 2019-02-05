@@ -14,8 +14,8 @@
 
     <files>
         <folder>language</folder>
+
         <filename plugin="pixanalytic">pixanalytic.php</filename>
-        <folder>language</folder>
     </files>
     <config>
         <fields name="params">

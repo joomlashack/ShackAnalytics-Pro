@@ -17,14 +17,6 @@
         <folder>language</folder>
     </files>
 
-    <languages>
-        <language tag="en-GB">language/en-GB/en-GB.plg_system_pixcookiesrestrict.ini</language>
-        <language tag="en-GB">language/en-GB/en-GB.plg_system_pixcookiesrestrict.sys.ini</language>
-        <language tag="de-DE">language/de-DE/de-DE.plg_system_pixcookiesrestrict.ini</language>
-        <language tag="de-DE">language/de-DE/de-DE.plg_system_pixcookiesrestrict.sys.ini</language>
-        <language tag="pl-PL">language/pl-PL/pl-PL.plg_system_pixcookiesrestrict.ini</language>
-        <language tag="pl-PL">language/pl-PL/pl-PL.plg_system_pixcookiesrestrict.sys.ini</language>
-    </languages>
 
     <config>
         <fields name="params" addfieldpath="/plugins/system/pixcookiesrestrict/fields">

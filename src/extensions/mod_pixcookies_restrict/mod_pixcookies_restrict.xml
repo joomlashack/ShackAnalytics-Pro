@@ -20,14 +20,6 @@
         <folder>language</folder>
     </files>
 
-    <languages>
-        <language tag="en-GB">language/en-GB/en-GB.mod_pixcookies_restrict.ini</language>
-        <language tag="en-GB">language/en-GB/en-GB.mod_pixcookies_restrict.sys.ini</language>
-        <language tag="de-DE">language/de-DE/de-DE.mod_pixcookies_restrict.ini</language>
-        <language tag="de-DE">language/de-DE/de-DE.mod_pixcookies_restrict.sys.ini</language>
-        <language tag="pl-PL">language/pl-PL/pl-PL.mod_pixcookies_restrict.ini</language>
-        <language tag="pl-PL">language/pl-PL/pl-PL.mod_pixcookies_restrict.sys.ini</language>
-    </languages>
 
     <config>
         <fields name="params" addfieldpath="/modules/mod_pixcookies_restrict/fields">

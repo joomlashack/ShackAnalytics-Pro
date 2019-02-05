@@ -14,14 +14,6 @@
         <folder>forms</folder>
         <folder>language</folder>
     </files>
-    <languages folder="language">
-        <language tag="en-GB">en-GB/en-GB.plg_content_pixtracker.ini</language>
-        <language tag="en-GB">en-GB/en-GB.plg_content_pixtracker.sys.ini</language>
-        <language tag="de-DE">de-DE/de-DE.plg_content_pixtracker.ini</language>
-        <language tag="de-DE">de-DE/de-DE.plg_content_pixtracker.sys.ini</language>
-        <language tag="pl-PL">pl-PL/pl-PL.plg_content_pixtracker.ini</language>
-        <language tag="pl-PL">pl-PL/pl-PL.plg_content_pixtracker.sys.ini</language>
-    </languages>
     <config>
         <fields name="params">
             <fieldset name="basic">

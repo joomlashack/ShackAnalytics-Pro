@@ -32,9 +32,42 @@ if (file_exists(__DIR__ . '/admin/library/Installer/AbstractScript.php')) {
     require_once __DIR__ . '/library/Installer/AbstractScript.php';
 }
 
-/**
- * Custom installer script
- */
 class com_pixtrackerInstallerScript extends AbstractScript
 {
+    /**
+     * @param string            $type
+     * @param JInstallerAdapter $parent
+     *
+     * @return void
+     * @throws Exception
+     */
+    public function postFlight($type, $parent)
+    {
+        switch ($type) {
+            case 'update':
+                $this->removeLanguageFiles();
+                break;
+
+        }
+
+        parent::postFlight($type, $parent);
+    }
+
+    /**
+     * Removes all non-localized language files
+     * Probably not needed, but better safe than sorry!
+     */
+    public function removeLanguageFiles()
+    {
+        $regex = '.*(pixtracker|pixcookies|pixanalytics).*';
+
+        $files = array_merge(
+            JFolder::files(JPATH_SITE . '/language', $regex, true, true),
+            JFolder::files(JPATH_ADMINISTRATOR . '/language', $regex, true, true)
+        );
+
+        foreach ($files as $file) {
+            JFile::delete($file);
+        }
+    }
 }
