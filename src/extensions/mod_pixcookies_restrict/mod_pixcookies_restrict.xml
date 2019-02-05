@@ -18,7 +18,6 @@
         <filename module="mod_pixcookies_restrict">mod_pixcookies_restrict.php</filename>
         <filename>mod_pixcookies_restrict.xml</filename>
         <filename>helper.php</filename>
-        <filename>index.html</filename>
         <folder>media</folder>
         <folder>tmpl</folder>
         <folder>fields</folder>
