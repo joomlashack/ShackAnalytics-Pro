@@ -7,34 +7,30 @@
  * @license         GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-// No direct access
-defined('_JEXEC') or die;
+defined('_JEXEC') or die();
 
-/**
- * Pixanalytic helper.
- *
- * @since  1.6
- */
-class PixTrackerHelper
+abstract class PixTrackerHelper
 {
     public static function isEnabled($folder, $element)
     {
-        $db    = JFactory::getDbo();
-        $query = $db->getQuery(true);
-        $query->select('enabled')
+        $db = JFactory::getDbo();
+
+        $query = $db->getQuery(true)
+            ->select('enabled')
             ->from('#__extensions')
             ->where('folder = ' . $db->q($folder))
             ->where('element = ' . $db->q($element));
         $db->setQuery($query);
-        //echo (string)$query; die();
+
         $result = (boolean)$db->loadResult();
+
         return $result;
     }
 
     /**
      * Configure the Linkbar.
      *
-     * @param   string $vName string
+     * @param string $vName string
      *
      * @return void
      */
@@ -45,15 +41,10 @@ class PixTrackerHelper
             'index.php?option=com_pixtracker&view=tags',
             $vName == 'tags'
         );
-
     }
 
     /**
-     * Gets a list of the actions that can be performed.
-     *
      * @return    JObject
-     *
-     * @since    1.6
      */
     public static function getActions()
     {
