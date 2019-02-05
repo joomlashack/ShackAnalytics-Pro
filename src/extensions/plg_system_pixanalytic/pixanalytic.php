@@ -33,7 +33,7 @@ class plgSystemPixanalytic extends JPlugin
     public function onBeforeRender()
     {
         $app = JFactory::getApplication();
-        if ($app->isAdmin() || JDEBUG) {
+        if ($app->isClient('administrator') || JDEBUG) {
             return;
         }
 
@@ -97,7 +97,7 @@ class plgSystemPixanalytic extends JPlugin
     public function onAfterRender()
     {
         $app = JFactory::getApplication();
-        if ($app->isAdmin() || JDEBUG) {
+        if ($app->isClient('administrator') || JDEBUG) {
             return;
         }
 

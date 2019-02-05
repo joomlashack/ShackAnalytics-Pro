@@ -37,7 +37,7 @@ class plgSystemPixCookiesRestrict extends JPlugin
     public function onAfterInitialise()
     {
         $app = JFactory::getApplication();
-        if ($app->isAdmin() || JDEBUG) {
+        if ($app->isClient('administrator') || JDEBUG) {
             return;
         }
 
@@ -73,7 +73,7 @@ class plgSystemPixCookiesRestrict extends JPlugin
     public function onBeforeRender()
     {
         $app = JFactory::getApplication();
-        if ($app->isAdmin() || JDEBUG) {
+        if ($app->isClient('administrator') || JDEBUG) {
             return;
         }
         if ($this->isPreventCookiesNeed()) {
@@ -88,7 +88,7 @@ class plgSystemPixCookiesRestrict extends JPlugin
     public function onAfterRender()
     {
         $app = JFactory::getApplication();
-        if ($app->isAdmin() || JDEBUG) {
+        if ($app->isClient('administrator') || JDEBUG) {
             return;
         }
 
