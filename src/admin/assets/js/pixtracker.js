@@ -1,9 +1,24 @@
 /**
- * @contact        Joomlashack <help@joomlashack.com>
- * @link            https://www.joomlashack.com
- * @copyright    Copyright © You Rock AB 2003-2017 All Rights Reserved.
- * @copyright    Copyright © Joomlashack 2018 All Rights Reserved.
- * @license        GNU General Public License version 2 or later; see LICENSE.txt
+ * @package   ShackAnalytics-Pro
+ * @contact   www.joomlashack.com, help@joomlashack.com
+ * @copyright 2003-2017 You Rock AB All Rights Reserved.
+ * @copyright 2018-2019 Joomlashack.com. All rights reserved
+ * @license   http://www.gnu.org/licenses/gpl.html GNU/GPL
+ *
+ * This file is part of ShackAnalytics-Pro.
+ *
+ * ShackAnalytics-Pro is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * ShackAnalytics-Pro is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 jQuery(function($) {
@@ -18,9 +33,7 @@ jQuery(function($) {
         }
     };
 
-    // Run on DOM ready
     $(document).ready(function() {
-
         // Toggle unpublished Articles / Menu items
         $('[id^=toggle_] label').click(function() {
             // Def vars
@@ -45,40 +58,38 @@ jQuery(function($) {
 
         // Opening modal
         $('a.modal-trigger').click(function(e) {
-            // Prevent link action
             e.preventDefault();
-            // Def vars
             var modal    = $('#pp-modal'),
                 type     = $(this).data('type'),
                 iframe   = $('[name=modal-iframe]'),
                 backdrop = '<div id="pp-backdrop" class="modal-backdrop fade in"></div>';
-            // Set data type
+
             iframe.data('type', type);
-            // Open modal
+
             $('body').append(backdrop).css({'overflow': 'hidden'});
             iframe.attr('src', $(this).attr('href')).one('load', function() {
                 modal.find('h3').hide().parent().find('[data-type=' + type + ']').show();
                 modal.addClass('in').removeClass('hide out').attr('aria-hidden', 'false');
             });
         });
-        // Triggering tools
+
         $('#pp-modal > div > button').click(function(e) {
             e.preventDefault();
-            // Def vars
+
             var iframe   = $('[name=modal-iframe]'),
                 action   = $(this).data('action'),
                 dismiss  = $(this).data('dismiss'),
                 modal    = $('#pp-modal'),
                 backdrop = $('#pp-backdrop');
-            // Trigger action in iframe
+
             iframe[0].contentWindow.Joomla.submitbutton($(iframe).data('type') + '.' + action);
-            // Set page to reload when data is stored
             if (action == 'apply' || action == 'save') {
                 modal.data('reload', true);
             }
-            // Close modal
+
             if (dismiss) {
                 modal.removeClass('in').addClass('out hide').attr('aria-hidden', 'true');
+
                 // Wait for the iframe page to load
                 iframe.one('load', function() {
                     // Reload main page
@@ -97,6 +108,7 @@ jQuery(function($) {
             var tab = 'T' + $(this).attr("href").substr(1);
             window.location.hash = tab;
         });
+
         // Load and select tab from the hash value
         var tab = window.location.hash.substr(2);
         $('ul.nav-tabs > li > a[href="#' + tab + '"]').tab('show');
