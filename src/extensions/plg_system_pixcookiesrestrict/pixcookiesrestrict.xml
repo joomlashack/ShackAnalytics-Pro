@@ -11,74 +11,54 @@
     <authorUrl>https://www.joomlashack.com</authorUrl>
 
     <files>
-        <filename plugin="pixcookiesrestrict">pixcookiesrestrict.php</filename>
-        <filename>pixcookiesrestrict.script.php</filename>
         <folder>fields</folder>
         <folder>language</folder>
-    </files>
 
+        <filename plugin="pixcookiesrestrict">pixcookiesrestrict.php</filename>
+    </files>
 
     <config>
         <fields name="params" addfieldpath="/plugins/system/pixcookiesrestrict/fields">
             <fieldset name="basic">
-                <field
-                    name="instruction"
-                    type="instruction"
+                <field name="instruction"
+                       type="instruction"
+                       label="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_INSTRUCTION_LABEL"
+                       description="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_INSTRUCTION_DESC"
+                       text="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_INSTRUCTION_TEXT"/>
 
-                    label="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_INSTRUCTION_LABEL"
-                    description="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_INSTRUCTION_DESC"
-                    text="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_INSTRUCTION_TEXT"
-                />
-                <field
-                    name="days_to_keep_the_cookie"
-                    type="text"
-                    default="365"
-                    label="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_DAYS_TO_KEEP_COOKIE_LABEL"
-                    description="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_DAYS_TO_KEEP_COOKIE_DESC"
-                />
+                <field name="days_to_keep_the_cookie"
+                       type="text"
+                       default="365"
+                       label="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_DAYS_TO_KEEP_COOKIE_LABEL"
+                       description="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_DAYS_TO_KEEP_COOKIE_DESC"/>
 
-                <field
-                    name="is_cookies_delete_js"
-                    type="radio"
-                    default="1"
-                    label="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_IS_COOKIES_DELETE_JS_LABEL"
-                    description="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_IS_COOKIES_DELETE_JS_DESC">
-                    <option
-                        value="0">PLG_SYSTEM_PIXCOOKIESRESTRICT_DISABLED
-                    </option>
-                    <option
-                        value="1">PLG_SYSTEM_PIXCOOKIESRESTRICT_ENABLED
-                    </option>
+                <field name="is_cookies_delete_js"
+                       type="radio"
+                       default="1"
+                       label="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_IS_COOKIES_DELETE_JS_LABEL"
+                       description="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_IS_COOKIES_DELETE_JS_DESC">
+                    <option value="0">PLG_SYSTEM_PIXCOOKIESRESTRICT_DISABLED</option>
+                    <option value="1">PLG_SYSTEM_PIXCOOKIESRESTRICT_ENABLED</option>
                 </field>
-                <field
-                    name="scripts"
-                    type="textarea"
-                    default=""
-                    label="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_SCRIPTS_LABEL"
-                    description="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_SCRIPTS_DESC"
-                    rows="10"
-                    cols="5"
-                    filter="raw"
-                />
+
+                <field name="scripts"
+                       type="textarea"
+                       label="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_SCRIPTS_LABEL"
+                       description="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_SCRIPTS_DESC"
+                       rows="10"
+                       filter="raw"/>
             </fieldset>
+
             <fieldset name="advanced">
-                <field
-                    name="is_exclude_admin_cookie"
-                    type="radio"
-                    default="1"
-                    label="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_IS_EXCLUDE_ADMIN_COOKIE_LABEL"
-                    description="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_IS_EXCLUDE_ADMIN_COOKIE_DESC">
-                    <option
-                        value="0">JNO
-                    </option>
-                    <option
-                        value="1">JYES
-                    </option>
+                <field name="is_exclude_admin_cookie"
+                       type="radio"
+                       default="1"
+                       label="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_IS_EXCLUDE_ADMIN_COOKIE_LABEL"
+                       description="PLG_SYSTEM_PIXCOOKIESRESTRICT_FIELD_IS_EXCLUDE_ADMIN_COOKIE_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
                 </field>
             </fieldset>
         </fields>
     </config>
-
-    <scriptfile>pixcookiesrestrict.script.php</scriptfile>
-
 </extension>
