@@ -13,25 +13,27 @@
 
     <scriptfile>script.installer.php</scriptfile>
 
-    <install> <!-- Runs on install -->
+    <install>
         <sql>
-            <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+            <file driver="mysql" charset="utf8">sql/install/mysql/install.sql</file>
         </sql>
     </install>
-    <uninstall> <!-- Runs on uninstall -->
+
+    <uninstall>
         <sql>
-            <file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+            <file driver="mysql" charset="utf8">sql/install/mysql/uninstall.sql</file>
         </sql>
     </uninstall>
-    <update> <!-- Runs on update -->
+
+    <update>
         <schemas>
-            <schemapath type="mysql">sql/updates/mysql</schemapath>
+            <schemapath type="mysql" charset="utf8">sql/updates/mysql</schemapath>
         </schemas>
     </update>
 
     <administration>
         <menu>COM_PIXTRACKER</menu>
-        <files>
+        <files folder="admin">
             <folder>assets</folder>
             <folder>controllers</folder>
             <folder>helpers</folder>
@@ -46,25 +48,20 @@
             <filename>controller.php</filename>
             <filename>pixtracker.php</filename>
         </files>
-        <languages folder="language">
-            <language tag="en-GB">en-GB/en-GB.com_pixtracker.ini</language>
-            <language tag="en-GB">en-GB/en-GB.com_pixtracker.sys.ini</language>
-            <language tag="de-DE">de-DE/de-DE.com_pixtracker.ini</language>
-            <language tag="de-DE">de-DE/de-DE.com_pixtracker.sys.ini</language>
-            <language tag="pl-PL">pl-PL/pl-PL.com_pixtracker.ini</language>
-            <language tag="pl-PL">pl-PL/pl-PL.com_pixtracker.sys.ini</language>
-        </languages>
     </administration>
+
+    <updateservers>
+        <server type="extension" priority="1" name="Stable Release"><![CDATA[https://deploy.ostraining.com/client/update/pro/stable/com_pixtracker/]]></server>
+    </updateservers>
 
     <alledia>
         <element>shacktracker</element>
         <namespace>ShackTracker</namespace>
         <license>pro</license>
-        <targetplatform>3.9</targetplatform>
+        <targetplatform>3.7</targetplatform>
         <phpminimum>5.6</phpminimum>
 
         <relatedExtensions downgrade="true">
-
             <extension type="library"
                        element="allediaframework"
                        downgrade="false">AllediaFramework</extension>
@@ -116,5 +113,3 @@
         <include>AllediaFreeDefaultFiles</include>
     </alledia>
 </extension>
-    <!-- Component built by the Joomla Component Creator -->
-    <!-- http://www.component-creator.com/ -->
