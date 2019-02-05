@@ -10,101 +10,80 @@
     <version>0.0.1</version>
     <description>PLG_SYSTEM_PIXANALYTIC_DESC</description>
 
-    <scriptfile>pixanalytic.script.php</scriptfile>
-
     <files>
         <folder>language</folder>
 
         <filename plugin="pixanalytic">pixanalytic.php</filename>
     </files>
+
     <config>
         <fields name="params">
             <fieldset name="basic">
-                <field
-                    name="analytics_mode"
-                    type="list"
-                    label="PLG_SYSTEM_PIXANALYTIC_FIELD_ANALYTICS_MODE_LABEL"
-                    description="PLG_SYSTEM_PIXANALYTIC_FIELD_ANALYTICS_MODE_DESC"
-                    size="1"
-                    default="0"
-                    class="chzn-color-state"
-                >
+                <field name="analytics_mode"
+                       type="list"
+                       label="PLG_SYSTEM_PIXANALYTIC_FIELD_ANALYTICS_MODE_LABEL"
+                       description="PLG_SYSTEM_PIXANALYTIC_FIELD_ANALYTICS_MODE_DESC"
+                       size="1"
+                       default="0"
+                       class="chzn-color-state">
                     <option value="universal">PLG_SYSTEM_PIXANALYTIC_OPTION_UNIVERSAL_MODE</option>
                     <option value="classic">PLG_SYSTEM_PIXANALYTIC_OPTION_CLASSIC_MODE</option>
                     <option value="0">JDISABLED</option>
                 </field>
 
-                <field
-                    name="universal_account_id"
-                    type="text"
-                    label="PLG_SYSTEM_PIXANALYTIC_FIELD_UNIVERSAL_ACCOUNTID_LABEL"
-                    description="PLG_SYSTEM_PIXANALYTIC_FIELD_UNIVERSAL_ACCOUNTID_DESC"
-                    default=""
-                    showon="analytics_mode:universal"
-                />
+                <field name="universal_account_id"
+                       type="text"
+                       label="PLG_SYSTEM_PIXANALYTIC_FIELD_UNIVERSAL_ACCOUNTID_LABEL"
+                       description="PLG_SYSTEM_PIXANALYTIC_FIELD_UNIVERSAL_ACCOUNTID_DESC"
+                       showon="analytics_mode:universal"/>
 
-                <field
-                    name="account_id"
-                    type="text"
-                    label="PLG_SYSTEM_PIXANALYTIC_FIELD_CLASSIC_ACCOUNTID_LABEL"
-                    description="PLG_SYSTEM_PIXANALYTIC_FIELD_CLASSIC_ACCOUNTID_DESC"
-                    default=""
-                    showon="analytics_mode:classic"
-                />
+                <field name="account_id"
+                       type="text"
+                       label="PLG_SYSTEM_PIXANALYTIC_FIELD_CLASSIC_ACCOUNTID_LABEL"
+                       description="PLG_SYSTEM_PIXANALYTIC_FIELD_CLASSIC_ACCOUNTID_DESC"
+                       showon="analytics_mode:classic"/>
 
-                <field
-                    name="ip_as_clientid"
-                    type="radio"
-                    label="PLG_SYSTEM_PIXANALYTIC_FIELD_IP_AS_CLIENTID_LABEL"
-                    description="PLG_SYSTEM_PIXANALYTIC_FIELD_IP_AS_CLIENTID_DESC"
-                    default="0"
-                    class="btn-group btn-group-yesno"
-                    showon="analytics_mode:universal"
-                >
+                <field name="ip_as_clientid"
+                       type="radio"
+                       label="PLG_SYSTEM_PIXANALYTIC_FIELD_IP_AS_CLIENTID_LABEL"
+                       description="PLG_SYSTEM_PIXANALYTIC_FIELD_IP_AS_CLIENTID_DESC"
+                       default="0"
+                       class="btn-group btn-group-yesno"
+                       showon="analytics_mode:universal">
                     <option value="1">JYES</option>
                     <option value="0">JNO</option>
                 </field>
 
-                <field
-                    name="universal_cookie_domain"
-                    type="text"
-                    label="PLG_SYSTEM_PIXANALYTIC_FIELD_COOKIE_DOMAIN_LABEL"
-                    description="PLG_SYSTEM_PIXANALYTIC_FIELD_COOKIE_DOMAIN_DESC"
-                    default=""
-                    showon="analytics_mode:universal[AND]ip_as_clientid:0"
-                />
+                <field name="universal_cookie_domain"
+                       type="text"
+                       label="PLG_SYSTEM_PIXANALYTIC_FIELD_COOKIE_DOMAIN_LABEL"
+                       description="PLG_SYSTEM_PIXANALYTIC_FIELD_COOKIE_DOMAIN_DESC"
+                       showon="analytics_mode:universal[AND]ip_as_clientid:0"/>
 
-                <field
-                    name="classic_cookie_domain"
-                    type="text"
-                    label="PLG_SYSTEM_PIXANALYTIC_FIELD_COOKIE_DOMAIN_LABEL"
-                    description="PLG_SYSTEM_PIXANALYTIC_FIELD_COOKIE_DOMAIN_DESC"
-                    default=""
-                    showon="analytics_mode:classic"
-                />
+                <field name="classic_cookie_domain"
+                       type="text"
+                       label="PLG_SYSTEM_PIXANALYTIC_FIELD_COOKIE_DOMAIN_LABEL"
+                       description="PLG_SYSTEM_PIXANALYTIC_FIELD_COOKIE_DOMAIN_DESC"
+                       showon="analytics_mode:classic"/>
 
-                <field
-                    name="anonymize_ip"
-                    type="radio"
-                    label="PLG_SYSTEM_PIXANALYTIC_FIELD_ANONYMIZE_IP_LABEL"
-                    description="PLG_SYSTEM_PIXANALYTIC_FIELD_ANONYMIZE_IP_DESC"
-                    default="0"
-                    class="btn-group btn-group-yesno"
-                    showon="analytics_mode:universal"
-                >
+                <field name="anonymize_ip"
+                       type="radio"
+                       label="PLG_SYSTEM_PIXANALYTIC_FIELD_ANONYMIZE_IP_LABEL"
+                       description="PLG_SYSTEM_PIXANALYTIC_FIELD_ANONYMIZE_IP_DESC"
+                       default="0"
+                       class="btn-group btn-group-yesno"
+                       showon="analytics_mode:universal">
                     <option value="1">JYES</option>
                     <option value="0">JNO</option>
                 </field>
 
-                <field
-                    name="enchanced_attribution_enabled"
-                    type="radio"
-                    label="PLG_SYSTEM_PIXANALYTIC_FIELD_ENCHANCED_ATTRIBUTION_LABEL"
-                    description="PLG_SYSTEM_PIXANALYTIC_FIELD_ENCHANCED_ATTRIBUTION_DESC"
-                    default="0"
-                    class="btn-group btn-group-yesno"
-                    showon="analytics_mode:classic"
-                >
+                <field name="enchanced_attribution_enabled"
+                       type="radio"
+                       label="PLG_SYSTEM_PIXANALYTIC_FIELD_ENCHANCED_ATTRIBUTION_LABEL"
+                       description="PLG_SYSTEM_PIXANALYTIC_FIELD_ENCHANCED_ATTRIBUTION_DESC"
+                       default="0"
+                       class="btn-group btn-group-yesno"
+                       showon="analytics_mode:classic">
                     <option value="1">JYES</option>
                     <option value="0">JNO</option>
                 </field>
