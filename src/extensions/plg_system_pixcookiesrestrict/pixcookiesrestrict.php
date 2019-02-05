@@ -22,34 +22,35 @@
  * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+use Joomla\CMS\Application\CMSApplication;
+
 defined('_JEXEC') or die;
 
 jimport('joomla.application.web.webclient');
 
 class plgSystemPixCookiesRestrict extends JPlugin
 {
-    public function __construct(&$subject, $config)
-    {
-        parent::__construct($subject, $config);
-        $this->loadLanguage();
-    }
+    protected $autoloadLanguage = true;
+
+    /**
+     * @var CMSApplication
+     */
+    protected $app = null;
 
     public function onAfterInitialise()
     {
-        $app = JFactory::getApplication();
-        if ($app->isClient('administrator') || JDEBUG) {
+        if ($this->app->isClient('administrator') || JDEBUG) {
             return;
         }
 
-        if (JRequest::getInt('pixCookieRestrictIsAllow', -1, 'POST') == 1) {
+        if ($this->app->input->post->getInt('pixCookieRestrictIsAllow', -1) == 1) {
             if (JLoader::import('modules.mod_pixcookies_restrict.helper', JPATH_ROOT)) {
                 ModPixCookiesRestrictHelper::setCookiesAllowed(true);
             }
-        } else {
-            if (JRequest::getInt('pixCookieRestrictIsAllow', -1, 'POST') == 0) {
-                if (JLoader::import('modules.mod_pixcookies_restrict.helper', JPATH_ROOT)) {
-                    ModPixCookiesRestrictHelper::setCookiesAllowed(false);
-                }
+
+        } elseif ($this->app->input->post->getInt('pixCookieRestrictIsAllow', -1) == 0) {
+            if (JLoader::import('modules.mod_pixcookies_restrict.helper', JPATH_ROOT)) {
+                ModPixCookiesRestrictHelper::setCookiesAllowed(false);
             }
         }
 
@@ -72,14 +73,14 @@ class plgSystemPixCookiesRestrict extends JPlugin
 
     public function onBeforeRender()
     {
-        $app = JFactory::getApplication();
-        if ($app->isClient('administrator') || JDEBUG) {
+        if ($this->app->isClient('administrator') || JDEBUG) {
             return;
         }
+
         if ($this->isPreventCookiesNeed()) {
-            $messages = $app->getMessageQueue();
+            $messages = $this->app->getMessageQueue();
             if (count($messages)) {
-                $app->enqueueMessage(JText::_('PLG_SYSTEM_PIXCOOKIESRESTRICT_WARNING'), 'warning');
+                $this->app->enqueueMessage(JText::_('PLG_SYSTEM_PIXCOOKIESRESTRICT_WARNING'), 'warning');
             }
             $this->addScripts();
         }
@@ -87,8 +88,7 @@ class plgSystemPixCookiesRestrict extends JPlugin
 
     public function onAfterRender()
     {
-        $app = JFactory::getApplication();
-        if ($app->isClient('administrator') || JDEBUG) {
+        if ($this->app->isClient('administrator') || JDEBUG) {
             return;
         }
 
@@ -116,9 +116,10 @@ class plgSystemPixCookiesRestrict extends JPlugin
                 }
             }
             $pattern = "/<meta.*http-equiv\s*=\s*[\'\"]?Set-Cookie[\'\"]?.*>/i";
-            $doc     = JResponse::getBody();
+            $doc     = $this->app->getBody();
             $doc     = preg_replace($pattern, '<!-- ' . JText::_('PLG_SYSTEM_PIXCOOKIESRESTRICT_CUTED') . ' -->', $doc);
-            JResponse::setBody($doc);
+
+            $this->app->setBody($doc);
 
             if (function_exists('headers_list')) {
                 $headers = headers_list();
@@ -126,11 +127,9 @@ class plgSystemPixCookiesRestrict extends JPlugin
 
                 foreach ($headers as $header) {
                     if (preg_match('/Set-Cookie/', $header)) {
-                        $parts  = explode(';', $header);
-                        $name   = '';
-                        $time   = 0;
-                        $domain = $conf->get('config.cookie_domain', '');
-                        $path   = $conf->get('config.cookie_path', '/');
+                        $parts = explode(';', $header);
+                        $name  = '';
+                        $path  = $conf->get('config.cookie_path', '/');
 
                         foreach ($parts as $part) {
                             $part = trim($part);
@@ -138,30 +137,42 @@ class plgSystemPixCookiesRestrict extends JPlugin
                                 $name = substr($part, stripos($part, 'Set-Cookie: ') + 12);
                                 $name = substr($name, 0, strpos($name, '='));
                             }
-                            /*if( preg_match( '/expires=/', $part ) )
-                            {
-                                $time = time( substr( $part, 8 ) );
-                            }*/
+
                             if (preg_match('/path=/', $part)) {
                                 $path = substr($part, 5);
                             }
 
                         }
                         if ($adminCookieName != $name && trim($name) != '') {
-                            header('Set-Cookie: ' . $name . '=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT; path=' . $path,
-                                true);
-                            header('Set-Cookie: ' . $name . '=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT; path=' . $path . '; domain=.' . $_SERVER['HTTP_HOST'],
-                                true);
+                            header(
+                                sprintf(
+                                    'Set-Cookie: %s=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT; path=%s',
+                                    $name,
+                                    $path
+                                ),
+                                true
+                            );
+
+                            header(
+                                sprintf(
+                                    'Set-Cookie: %s=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT; path=%s; domain=.%s',
+                                    $name,
+                                    $path,
+                                    $_SERVER['HTTP_HOST']
+                                ),
+                                true
+                            );
                         }
                     }
                 }
             }
+
         } else {
             $scripts = $this->params->get('scripts', '');
             if ($scripts != '') {
-                $body = JFactory::getApplication()->getBody();
+                $body = $this->app->getBody();
                 $body = str_ireplace('</body>', $scripts . '</body>', $body);
-                JFactory::getApplication()->setBody($body);
+                $this->app->setBody($body);
             }
         }
     }
@@ -174,14 +185,20 @@ class plgSystemPixCookiesRestrict extends JPlugin
         }
 
         $doc = JFactory::getDocument();
-        $doc->addScript(JURI::root() . 'modules/mod_pixcookies_restrict/media/js/pix_cookies_restrict.js');
+
+        JHtml::_('script', 'modules/mod_pixcookies_restrict/media/js/pix_cookies_restrict.js');
         $doc->addScriptDeclaration("var pixCookieRestrict_isCookiesDeleteJs={$isCookiesDeleteJs};");
+
         $adminCookieName = self::getAdminCookieName();
         $excludeList     = $this->params->get('is_exclude_admin_cookie', 1) ? "'{$adminCookieName}'" : "";
         $doc->addScriptDeclaration("var pixCookieRestrict_excludeFromDelList=[{$excludeList}];");
 
-        $doc->addScriptDeclaration('var pixCookieRestrict_days_to_keep_cookie=' . (int)$this->params->get('days_to_keep_the_cookie',
-                365) . ';');
+        $doc->addScriptDeclaration(
+            sprintf(
+                'var pixCookieRestrict_days_to_keep_cookie=%s;',
+                (int)$this->params->get('days_to_keep_the_cookie', 365)
+            )
+        );
 
         if ($isCookiesDeleteJs) {
             $webClient = new JWebClient();
@@ -208,11 +225,10 @@ class plgSystemPixCookiesRestrict extends JPlugin
                     '});');
             }
         }
-
     }
 
     public static function getAdminCookieName()
     {
-        return MD5(JApplication::getHash('administrator'));
+        return MD5(JApplicationHelper::getHash('administrator'));
     }
 }
