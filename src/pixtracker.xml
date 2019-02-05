@@ -99,6 +99,7 @@
                        group="system"
                        publish="true"
                        uninstall="true"
+                       ordering="last"
                        element="pixcookiesrestrict">plg_system_pixcookiesrestrict</extension>
 
             <extension type="plugin"
