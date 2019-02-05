@@ -11,11 +11,6 @@ class PlgContentPixanalytic extends JPlugin
 {
     protected $autoloadLanguage = true;
 
-    public function __construct(&$subject, $config)
-    {
-        parent::__construct($subject, $config);
-    }
-
     /**
      * Adds additional fields to the user editing form
      *
