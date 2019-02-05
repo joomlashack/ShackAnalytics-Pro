@@ -35,6 +35,6 @@ if (file_exists(__DIR__ . '/admin/library/Installer/AbstractScript.php')) {
 /**
  * Custom installer script
  */
-class com_pixanalyticInstallerScript extends AbstractScript
+class com_pixtrackerInstallerScript extends AbstractScript
 {
 }

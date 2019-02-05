@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="component" version="3.9" method="upgrade">
-    <name>com_pixanalytic</name>
+    <name>com_pixtracker</name>
     <creationDate>November 13 2018</creationDate>
     <copyright>Copyright (C) 2018. All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
@@ -9,53 +9,57 @@
     <authorUrl>https://www.joomlashack.com</authorUrl>
     <version>0.0.1</version>
     <variant>PRO</variant>
-    <description>COM_PIXANALYTIC_COMPONENT_DESC</description>
+    <description>COM_PIXTRACKER_XML_DESCRIPTION</description>
 
     <scriptfile>script.installer.php</scriptfile>
 
-    <install>
+    <install> <!-- Runs on install -->
         <sql>
             <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
         </sql>
     </install>
-
-    <uninstall>
+    <uninstall> <!-- Runs on uninstall -->
         <sql>
             <file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
         </sql>
     </uninstall>
+    <update> <!-- Runs on update -->
+        <schemas>
+            <schemapath type="mysql">sql/updates/mysql</schemapath>
+        </schemas>
+    </update>
 
     <administration>
-
-        <files folder="admin">
+        <menu>COM_PIXTRACKER</menu>
+        <files>
             <folder>assets</folder>
             <folder>controllers</folder>
-			<folder>form</folder>
             <folder>helpers</folder>
             <folder>language</folder>
-			<folder>library</folder>
             <folder>models</folder>
             <folder>sql</folder>
             <folder>tables</folder>
             <folder>views</folder>
+
             <filename>access.xml</filename>
             <filename>config.xml</filename>
             <filename>controller.php</filename>
             <filename>index.html</filename>
-            <filename>pixanalytic.php</filename>
+            <filename>pixtracker.php</filename>
         </files>
+        <languages folder="language">
+            <language tag="en-GB">en-GB/en-GB.com_pixtracker.ini</language>
+            <language tag="en-GB">en-GB/en-GB.com_pixtracker.sys.ini</language>
+            <language tag="de-DE">de-DE/de-DE.com_pixtracker.ini</language>
+            <language tag="de-DE">de-DE/de-DE.com_pixtracker.sys.ini</language>
+            <language tag="pl-PL">pl-PL/pl-PL.com_pixtracker.ini</language>
+            <language tag="pl-PL">pl-PL/pl-PL.com_pixtracker.sys.ini</language>
+        </languages>
     </administration>
 
-    <updateservers>
-        <server type="extension"
-                priority="1"
-                name="ShackAnalytics-Pro">
-            <![CDATA[https://deploy.ostraining.com/client/update/pro/stable/com_pixanalytic]]></server>
-    </updateservers>
-
     <alledia>
-        <element>shackanalyticspro</element>
-        <namespace>ShackAnalyticsPro</namespace>
+        <element>shacktracker</element>
+        <namespace>ShackTracker</namespace>
         <license>pro</license>
         <targetplatform>3.9</targetplatform>
         <phpminimum>5.6</phpminimum>
@@ -79,10 +83,6 @@
                        publish="true"
                        downgrade="false"
                        ordering="last">OSMyLicensesManager</extension>
-
-            <extension type="component"
-                       element="pixtracker"
-                       uninstall="true">com_pixtracker</extension>
 
             <extension type="plugin"
                        group="system"
@@ -117,3 +117,5 @@
         <include>AllediaFreeDefaultFiles</include>
     </alledia>
 </extension>
+    <!-- Component built by the Joomla Component Creator -->
+    <!-- http://www.component-creator.com/ -->

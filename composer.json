@@ -5,8 +5,8 @@
     "license"          : "GPL-2+",
     "type"             : "joomla.component",
     "extra"            : {
-        "element"        : "com_pixanalytic",
-        "element-short"  : "pixanalytic",
+        "element"        : "com_pixtracker",
+        "element-short"  : "pixtracker",
         "name"           : "ShackAnalytics",
         "client"         : "administrator",
         "package-license": "pro"
