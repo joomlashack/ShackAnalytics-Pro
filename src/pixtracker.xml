@@ -60,7 +60,7 @@
     </administration>
 
     <updateservers>
-        <server type="extension" priority="1" name="Stable Release"><![CDATA[https://deploy.ostraining.com/client/update/pro/stable/com_pixtracker/]]></server>
+        <server type="extension" priority="1" name="Shack Analytics Pro"><![CDATA[https://deploy.ostraining.com/client/update/pro/stable/com_pixtracker/]]></server>
     </updateservers>
 
     <alledia>
