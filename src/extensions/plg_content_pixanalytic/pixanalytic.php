@@ -47,7 +47,7 @@ class PlgContentPixanalytic extends JPlugin
         $item = $this->getItem($data->id);
         if ($item) {
             $data->pixanalytic                = array();
-            $data->pixanalytic['tracking_id'] = $item->pixanalytic_tag_id;
+            $data->pixanalytic['tracking_id'] = $item->pixtracker_tag_id;
         }
         return true;
     }
@@ -64,14 +64,14 @@ class PlgContentPixanalytic extends JPlugin
         $query = $db->getQuery(true);
 
         if (!$this->getItem($article->id)) {
-            $query->insert('#__pixanalytic_content');
-            $query->set('pixanalytic_content_id = ' . (int)$article->id);
+            $query->insert('#__pixtracker_content');
+            $query->set('pixtracker_content_id = ' . (int)$article->id);
         } else {
-            $query->update('#__pixanalytic_content');
-            $query->where('pixanalytic_content_id = ' . (int)$article->id);
+            $query->update('#__pixtracker_content');
+            $query->where('pixtracker_content_id = ' . (int)$article->id);
         }
 
-        $query->set('pixanalytic_tag_id = ' . (int)$data['pixanalytic']['tracking_id']);
+        $query->set('pixtracker_tag_id = ' . (int)$data['pixanalytic']['tracking_id']);
         //print_r( (string)$query ); die();
         if (!$db->setQuery($query)->execute()) {
             //print_r( $db->getErrorMsg() ); die();
@@ -84,8 +84,8 @@ class PlgContentPixanalytic extends JPlugin
         $db    = JFactory::getDbo();
         $query = $db->getQuery(true);
         $query->select('tbl.*')
-            ->from('#__pixanalytic_content AS tbl')
-            ->where('pixanalytic_content_id = ' . (int)$id);
+            ->from('#__pixtracker_content AS tbl')
+            ->where('pixtracker_content_id = ' . (int)$id);
         return $db->setQuery($query)->loadObject();
     }
 

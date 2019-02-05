@@ -14,7 +14,7 @@
                 type="sql"
                 label="PLG_CONTENT_PIXANALYTIC_FIELD_TRACKING_ID_LABEL"
                 description="PLG_CONTENT_PIXANALYTIC_FIELD_TRACKING_ID_DESC"
-                query="SELECT pixanalytic_tag_id AS value, name AS name FROM #__pixanalytic_tags"
+                query="SELECT pixtracker_tag_id AS value, name AS name FROM #__pixtracker_tags"
                 key_field="value"
                 value_field="name"
             >

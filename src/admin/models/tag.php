@@ -149,7 +149,7 @@ class PixTrackerModelTag extends JModelAdmin
         foreach ($pks as $pk) {
             if ($table->load($pk, true)) {
                 // Reset the id to create a new record.
-                $table->pixanalytic_tag_id = 0;
+                $table->pixtracker_tag_id = 0;
 
                 if (!$table->check()) {
                     throw new Exception($table->getError());
