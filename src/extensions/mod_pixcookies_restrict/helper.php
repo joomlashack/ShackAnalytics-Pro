@@ -22,31 +22,42 @@
  * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+use Joomla\Registry\Registry;
+
 defined('_JEXEC') or die();
 
-class ModPixCookiesRestrictHelper
+abstract class ModPixCookiesRestrictHelper
 {
-    protected static $_isCookiesAllowed = null;
+    /**
+     * @var bool
+     */
+    protected static $isCookiesAllowed = null;
 
+    /**
+     * @param Registry $params
+     */
     public static function init($params)
     {
         if ($params->get('pix_style') == 'legacy' || $params->get('pix_style') == null) {
-            $document = JFactory::getDocument();
-            $document->addStyleSheet(JURI::base() . 'modules/mod_pixcookies_restrict/media/css/pix_cookies_restrict.css');
+            JHtml::_('stylesheet', 'modules/mod_pixcookies_restrict/media/css/pix_cookies_restrict.css');
         }
     }
 
     public static function isCookiesAllowed()
     {
-        if (self::$_isCookiesAllowed == null) {
-            self::$_isCookiesAllowed = JRequest::getBool('pixCookieRestrictIsAllow', false, 'cookie');
+        if (self::$isCookiesAllowed == null) {
+            self::$isCookiesAllowed = JFactory::getApplication()->input->cookie->getBool(
+                'pixCookieRestrictIsAllow',
+                false
+            );
         }
-        return self::$_isCookiesAllowed;
+
+        return self::$isCookiesAllowed;
     }
 
     public static function setCookiesAllowed($isAllowed = true)
     {
-        self::$_isCookiesAllowed = $isAllowed;
+        self::$isCookiesAllowed = $isAllowed;
 
         $plugin       = JPluginHelper::getPlugin('system', 'pixcookiesrestrict');
         $pluginParams = new JRegistry();
@@ -56,7 +67,7 @@ class ModPixCookiesRestrictHelper
         $conf   = JFactory::getConfig();
         $domain = $conf->get('config.cookie_domain', '');
         $path   = $conf->get('config.cookie_path', '/');
-        setcookie('pixCookieRestrictIsAllow', self::$_isCookiesAllowed, time() + (int)$days * 86400, $path, $domain);
+        setcookie('pixCookieRestrictIsAllow', self::$isCookiesAllowed, time() + (int)$days * 86400, $path, $domain);
 
         JFactory::getApplication()->redirect(JURI::current());
     }
