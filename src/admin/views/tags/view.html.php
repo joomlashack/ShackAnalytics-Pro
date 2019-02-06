@@ -171,7 +171,7 @@ class PixTrackerViewTags extends JViewLegacy
     /**
      * Method to order fields
      *
-     * @return void
+     * @return string[]
      */
     protected function getSortFields()
     {

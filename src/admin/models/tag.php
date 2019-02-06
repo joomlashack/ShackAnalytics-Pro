@@ -30,40 +30,16 @@ class PixTrackerModelTag extends JModelAdmin
 
     protected $item = null;
 
-    /**
-     * Returns a reference to the a Table object, always creating it.
-     *
-     * @param   string $type   The table type to instantiate
-     * @param   string $prefix A prefix for the table class name. Optional.
-     * @param   array  $config Configuration array for model. Optional.
-     *
-     * @return    JTable    A database object
-     *
-     * @since    1.6
-     */
     public function getTable($type = 'Tag', $prefix = 'PixTrackerTable', $config = array())
     {
         return JTable::getInstance($type, $prefix, $config);
     }
 
-    /**
-     * Method to get the record form.
-     *
-     * @param   array   $data     An optional array of data for the form to interogate.
-     * @param   boolean $loadData True if the form is to load its own data (default case), false if not.
-     *
-     * @return  JForm  A JForm object on success, false on failure
-     *
-     * @since    1.6
-     */
     public function getForm($data = array(), $loadData = true)
     {
-        // Initialise variables.
-        $app = JFactory::getApplication();
-
-        // Get the form.
         $form = $this->loadForm(
-            'com_pixtracker.tag', 'tag',
+            'com_pixtracker.tag',
+            'tag',
             array(
                 'control'   => 'jform',
                 'load_data' => $loadData
@@ -71,19 +47,12 @@ class PixTrackerModelTag extends JModelAdmin
         );
 
         if (empty($form)) {
-            return false;
+            return null;
         }
 
         return $form;
     }
 
-    /**
-     * Method to get the data that should be injected in the form.
-     *
-     * @return   mixed  The data for the form.
-     *
-     * @since    1.6
-     */
     protected function loadFormData()
     {
         // Check the session for previously entered form data.
@@ -101,31 +70,12 @@ class PixTrackerModelTag extends JModelAdmin
     }
 
     /**
-     * Method to get a single record.
+     * Method to duplicate a Tag
      *
-     * @param   integer $pk The id of the primary key.
+     * @param int[] $pks An array of primary key IDs.
      *
-     * @return  mixed    Object on success, false on failure.
-     *
-     * @since    1.6
-     */
-    public function getItem($pk = null)
-    {
-        if ($item = parent::getItem($pk)) {
-            // Do any procesing on fields here if needed
-        }
-
-        return $item;
-    }
-
-    /**
-     * Method to duplicate an Tag
-     *
-     * @param   array &$pks An array of primary key IDs.
-     *
-     * @return  boolean  True if successful.
-     *
-     * @throws  Exception
+     * @return boolean
+     * @throws Exception
      */
     public function duplicate(&$pks)
     {
@@ -174,15 +124,6 @@ class PixTrackerModelTag extends JModelAdmin
         return true;
     }
 
-    /**
-     * Prepare and sanitise the table prior to saving.
-     *
-     * @param   JTable $table Table Object
-     *
-     * @return void
-     *
-     * @since    1.6
-     */
     protected function prepareTable($table)
     {
         jimport('joomla.filter.output');

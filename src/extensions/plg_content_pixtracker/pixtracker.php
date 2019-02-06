@@ -22,16 +22,18 @@
  * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+use Joomla\CMS\Application\CMSApplication;
+
 defined('_JEXEC') or die;
 
 class PlgContentPixTracker extends JPlugin
 {
     protected $autoloadLanguage = true;
 
-    public function __construct(&$subject, $config)
-    {
-        parent::__construct($subject, $config);
-    }
+    /**
+     * @var CMSApplication
+     */
+    protected $app = null;
 
     /**
      * Adds additional fields to the user editing form
@@ -51,21 +53,25 @@ class PlgContentPixTracker extends JPlugin
         }
         $name = $form->getName();
 
-        if (!in_array($name, $this->getContextNames()) || !JComponentHelper::getComponent('com_pixtracker',
-                true)->enabled) {
+        if (!in_array($name, $this->getContextNames())
+            || !JComponentHelper::getComponent('com_pixtracker', true)->enabled
+        ) {
             return true;
         }
         JForm::addFormPath(__DIR__ . '/forms');
         $form->loadFile('pixtracker', false);
+
         return true;
     }
 
     public function onContentPrepareData($context, &$data)
     {
-        if (!in_array($context, $this->getContextNames()) || !JComponentHelper::getComponent('com_pixtracker',
-                true)->enabled) {
+        if (!in_array($context, $this->getContextNames())
+            || !JComponentHelper::getComponent('com_pixtracker', true)->enabled
+        ) {
             return true;
         }
+
         $was_array = false;
         if (is_array($data)) {
             $data      = new JObject($data);
@@ -79,17 +85,19 @@ class PlgContentPixTracker extends JPlugin
         if ($was_array) {
             $data = $data->getProperties();
         }
+
         return true;
     }
 
     public function onContentAfterSave($context, $article, $isNew)
     {
-        if (!in_array($context, $this->getContextNames()) || !JComponentHelper::getComponent('com_pixtracker',
-                true)->enabled) {
-            return true;
+        if (!in_array($context, $this->getContextNames())
+            || !JComponentHelper::getComponent('com_pixtracker', true)->enabled
+        ) {
+            return;
         }
-        $input = JFactory::getApplication()->input;
-        $data  = $input->post->get('jform', array(), 'array');
+
+        $data  = $this->app->input->post->get('jform', array(), 'array');
 
         $db    = JFactory::getDbo();
         $query = $db->getQuery(true);
@@ -101,6 +109,7 @@ class PlgContentPixTracker extends JPlugin
                     $query->set($key . ' = ' . (int)$article->id);
                 }
             }
+
         } else {
             $query->update('#__pixtracker_content');
             foreach ($this->getContextNames() as $key => $row) {
@@ -111,10 +120,7 @@ class PlgContentPixTracker extends JPlugin
         }
 
         $query->set('pixtracker_tag_id = ' . (int)$data['pixtracker']['tracking_id']);
-        if (!$db->setQuery($query)->execute()) {
-            //print_r( $db->getErrorMsg() ); die();
-        }
-
+        $db->setQuery($query)->execute();
     }
 
     protected function getItem($id, $context)
@@ -129,6 +135,7 @@ class PlgContentPixTracker extends JPlugin
                 $query->where($key . ' = ' . (int)$id);
             }
         }
+
         return $db->setQuery($query)->loadObject();
     }
 

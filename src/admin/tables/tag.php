@@ -28,27 +28,11 @@ use Joomla\Utilities\ArrayHelper;
 
 class PixTrackerTabletag extends JTable
 {
-    /**
-     * Constructor
-     *
-     * @param   JDatabase &$db A database connector object
-     */
     public function __construct(&$db)
     {
         parent::__construct('#__pixtracker_tags', 'pixtracker_tag_id', $db);
     }
 
-    /**
-     * Overloaded bind function to pre-process the params.
-     *
-     * @param   array $array  Named array
-     * @param   mixed $ignore Optional array or list of parameters to ignore
-     *
-     * @return  null|string  null is operation was satisfactory, otherwise returns an error
-     *
-     * @see     JTable:bind
-     * @since   1.5
-     */
     public function bind($array, $ignore = '')
     {
         $input = JFactory::getApplication()->input;
@@ -223,17 +207,6 @@ class PixTrackerTabletag extends JTable
         return 'com_pixtracker.tag.' . (int)$this->$k;
     }
 
-    /**
-     * Returns the parent asset's id. If you have a tree structure, retrieve the parent's id using the external key
-     * field
-     *
-     * @param   JTable  $table Table name
-     * @param   integer $id    Id
-     *
-     * @see JTable::_getAssetParentId
-     *
-     * @return mixed The id on success, false on failure.
-     */
     protected function _getAssetParentId(JTable $table = null, $id = null)
     {
         // We will retrieve the parent-asset from the Asset-table

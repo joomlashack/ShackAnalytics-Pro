@@ -64,9 +64,6 @@ class JFormFieldForeignKey extends JFormField
         // The column that the field shows in the input
         $this->value_field = (string)$this->getAttribute('value_field');
 
-        // Initialize variables.
-        $html = '';
-
         // Load all the field options
         $db    = JFactory::getDbo();
         $query = $db->getQuery(true);

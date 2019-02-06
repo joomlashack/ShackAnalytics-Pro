@@ -89,11 +89,7 @@ class PlgContentPixanalytic extends JPlugin
         }
 
         $query->set('pixtracker_tag_id = ' . (int)$data['pixanalytic']['tracking_id']);
-        //print_r( (string)$query ); die();
-        if (!$db->setQuery($query)->execute()) {
-            //print_r( $db->getErrorMsg() ); die();
-        }
-
+        $db->setQuery($query)->execute();
     }
 
     protected function getItem($id)
