@@ -54,6 +54,7 @@
                 <field name="show_text_field"
                        type="radio"
                        default="1"
+                       class="btn-group btn-group-yesno"
                        label="MOD_PIXCOOKIES_RESTRICT_FIELD_SHOW_TEXT_LABEL"
                        description="MOD_PIXCOOKIES_RESTRICT_SHOW_FIELD_TEXT_DESC">
                     <option value="0">JNO</option>
