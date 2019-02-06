@@ -162,9 +162,19 @@ class PixTrackerViewTags extends JViewLegacy
             )
         );
 
+       JHtmlSidebar::addEntry(
+            'Shack Analytics System Plugin',
+            'index.php?option=com_plugins&task=plugin.edit&extension_id=' . PixTrackerHelper::getShackAnalyticsPluginId('system','pixanalytic')
+        );
+
         JHtmlSidebar::addEntry(
-            'PLUGIN!',
-            'index.php?option=com_plugins&task=plugin.edit&extension_id=10015'
+            'Shack Analytics Content Plugin',
+            'index.php?option=com_plugins&task=plugin.edit&extension_id=' . PixTrackerHelper::getShackAnalyticsPluginId('content','pixanalytic')
+        );
+
+        JHtmlSidebar::addEntry(
+            'Shack Tracker Content Plugin',
+            'index.php?option=com_plugins&task=plugin.edit&extension_id=' . PixTrackerHelper::getShackAnalyticsPluginId('content','pixtracker')
         );
     }
 
