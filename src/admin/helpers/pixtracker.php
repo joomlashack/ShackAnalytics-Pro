@@ -84,7 +84,6 @@ abstract class PixTrackerHelper
     public static function addPluginSidebarLink($type, $element, $title = null)
     {
         if ($plugin = JPluginHelper::getPlugin($type, $element)) {
-            // Use standard plugin name language constant
             $extension = "PLG_{$type}_{$element}";
             $path      = JPATH_SITE . strtolower("/plugins/{$type}/{$element}");
 
