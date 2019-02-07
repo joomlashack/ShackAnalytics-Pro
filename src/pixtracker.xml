@@ -97,7 +97,7 @@
 
             <extension type="plugin"
                        group="system"
-                       publish="true"
+                       publish="false"
                        uninstall="true"
                        ordering="last"
                        element="pixcookiesrestrict">plg_system_pixcookiesrestrict</extension>
