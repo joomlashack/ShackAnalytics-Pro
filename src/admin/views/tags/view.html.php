@@ -83,6 +83,7 @@ class PixTrackerViewTags extends JViewLegacy
         $this->addToolbar();
 
         $this->sidebar = JHtmlSidebar::render();
+
         parent::display($tpl);
     }
 
@@ -142,18 +143,6 @@ class PixTrackerViewTags extends JViewLegacy
                 $this->state->get('filter.state'),
                 true
             )
-        );
-
-        JHtmlSidebar::addEntry(
-            JText::_('PLG_CONTENT_PIXANALYTIC'),
-            'index.php?option=com_plugins&task=plugin.edit&extension_id=' . PixTrackerHelper::getShackAnalyticsPluginId('content',
-                'pixanalytic')
-        );
-
-        JHtmlSidebar::addEntry(
-            JText::_('PLG_SYSTEM_PIXCOOKIESRESTRICT'),
-            'index.php?option=com_plugins&task=plugin.edit&extension_id=' . PixTrackerHelper::getShackAnalyticsPluginId('system',
-                'pixcookiesrestrict')
         );
     }
 

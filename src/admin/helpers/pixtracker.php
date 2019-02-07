@@ -40,6 +40,9 @@ abstract class PixTrackerHelper
             'index.php?option=com_pixtracker&view=tags',
             $vName == 'tags'
         );
+
+        static::addPluginSidebarLink('content', 'pixanalytic');
+        static::addPluginSidebarLink('system', 'pixcookiesrestrict');
     }
 
     /**
@@ -69,28 +72,28 @@ abstract class PixTrackerHelper
         return $result;
     }
 
-
-
-    public static function getShackAnalyticsPluginId($folder,$element)
+    /**
+     * Add an edit link to the sidebar for plugins
+     *
+     * @param string $type
+     * @param string $element
+     * @param string $title
+     *
+     * @return void
+     */
+    public static function addPluginSidebarLink($type, $element, $title = null)
     {
-        $db    = JFactory::getDbo();
-        $query = $db->getQuery(true)
-            ->select($db->quoteName('extension_id'))
-            ->from($db->quoteName('#__extensions'))
-            ->where($db->quoteName('folder') . ' = ' . $db->quote($folder))
-            ->where($db->quoteName('element') . ' = ' . $db->quote($element));
+        if ($plugin = JPluginHelper::getPlugin($type, $element)) {
+            // Use standard plugin name language constant
+            $extension = "PLG_{$type}_{$element}";
+            $path      = JPATH_SITE . strtolower("/plugins/{$type}/{$element}");
 
-        $db->setQuery($query);
+            JFactory::getLanguage()->load($extension, $path);
 
-        try
-        {
-            $result = (int) $db->loadResult();
+            JHtmlSidebar::addEntry(
+                JText::_($title ?: $extension),
+                'index.php?option=com_plugins&task=plugin.edit&extension_id=' . $plugin->id
+            );
         }
-        catch (RuntimeException $e)
-        {
-            JError::raiseWarning(500, $e->getMessage());
-        }
-
-        return $result;
     }
 }
