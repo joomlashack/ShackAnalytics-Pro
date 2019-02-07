@@ -88,57 +88,41 @@ class PixTrackerViewTags extends JViewLegacy
 
     protected function addToolbar()
     {
-        require_once JPATH_COMPONENT . '/helpers/pixtracker.php';
-
         $state = $this->get('State');
-        $canDo = PixTrackerHelper::getActions($state->get('filter.category_id'));
+        $canDo = PixTrackerHelper::getActions();
 
         JToolBarHelper::title(JText::_('COM_PIXTRACKER_TITLE_TAGS'), 'tags.png');
 
-        // Check if the form exists before showing the add/edit buttons
-        $formPath = JPATH_COMPONENT_ADMINISTRATOR . '/views/tag';
+        if ($canDo->get('core.create')) {
+            JToolBarHelper::addNew('tag.add', 'JTOOLBAR_NEW');
+            JToolbarHelper::custom('tags.duplicate', 'copy.png', 'copy_f2.png', 'JTOOLBAR_DUPLICATE', true);
+        }
 
-        if (file_exists($formPath)) {
-            if ($canDo->get('core.create')) {
-                JToolBarHelper::addNew('tag.add', 'JTOOLBAR_NEW');
-                JToolbarHelper::custom('tags.duplicate', 'copy.png', 'copy_f2.png', 'JTOOLBAR_DUPLICATE', true);
-            }
-
-            if ($canDo->get('core.edit') && isset($this->items[0])) {
-                JToolBarHelper::editList('tag.edit', 'JTOOLBAR_EDIT');
-            }
+        if ($canDo->get('core.edit')) {
+            JToolBarHelper::editList('tag.edit', 'JTOOLBAR_EDIT');
         }
 
         if ($canDo->get('core.edit.state')) {
-            if (isset($this->items[0]->state)) {
-                JToolBarHelper::divider();
-                JToolBarHelper::custom('tags.publish', 'publish.png', 'publish_f2.png', 'JTOOLBAR_PUBLISH', true);
-                JToolBarHelper::custom('tags.unpublish', 'unpublish.png', 'unpublish_f2.png', 'JTOOLBAR_UNPUBLISH',
-                    true);
-            } elseif (isset($this->items[0])) {
-                // If this component does not use state then show a direct delete button as we can not trash
-                JToolBarHelper::deleteList('', 'tags.delete', 'JTOOLBAR_DELETE');
-            }
+            JToolBarHelper::custom('tags.publish', 'publish.png', 'publish_f2.png', 'JTOOLBAR_PUBLISH', true);
+            JToolBarHelper::custom(
+                'tags.unpublish',
+                'unpublish.png',
+                'unpublish_f2.png',
+                'JTOOLBAR_UNPUBLISH',
+                true
+            );
 
-            if (isset($this->items[0]->state)) {
-                JToolBarHelper::divider();
-                JToolBarHelper::archiveList('tags.archive', 'JTOOLBAR_ARCHIVE');
-            }
+            JToolBarHelper::divider();
 
-            if (isset($this->items[0]->checked_out)) {
-                JToolBarHelper::custom('tags.checkin', 'checkin.png', 'checkin_f2.png', 'JTOOLBAR_CHECKIN', true);
-            }
-        }
-
-        // Show trash and delete for components that uses the state field
-        if (isset($this->items[0]->state)) {
             if ($state->get('filter.state') == -2 && $canDo->get('core.delete')) {
                 JToolBarHelper::deleteList('', 'tags.delete', 'JTOOLBAR_EMPTY_TRASH');
-                JToolBarHelper::divider();
-            } elseif ($canDo->get('core.edit.state')) {
+
+            } else {
                 JToolBarHelper::trash('tags.trash', 'JTOOLBAR_TRASH');
-                JToolBarHelper::divider();
             }
+
+            JToolBarHelper::archiveList('tags.archive', 'JTOOLBAR_ARCHIVE');
+
         }
 
         if ($canDo->get('core.admin')) {
