@@ -46,8 +46,14 @@ class PixTrackerViewTags extends JViewLegacy
      */
     protected $extra_sidebar = '';
 
+    /**
+     * @var bool
+     */
     protected $content_plugin;
 
+    /**
+     * @var bool
+     */
     protected $system_plugin;
 
     /**
@@ -80,13 +86,6 @@ class PixTrackerViewTags extends JViewLegacy
         parent::display($tpl);
     }
 
-    /**
-     * Add the page title and toolbar.
-     *
-     * @return void
-     *
-     * @since    1.6
-     */
     protected function addToolbar()
     {
         require_once JPATH_COMPONENT . '/helpers/pixtracker.php';
@@ -146,7 +145,6 @@ class PixTrackerViewTags extends JViewLegacy
             JToolBarHelper::preferences('com_pixtracker');
         }
 
-        // Set sidebar action - New in 3.0
         JHtmlSidebar::setAction('index.php?option=com_pixtracker&view=tags');
 
         JHtmlSidebar::addFilter(
