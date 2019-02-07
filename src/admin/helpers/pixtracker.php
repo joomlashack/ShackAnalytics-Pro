@@ -26,22 +26,6 @@ defined('_JEXEC') or die();
 
 abstract class PixTrackerHelper
 {
-    public static function isEnabled($folder, $element)
-    {
-        $db = JFactory::getDbo();
-
-        $query = $db->getQuery(true)
-            ->select('enabled')
-            ->from('#__extensions')
-            ->where('folder = ' . $db->q($folder))
-            ->where('element = ' . $db->q($element));
-        $db->setQuery($query);
-
-        $result = (boolean)$db->loadResult();
-
-        return $result;
-    }
-
     /**
      * Configure the Linkbar.
      *

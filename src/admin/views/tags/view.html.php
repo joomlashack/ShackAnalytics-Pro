@@ -70,8 +70,8 @@ class PixTrackerViewTags extends JViewLegacy
         $this->state          = $this->get('State');
         $this->items          = $this->get('Items');
         $this->pagination     = $this->get('Pagination');
-        $this->content_plugin = PixTrackerHelper::isEnabled('content', 'pixtracker');
-        $this->system_plugin  = PixTrackerHelper::isEnabled('system', 'pixanalytic');
+        $this->content_plugin = JPluginHelper::isEnabled('content', 'pixtracker');
+        $this->system_plugin  = JPluginHelper::isEnabled('system', 'pixanalytic');
 
         // Check for errors.
         if (count($errors = $this->get('Errors'))) {
@@ -146,12 +146,14 @@ class PixTrackerViewTags extends JViewLegacy
 
         JHtmlSidebar::addEntry(
             JText::_('PLG_CONTENT_PIXANALYTIC'),
-            'index.php?option=com_plugins&task=plugin.edit&extension_id=' . PixTrackerHelper::getShackAnalyticsPluginId('content','pixanalytic')
+            'index.php?option=com_plugins&task=plugin.edit&extension_id=' . PixTrackerHelper::getShackAnalyticsPluginId('content',
+                'pixanalytic')
         );
 
         JHtmlSidebar::addEntry(
             JText::_('PLG_SYSTEM_PIXCOOKIESRESTRICT'),
-            'index.php?option=com_plugins&task=plugin.edit&extension_id=' . PixTrackerHelper::getShackAnalyticsPluginId('system','pixcookiesrestrict')
+            'index.php?option=com_plugins&task=plugin.edit&extension_id=' . PixTrackerHelper::getShackAnalyticsPluginId('system',
+                'pixcookiesrestrict')
         );
     }
 
