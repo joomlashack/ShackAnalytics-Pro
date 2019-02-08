@@ -83,14 +83,31 @@ abstract class PixTrackerHelper
      */
     public static function addPluginSidebarLink($type, $element, $title = null)
     {
-        if ($plugin = JPluginHelper::getPlugin($type, $element)) {
+        $db = JFactory::getDbo();
+
+        $query = $db->getQuery(true)
+            ->select(
+                array(
+                    'extension_id AS id',
+                    'name'
+                )
+            )
+            ->from('#__extensions')
+            ->where(
+                array(
+                    'folder = ' . $db->quote($type),
+                    'element =' . $db->quote($element)
+                )
+            );
+
+        if ($plugin = $db->setQuery($query)->loadObject()) {
             $extension = "PLG_{$type}_{$element}";
             $path      = JPATH_SITE . strtolower("/plugins/{$type}/{$element}");
 
             JFactory::getLanguage()->load($extension, $path);
 
             JHtmlSidebar::addEntry(
-                JText::_($title ?: $extension),
+                JText::_($title ?: $plugin->name),
                 'index.php?option=com_plugins&task=plugin.edit&extension_id=' . $plugin->id
             );
         }
