@@ -41,7 +41,7 @@ abstract class PixTrackerHelper
             $vName == 'tags'
         );
 
-        static::addPluginSidebarLink('content', 'pixtracker');
+        static::addPluginSidebarLink('system', 'pixanalytic');
         static::addPluginSidebarLink('system', 'pixcookiesrestrict');
     }
 
