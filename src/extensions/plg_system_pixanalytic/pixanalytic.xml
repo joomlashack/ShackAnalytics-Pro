@@ -2,12 +2,12 @@
 <extension version="3.7" type="plugin" group="system" method="upgrade">
     <name>plg_system_pixanalytic</name>
     <author>Joomlashack</author>
-    <creationDate>February 05 2019</creationDate>
+    <creationDate>February 11 2019</creationDate>
     <copyright>Copyright (C) 2018. All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
     <authorEmail>help@joomlashack.com</authorEmail>
     <authorUrl>https://www.joomlashack.com</authorUrl>
-    <version>0.0.2b1</version>
+    <version>0.1.0</version>
     <description>PLG_SYSTEM_PIXANALYTIC_DESC</description>
 
     <files>
