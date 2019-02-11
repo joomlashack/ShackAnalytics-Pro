@@ -41,7 +41,7 @@ abstract class PixTrackerHelper
             $vName == 'tags'
         );
 
-        static::addPluginSidebarLink('content', 'pixtracker');
+        static::addPluginSidebarLink('system', 'pixanalytic');
         static::addPluginSidebarLink('system', 'pixcookiesrestrict');
     }
 
@@ -101,7 +101,7 @@ abstract class PixTrackerHelper
             );
 
         if ($plugin = $db->setQuery($query)->loadObject()) {
-            $extension = "PLG_{$type}_{$element}";
+            $extension = "plg_{$type}_{$element}";
             $path      = JPATH_SITE . strtolower("/plugins/{$type}/{$element}");
 
             JFactory::getLanguage()->load($extension, $path);
