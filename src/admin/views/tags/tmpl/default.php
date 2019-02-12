@@ -168,7 +168,7 @@ if (!empty($this->extra_sidebar)) {
                         </th>
                     <?php endif; ?>
 
-                    <th class='left'>
+                    <th width="1%" class="nowrap left">
                         <?php echo JHtml::_('grid.sort', 'COM_PIXTRACKER_TAGS_PIXTRACKER_TAG_ID',
                             'a.`pixtracker_tag_id`', $listDirn, $listOrder); ?>
                     </th>
