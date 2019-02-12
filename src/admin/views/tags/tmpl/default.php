@@ -168,13 +168,13 @@ if (!empty($this->extra_sidebar)) {
                         </th>
                     <?php endif; ?>
 
-                    <th width="1%" class="nowrap left">
-                        <?php echo JHtml::_('grid.sort', 'COM_PIXTRACKER_TAGS_PIXTRACKER_TAG_ID',
-                            'a.`pixtracker_tag_id`', $listDirn, $listOrder); ?>
-                    </th>
                     <th class='left'>
                         <?php echo JHtml::_('grid.sort', 'COM_PIXTRACKER_TAGS_NAME', 'a.`name`', $listDirn,
                             $listOrder); ?>
+                    </th>
+                    <th width="1%" class="nowrap left">
+                        <?php echo JHtml::_('grid.sort', 'COM_PIXTRACKER_TAGS_PIXTRACKER_TAG_ID',
+                            'a.`pixtracker_tag_id`', $listDirn, $listOrder); ?>
                     </th>
                 </tr>
                 </thead>
@@ -228,10 +228,6 @@ if (!empty($this->extra_sidebar)) {
                         <?php endif; ?>
 
                         <td>
-
-                            <?php echo $item->pixtracker_tag_id; ?>
-                        </td>
-                        <td>
                             <?php if (isset($item->checked_out) && $item->checked_out && ($canEdit || $canChange)) : ?>
                                 <?php echo JHtml::_('jgrid.checkedout', $i, $item->editor, $item->checked_out_time,
                                     'tags.', $canCheckin); ?>
@@ -242,6 +238,9 @@ if (!empty($this->extra_sidebar)) {
                             <?php else : ?>
                                 <?php echo $this->escape($item->name); ?>
                             <?php endif; ?>
+                        </td>
+                        <td>
+                            <?php echo $item->pixtracker_tag_id; ?>
                         </td>
                     </tr>
                 <?php endforeach; ?>
