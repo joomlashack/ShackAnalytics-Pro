@@ -6,9 +6,10 @@
             type="sql"
             label="COM_PIXTRACKER_FORM_LBL_DEFAULT_ID"
             description="COM_PIXTRACKER_FORM_DESC_DEFAULT_ID"
+            multiple="multiple"
+            default="0"
             query="SELECT pixtracker_tag_id AS value, name AS name FROM #__pixtracker_tags WHERE state = 1 ORDER BY name" key_field="value" value_field="name"
         >
-            <option value="0">COM_PIXTRACKER_FORM_SELECT_DEFAULT_ID</option>
         </field>
     </fieldset>
     <fieldset
