@@ -1,32 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <config>
     <fieldset label="COM_PIXTRACKER" name="pixtracker">
-        <field
-            name="default_id"
-            type="sql"
-            label="COM_PIXTRACKER_FORM_LBL_DEFAULT_ID"
-            description="COM_PIXTRACKER_FORM_DESC_DEFAULT_ID"
-            multiple="multiple"
-            default="0"
-            query="SELECT pixtracker_tag_id AS value, name AS name FROM #__pixtracker_tags WHERE state = 1 ORDER BY name" key_field="value" value_field="name"
-        >
+        <field name="default_id"
+               type="sql"
+               label="COM_PIXTRACKER_FORM_LBL_DEFAULT_ID"
+               description="COM_PIXTRACKER_FORM_DESC_DEFAULT_ID"
+               multiple="multiple"
+               default="0"
+               query="SELECT pixtracker_tag_id AS value, name AS name FROM #__pixtracker_tags WHERE state = 1 ORDER BY name" key_field="value" value_field="name">
         </field>
     </fieldset>
-    <fieldset
-        name="permissions"
-        description="JCONFIG_PERMISSIONS_DESC"
-        label="JCONFIG_PERMISSIONS_LABEL"
-    >
-        <field
-            name="rules"
-            type="rules"
-            component="com_pixtracker"
-            class="inputbox"
-            filter="rules"
-            validate="rules"
-            label="JCONFIG_PERMISSIONS_LABEL"
-            section="component"
-        />
+
+    <fieldset name="permissions"
+              description="JCONFIG_PERMISSIONS_DESC"
+              label="JCONFIG_PERMISSIONS_LABEL">
+        <field name="rules"
+               type="rules"
+               component="com_pixtracker"
+               class="inputbox"
+               filter="rules"
+               validate="rules"
+               label="JCONFIG_PERMISSIONS_LABEL"
+               section="component"/>
     </fieldset>
 </config>
     <!--
@@ -100,6 +95,4 @@
 
     http://docs.joomla.org/Usergroup_parameter_type
     <field name="myusergroups" type="usergroup" default="" label="Select a user group" description="" />
-
-
     -->
