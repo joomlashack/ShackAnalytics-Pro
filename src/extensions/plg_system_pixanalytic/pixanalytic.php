@@ -69,13 +69,13 @@ class plgSystemPixanalytic extends JPlugin
             }
 
             $comp_params = JComponentHelper::getParams('com_pixtracker');
-            $id          = (int)$comp_params->get('default_id', 0);
+            $id          = $comp_params->get('default_id', 0);
             if ($id != 0) {
                 $ids[] = $id;
             }
 
             if (count($ids) > 0) {
-                $str = 'tbl.pixtracker_tag_id = ' . implode(' OR tbl.pixtracker_tag_id = ', $ids);
+                $str = 'tbl.pixtracker_tag_id = ' . implode(' OR tbl.pixtracker_tag_id = ', $ids[1]);
                 $query->clear();
                 $query->select('tbl.head_script')
                     ->from('#__pixtracker_tags tbl')
@@ -200,13 +200,13 @@ class plgSystemPixanalytic extends JPlugin
             }
 
             $comp_params = JComponentHelper::getParams('com_pixtracker');
-            $id          = (int)$comp_params->get('default_id', 0);
+            $id          = $comp_params->get('default_id', 0);
             if ($id != 0) {
                 $ids[] = $id;
             }
 
             if (count($ids) > 0) {
-                $str = 'tbl.pixtracker_tag_id = ' . implode(' OR tbl.pixtracker_tag_id = ', $ids);
+                $str = 'tbl.pixtracker_tag_id = ' . implode(' OR tbl.pixtracker_tag_id = ', $ids[1]);
                 $query->clear();
                 $query->select('tbl.script')
                     ->from('#__pixtracker_tags tbl')
