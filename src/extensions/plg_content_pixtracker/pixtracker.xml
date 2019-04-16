@@ -2,12 +2,12 @@
 <extension version="3.7" type="plugin" group="content" method="upgrade">
     <name>plg_content_pixtracker</name>
     <author>Joomlashack</author>
-    <creationDate>February 11 2019</creationDate>
+    <creationDate>April 16 2019</creationDate>
     <copyright>Copyright (C) 2018. All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
     <authorEmail>help@joomlashack.com</authorEmail>
     <authorUrl>https://www.joomlashack.com</authorUrl>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
     <description>PLG_CONTENT_PIXTRACKER_DESC</description>
 
     <files>
