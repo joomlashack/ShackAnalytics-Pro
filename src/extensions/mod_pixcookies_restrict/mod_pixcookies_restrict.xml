@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="module" version="3.7" client="site" method="upgrade">
     <name>mod_pixcookies_restrict</name>
-    <creationDate>April 18 2019</creationDate>
-    <version>1.0.3</version>
+    <creationDate>April 17 2019</creationDate>
+    <version>1.0.3b1</version>
     <description>MOD_PIXCOOKIES_RESTRICT_DESC</description>
     <author>Joomlashack</author>
     <copyright>Copyright (C) 2018. All rights reserved.</copyright>
