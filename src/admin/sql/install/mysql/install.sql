@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS `#__pixtracker_tags` (
   `script` text NOT NULL,
   `image` varchar(255) DEFAULT NULL,
   `head_script` text,
+  `head_custom` text,
   PRIMARY KEY (`pixtracker_tag_id`)
 ) DEFAULT CHARSET=utf8;
 

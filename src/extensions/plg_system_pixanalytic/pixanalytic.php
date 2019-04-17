@@ -87,9 +87,25 @@ class plgSystemPixanalytic extends JPlugin
                 if ($data) {
                     $doc = JFactory::getDocument();
                     $doc->addScriptDeclaration(implode(PHP_EOL, $data));
-                    return;
+
                 }
 
+                $str = 'tbl.pixtracker_tag_id = ' . implode(' OR tbl.pixtracker_tag_id = ', $ids[1]);
+                $query->clear();
+                $query->select('tbl.head_custom')
+                    ->from('#__pixtracker_tags tbl')
+                    ->where($str)
+                    ->andWhere('tbl.state = 1');
+
+                $data = $db->setQuery($query)->loadColumn();
+                //print_r( $data ); die();
+                if ($data) {
+                    $doc = JFactory::getDocument();
+                    $doc->addCustomTag(implode(PHP_EOL, $data));
+
+                }
+
+                return;
             }
         }
     }

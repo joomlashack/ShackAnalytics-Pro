@@ -50,6 +50,19 @@
                 option_off="Yes"
             />
             <field
+                name="head_custom"
+                type="textarea"
+                class="input-xxlarge"
+                label="COM_PIXTRACKER_FORM_LBL_TAG_HEAD_CUSTOM"
+                description="COM_PIXTRACKER_FORM_DESC_TAG_HEAD_CUSTOM"
+                hint="COM_PIXTRACKER_FORM_HINT_TAG_HEAD_CUSTOM"
+                required="false"
+                rows="16"
+                filter="raw"
+                option_on="Yes"
+                option_off="Yes"
+            />
+            <field
                 name="script"
                 type="textarea"
                 class="input-xxlarge"
