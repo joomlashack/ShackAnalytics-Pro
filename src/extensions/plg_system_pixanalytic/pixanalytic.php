@@ -105,8 +105,9 @@ class plgSystemPixanalytic extends JPlugin
                 //print_r( $data ); die();
                 if ($data) {
                     $doc = JFactory::getDocument();
-                    $doc->addCustomTag(implode(PHP_EOL, $data));
-
+                    if ($doc instanceof JDocumentHtml) {
+                        $doc->addCustomTag(implode(PHP_EOL, $data));
+                    }
                 }
             }
         }
