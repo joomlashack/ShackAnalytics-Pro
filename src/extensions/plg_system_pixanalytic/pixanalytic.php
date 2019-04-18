@@ -87,7 +87,6 @@ class plgSystemPixanalytic extends JPlugin
                     ->andWhere('tbl.state = 1');
 
                 $data = $db->setQuery($query)->loadColumn();
-                //print_r( $data ); die();
                 if ($data) {
                     $doc = JFactory::getDocument();
                     $doc->addScriptDeclaration(implode(PHP_EOL, $data));
@@ -102,7 +101,6 @@ class plgSystemPixanalytic extends JPlugin
                     ->andWhere('tbl.state = 1');
 
                 $data = $db->setQuery($query)->loadColumn();
-                //print_r( $data ); die();
                 if ($data) {
                     $doc = JFactory::getDocument();
                     if ($doc instanceof JDocumentHtml) {
