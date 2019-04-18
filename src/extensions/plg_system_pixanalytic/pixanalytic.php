@@ -128,8 +128,9 @@ class plgSystemPixanalytic extends JPlugin
 
         $script = '';
 
-        if ($params->classicAccountId != '' && $params->classicModeEnabled && $this->isCookiesAllowed()) {
-
+        if ($params->classicAccountId != ''
+            && $params->classicModeEnabled && $this->isCookiesAllowed()
+        ) {
             $script .= "var _gaq = _gaq || [];";
 
             if ($params->enchancedAttributionEnabled) {
@@ -323,8 +324,9 @@ class plgSystemPixanalytic extends JPlugin
 
         $params->ipAsClientId = $this->params->get('ip_as_clientid', '0') == '1';
 
-        $params->anonymizeIp = ($this->params->get('anonymize_ip',
-            '0') == '1' ? "_pixGAnalytics('set', 'anonymizeIp', true);\n" : '');
+        $params->anonymizeIp = ($this->params->get('anonymize_ip', '0') == '1')
+            ? "_pixGAnalytics('set', 'anonymizeIp', true);\n"
+            : '';
 
         return $params;
     }
