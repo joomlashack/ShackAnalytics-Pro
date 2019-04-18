@@ -337,10 +337,12 @@ class plgSystemPixanalytic extends JPlugin
      */
     protected function getClientId()
     {
+        $server = JFactory::getApplication()->input->server;
+
         return md5(
-            (!empty($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '') .
-            (!empty($_SERVER['HTTP_X_FORWARDED_FOR']) ? $_SERVER['HTTP_X_FORWARDED_FOR'] : '') .
-            (!empty($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : '')
+            $server->getString('REMOTE_ADDR', '')
+            . $server->getString('HTTP_X_FORWARDED_FOR', '')
+            . $server->getString('HTTP_USER_AGENT', '')
         );
     }
 
