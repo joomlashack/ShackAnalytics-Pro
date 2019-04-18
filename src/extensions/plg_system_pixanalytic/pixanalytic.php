@@ -30,6 +30,10 @@ class plgSystemPixanalytic extends JPlugin
 {
     protected static $components = array();
 
+    /**
+     * @return void
+     * @throws Exception
+     */
     public function onBeforeRender()
     {
         $app = JFactory::getApplication();
@@ -37,7 +41,7 @@ class plgSystemPixanalytic extends JPlugin
             return;
         }
 
-        if ($this->isCookiesAllowed() && /*JComponentHelper::getComponent( 'com_pixtracker', true )->enabled*/
+        if ($this->isCookiesAllowed() &&
             self::getComponent('com_pixtracker', true)->enabled) {
             $ids   = array();
             $db    = JFactory::getDbo();
@@ -104,12 +108,14 @@ class plgSystemPixanalytic extends JPlugin
                     $doc->addCustomTag(implode(PHP_EOL, $data));
 
                 }
-
-                return;
             }
         }
     }
 
+    /**
+     * @return void
+     * @throws Exception
+     */
     public function onAfterRender()
     {
         $app = JFactory::getApplication();
@@ -148,9 +154,7 @@ class plgSystemPixanalytic extends JPlugin
         }
 
         if ($params->universalAccountId != '' && $params->universalModeEnabled) {
-
             if ($params->ipAsClientId) {
-
                 // Ip-as-client_id does not use cookies.
                 $script .=
                     "(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){" .
@@ -160,11 +164,10 @@ class plgSystemPixanalytic extends JPlugin
                     "_pixGAnalytics('create', '{$params->universalAccountId}', {cookieDomain: '{$params->universalCookieDomain}', 'storage': 'none', clientId:'{$this->getClientId()}'});" .
                     $params->anonymizeIp .
                     "_pixGAnalytics('send', 'pageview');\n";
-            } else {
 
+            } else {
                 // In regular mode we need to be blessed to create cookies
                 if ($this->isCookiesAllowed()) {
-
                     $script .=
                         "(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){" .
                         "(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o)," .
@@ -181,8 +184,8 @@ class plgSystemPixanalytic extends JPlugin
             $script = "\n\n<script type=\"text/javascript\">\n" . $script . "\n</script>\n\n";
 
             $out = JResponse::getBody();
-            $out = $this->str_lreplace('</head>', $script . '</head>', $out);
             JResponse::setBody($out);
+            $out = $this->strLReplace('</head>', $script . '</head>', $out);
         }
 
         if ($this->isCookiesAllowed() && JComponentHelper::getComponent('com_pixtracker', true)->enabled) {
@@ -235,18 +238,26 @@ class plgSystemPixanalytic extends JPlugin
                     $body = JFactory::getApplication()->getBody();
                     $body = str_ireplace('</body>', implode(PHP_EOL, $data) . '</body>', $body);
                     JFactory::getApplication()->setBody($body);
-                    return;
                 }
-
             }
         }
     }
 
-    private function str_lreplace($search, $replace, $subject)
+    /**
+     * @param string $search
+     * @param string $replace
+     * @param string $subject
+     *
+     * @return string|string[]
+     */
+    private function strLReplace($search, $replace, $subject)
     {
         return preg_replace('~(.*)' . preg_quote($search, '~') . '~', '$1' . $replace, $subject, 1);
     }
 
+    /**
+     * @return bool
+     */
     private function isCookiesAllowed()
     {
         if (JLoader::import('modules.mod_pixcookies_restrict.helper', JPATH_ROOT)) {
@@ -258,6 +269,8 @@ class plgSystemPixanalytic extends JPlugin
     /**
      * Normalizes params and returns it.
      * Set defaults if param is not set.
+     *
+     * @return stdClass
      */
     private function getParams()
     {
@@ -315,26 +328,40 @@ class plgSystemPixanalytic extends JPlugin
         return $params;
     }
 
-    function getClientId()
+    /**
+     * @return string
+     * @throws Exception
+     */
+    protected function getClientId()
     {
         return md5(
             (!empty($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '') .
             (!empty($_SERVER['HTTP_X_FORWARDED_FOR']) ? $_SERVER['HTTP_X_FORWARDED_FOR'] : '') .
             (!empty($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : '')
         );
-
     }
 
+    /**
+     * @TODO: This method sucks
+     *
+     * @param string $option
+     * @param bool   $strict
+     *
+     * @return mixed|stdClass
+     */
     protected static function getComponent($option, $strict = false)
     {
         if (!isset(static::$components[$option])) {
             if (static::load($option)) {
                 $result = static::$components[$option];
+
             } else {
-                $result          = new stdClass;
-                $result->enabled = $strict ? false : true;
-                $result->params  = new Registry;
+                $result = (object)array(
+                    'enabled' => $strict ? false : true,
+                    'params'  => new Registry()
+                );
             }
+
         } else {
             $result = static::$components[$option];
         }
@@ -348,6 +375,11 @@ class plgSystemPixanalytic extends JPlugin
         return $result;
     }
 
+    /**
+     * @param string $option
+     *
+     * @return bool
+     */
     protected static function load($option)
     {
         $db    = JFactory::getDbo();
@@ -392,5 +424,4 @@ class plgSystemPixanalytic extends JPlugin
 
         return true;
     }
-
 }
