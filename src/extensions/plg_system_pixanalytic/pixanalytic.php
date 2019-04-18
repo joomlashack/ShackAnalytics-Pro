@@ -185,9 +185,9 @@ class plgSystemPixanalytic extends JPlugin
         if (!empty($script)) {
             $script = "\n\n<script type=\"text/javascript\">\n" . $script . "\n</script>\n\n";
 
-            $out = JResponse::getBody();
-            JResponse::setBody($out);
+            $out = $app->getBody();
             $out = $this->strLReplace('</head>', $script . '</head>', $out);
+            $app->setBody($out);
         }
 
         if ($this->isCookiesAllowed() && JComponentHelper::getComponent('com_pixtracker', true)->enabled) {
