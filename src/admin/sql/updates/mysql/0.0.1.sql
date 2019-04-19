@@ -27,5 +27,3 @@ CREATE TABLE IF NOT EXISTS `#__pixtracker_tags` (
   `image` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`pixtracker_tag_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
-
