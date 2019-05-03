@@ -9,7 +9,9 @@
         "element-short"  : "pixtracker",
         "name"           : "ShackAnalytics",
         "client"         : "administrator",
-        "package-license": "pro"
+        "package-license": "pro",
+        "target-platform": "3.*",
+        "infourl"        : "/changelog/shack-analytics/"
     },
     "authors"          : [
         {
