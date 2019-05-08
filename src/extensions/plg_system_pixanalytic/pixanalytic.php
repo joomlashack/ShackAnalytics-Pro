@@ -86,13 +86,22 @@ class plgSystemPixanalytic extends JPlugin
                 $ids[] = $id;
             }
 
-            if (count($ids) > 0) {
-                $str = 'tbl.pixtracker_tag_id = ' . implode(' OR tbl.pixtracker_tag_id = ', $ids[1]);
-                $query->clear();
-                $query->select('tbl.head_script')
+            $ids = array_filter(array_map('intval', $ids));
+            if ($ids) {
+                $whereIds = sprintf(
+                    'tbl.pixtracker_tag_id IN (%s)',
+                    join(',', $ids)
+                );
+
+                $query->clear()
+                    ->select('tbl.head_script')
                     ->from('#__pixtracker_tags tbl')
-                    ->where($str)
-                    ->andWhere('tbl.state = 1');
+                    ->where(
+                        array(
+                            $whereIds,
+                            'tbl.state = 1'
+                        )
+                    );
 
                 $data = $db->setQuery($query)->loadColumn();
                 if ($data) {
@@ -101,12 +110,15 @@ class plgSystemPixanalytic extends JPlugin
 
                 }
 
-                $str = 'tbl.pixtracker_tag_id = ' . implode(' OR tbl.pixtracker_tag_id = ', $ids[1]);
-                $query->clear();
-                $query->select('tbl.head_custom')
+                $query->clear()
+                    ->select('tbl.head_custom')
                     ->from('#__pixtracker_tags tbl')
-                    ->where($str)
-                    ->andWhere('tbl.state = 1');
+                    ->where(
+                        array(
+                            $whereIds,
+                            'tbl.state = 1'
+                        )
+                    );
 
                 $data = $db->setQuery($query)->loadColumn();
                 if ($data) {
@@ -232,13 +244,22 @@ class plgSystemPixanalytic extends JPlugin
                 $ids[] = $id;
             }
 
-            if (count($ids) > 0) {
-                $str = 'tbl.pixtracker_tag_id = ' . implode(' OR tbl.pixtracker_tag_id = ', $ids[1]);
-                $query->clear();
-                $query->select('tbl.script')
+            $ids = array_filter(array_map('intval', $ids));
+            if ($ids) {
+                $whereIds = sprintf(
+                    'tbl.pixtracker_tag_id IN (%s)',
+                    join(',', $ids)
+                );
+
+                $query->clear()
+                    ->select('tbl.script')
                     ->from('#__pixtracker_tags tbl')
-                    ->where($str)
-                    ->andWhere('tbl.state = 1');
+                    ->where(
+                        array(
+                            $whereIds,
+                            'tbl.state = 1'
+                        )
+                    );
 
                 $data = $db->setQuery($query)->loadColumn();
 
