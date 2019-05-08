@@ -26,8 +26,6 @@ use Joomla\CMS\Application\CMSApplication;
 
 defined('_JEXEC') or die;
 
-jimport('joomla.application.web.webclient');
-
 class plgSystemPixCookiesRestrict extends JPlugin
 {
     protected $autoloadLanguage = true;
