@@ -24,6 +24,7 @@
 
 defined('_JEXEC') or die;
 
+use Joomla\CMS\Application\CMSApplication;
 use Joomla\Registry\Registry;
 
 class plgSystemPixanalytic extends JPlugin
@@ -31,18 +32,25 @@ class plgSystemPixanalytic extends JPlugin
     protected static $components = array();
 
     /**
+     * @var CMSApplication
+     */
+    protected $app = null;
+
+    /**
+     * @var bool
+     */
+    protected static $enabled = null;
+
+    /**
      * @return void
      * @throws Exception
      */
     public function onBeforeRender()
     {
-        $app = JFactory::getApplication();
-        if ($app->isClient('administrator') || JDEBUG) {
-            return;
-        }
-
-        if ($this->isCookiesAllowed() &&
-            self::getComponent('com_pixtracker', true)->enabled) {
+        if ($this->isEnabled()
+            && $this->isCookiesAllowed()
+            && self::getComponent('com_pixtracker', true)->enabled
+        ) {
             $ids   = array();
             $db    = JFactory::getDbo();
             $query = $db->getQuery(true);
@@ -62,29 +70,38 @@ class plgSystemPixanalytic extends JPlugin
             }
 
 
-            $id = $app->getMenu()->getActive()->id;
+            $id = $this->app->getMenu()->getActive()->id;
             $query->clear();
             $query->select('tbl.pixtracker_tag_id')
-                ->from('#__pixtracker_content tbl')
+                ->from('#__pixtracker_content AS tbl')
                 ->where('tbl.menu_id = ' . (int)$id);
             $data = $db->setQuery($query)->loadResult();
             if ($data) {
                 $ids[] = $data;
             }
 
-            $comp_params = JComponentHelper::getParams('com_pixtracker');
-            $id          = $comp_params->get('default_id', 0);
+            $pixParams = JComponentHelper::getParams('com_pixtracker');
+            $id        = $pixParams->get('default_id', 0);
             if ($id != 0) {
                 $ids[] = $id;
             }
 
-            if (count($ids) > 0) {
-                $str = 'tbl.pixtracker_tag_id = ' . implode(' OR tbl.pixtracker_tag_id = ', $ids[1]);
-                $query->clear();
-                $query->select('tbl.head_script')
+            $ids = array_filter(array_map('intval', $ids));
+            if ($ids) {
+                $whereIds = sprintf(
+                    'tbl.pixtracker_tag_id IN (%s)',
+                    join(',', $ids)
+                );
+
+                $query->clear()
+                    ->select('tbl.head_script')
                     ->from('#__pixtracker_tags tbl')
-                    ->where($str)
-                    ->andWhere('tbl.state = 1');
+                    ->where(
+                        array(
+                            $whereIds,
+                            'tbl.state = 1'
+                        )
+                    );
 
                 $data = $db->setQuery($query)->loadColumn();
                 if ($data) {
@@ -93,12 +110,15 @@ class plgSystemPixanalytic extends JPlugin
 
                 }
 
-                $str = 'tbl.pixtracker_tag_id = ' . implode(' OR tbl.pixtracker_tag_id = ', $ids[1]);
-                $query->clear();
-                $query->select('tbl.head_custom')
+                $query->clear()
+                    ->select('tbl.head_custom')
                     ->from('#__pixtracker_tags tbl')
-                    ->where($str)
-                    ->andWhere('tbl.state = 1');
+                    ->where(
+                        array(
+                            $whereIds,
+                            'tbl.state = 1'
+                        )
+                    );
 
                 $data = $db->setQuery($query)->loadColumn();
                 if ($data) {
@@ -218,19 +238,28 @@ class plgSystemPixanalytic extends JPlugin
                 $ids[] = $data;
             }
 
-            $comp_params = JComponentHelper::getParams('com_pixtracker');
-            $id          = $comp_params->get('default_id', 0);
+            $pixParams = JComponentHelper::getParams('com_pixtracker');
+            $id        = $pixParams->get('default_id', 0);
             if ($id != 0) {
                 $ids[] = $id;
             }
 
-            if (count($ids) > 0) {
-                $str = 'tbl.pixtracker_tag_id = ' . implode(' OR tbl.pixtracker_tag_id = ', $ids[1]);
-                $query->clear();
-                $query->select('tbl.script')
+            $ids = array_filter(array_map('intval', $ids));
+            if ($ids) {
+                $whereIds = sprintf(
+                    'tbl.pixtracker_tag_id IN (%s)',
+                    join(',', $ids)
+                );
+
+                $query->clear()
+                    ->select('tbl.script')
                     ->from('#__pixtracker_tags tbl')
-                    ->where($str)
-                    ->andWhere('tbl.state = 1');
+                    ->where(
+                        array(
+                            $whereIds,
+                            'tbl.state = 1'
+                        )
+                    );
 
                 $data = $db->setQuery($query)->loadColumn();
 
@@ -260,9 +289,10 @@ class plgSystemPixanalytic extends JPlugin
      */
     private function isCookiesAllowed()
     {
-        if (JLoader::import('modules.mod_pixcookies_restrict.helper', JPATH_ROOT)) {
+        if ($this->isEnabled()) {
             return ModPixCookiesRestrictHelper::isCookiesAllowed() || !ModPixCookiesRestrictHelper::isPluginEnabled();
         }
+
         return true;
     }
 
@@ -424,5 +454,23 @@ class plgSystemPixanalytic extends JPlugin
         }
 
         return true;
+    }
+
+    /**
+     * @return bool
+     */
+    protected function isEnabled()
+    {
+        if (static::$enabled === null) {
+            if ($this->app->isClient('administrator') || JDEBUG) {
+                static::$enabled = false;
+
+            } else {
+                JLoader::import('modules.mod_pixcookies_restrict.helper', JPATH_ROOT);
+                static::$enabled = class_exists('ModPixCookiesRestrictHelper');
+            }
+        }
+
+        return static::$enabled;
     }
 }
