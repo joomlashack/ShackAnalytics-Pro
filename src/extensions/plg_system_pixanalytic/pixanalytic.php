@@ -86,7 +86,7 @@ class plgSystemPixanalytic extends JPlugin
                 $ids[] = $id;
             }
 
-            $ids = array_filter(array_map('intval', $ids));
+            $ids = array_filter(array_map('intval', $ids[1]));
             if ($ids) {
                 $whereIds = sprintf(
                     'tbl.pixtracker_tag_id IN (%s)',
