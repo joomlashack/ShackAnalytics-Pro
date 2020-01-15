@@ -2,7 +2,7 @@
 <extension type="module" version="3.9" client="site" method="upgrade">
     <name>mod_pixcookies_restrict</name>
     <creationDate>January 15 2020</creationDate>
-    <version>1.0.5b1</version>
+    <version>1.0.5</version>
     <description>MOD_PIXCOOKIES_RESTRICT_DESC</description>
     <author>Joomlashack</author>
     <copyright>Copyright 2018-2020 Joomlashack.com. All rights reserved</copyright>
