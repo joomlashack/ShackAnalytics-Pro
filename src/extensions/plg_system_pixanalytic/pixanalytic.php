@@ -42,6 +42,11 @@ class plgSystemPixanalytic extends JPlugin
     protected static $enabled = null;
 
     /**
+     * @var object[]
+     */
+    protected $currentTags = null;
+
+    /**
      * @return void
      * @throws Exception
      */
@@ -51,80 +56,16 @@ class plgSystemPixanalytic extends JPlugin
             && $this->isCookiesAllowed()
             && self::getComponent('com_pixtracker', true)->enabled
         ) {
-            $ids   = array();
-            $db    = JFactory::getDbo();
-            $query = $db->getQuery(true);
-            $input = JFactory::getApplication()->input;
+            if ($tags = $this->getTags()) {
+                $doc = JFactory::getDocument();
 
-            switch ($input->get('option', '')) {
-                case 'com_content':
-                    $id = (int)$input->getInt('id', 0);
-                    $query->select('tbl.pixtracker_tag_id')
-                        ->from('#__pixtracker_content tbl')
-                        ->where('tbl.content_id = ' . (int)$id);
-                    $data = $db->setQuery($query)->loadResult();
-                    if ($data) {
-                        $ids[] = $data;
+                foreach ($tags as $tag) {
+                    if ($tag->head_script) {
+                        $doc->addScriptDeclaration($tag->head_script);
                     }
-                    break;
-            }
 
-
-            $id = $this->app->getMenu()->getActive()->id;
-            $query->clear();
-            $query->select('tbl.pixtracker_tag_id')
-                ->from('#__pixtracker_content AS tbl')
-                ->where('tbl.menu_id = ' . (int)$id);
-            $data = $db->setQuery($query)->loadResult();
-            if ($data) {
-                $ids[] = $data;
-            }
-
-            $pixParams = JComponentHelper::getParams('com_pixtracker');
-            $id        = $pixParams->get('default_id', 0);
-            if ($id != 0) {
-                $ids[] = $id;
-            }
-
-            $ids = array_filter(array_map('intval', $ids));
-            if ($ids) {
-                $whereIds = sprintf(
-                    'tbl.pixtracker_tag_id IN (%s)',
-                    join(',', $ids)
-                );
-
-                $query->clear()
-                    ->select('tbl.head_script')
-                    ->from('#__pixtracker_tags tbl')
-                    ->where(
-                        array(
-                            $whereIds,
-                            'tbl.state = 1'
-                        )
-                    );
-
-                $data = $db->setQuery($query)->loadColumn();
-                if ($data) {
-                    $doc = JFactory::getDocument();
-                    $doc->addScriptDeclaration(implode(PHP_EOL, $data));
-
-                }
-
-                $query->clear()
-                    ->select('tbl.head_custom')
-                    ->from('#__pixtracker_tags tbl')
-                    ->where(
-                        array(
-                            $whereIds,
-                            'tbl.state = 1'
-                        )
-                    );
-
-                $data = $db->setQuery($query)->loadColumn();
-                if ($data) {
-                    $doc = JFactory::getDocument();
-                    if ($doc instanceof JDocumentHtml) {
-                        $doc->addCustomTag(implode(PHP_EOL, $data));
+                    if ($tag->head_custom && method_exists($doc, 'addCustomTag')) {
+                        $doc->addCustomTag($tag->head_custom);
                     }
                 }
             }
@@ -147,7 +88,8 @@ class plgSystemPixanalytic extends JPlugin
         $script = '';
 
         if ($params->classicAccountId != ''
-            && $params->classicModeEnabled && $this->isCookiesAllowed()
+            && $params->classicModeEnabled
+            && $this->isCookiesAllowed()
         ) {
             $script .= "var _gaq = _gaq || [];";
 
@@ -209,63 +151,19 @@ class plgSystemPixanalytic extends JPlugin
         }
 
         if ($this->isCookiesAllowed() && JComponentHelper::getComponent('com_pixtracker', true)->enabled) {
-            $ids   = array();
-            $db    = JFactory::getDbo();
-            $query = $db->getQuery(true);
-            $input = JFactory::getApplication()->input;
-
-            switch ($input->get('option', '')) {
-                case 'com_content':
-                    $id = (int)$input->getInt('id', 0);
-                    $query->select('tbl.pixtracker_tag_id')
-                        ->from('#__pixtracker_content tbl')
-                        ->where('tbl.content_id = ' . (int)$id);
-                    $data = $db->setQuery($query)->loadResult();
-                    if ($data) {
-                        $ids[] = $data;
-                    }
-                    break;
-            }
-
-
-            $id = $app->getMenu()->getActive()->id;
-            $query->clear();
-            $query->select('tbl.pixtracker_tag_id')
-                ->from('#__pixtracker_content tbl')
-                ->where('tbl.menu_id = ' . (int)$id);
-            $data = $db->setQuery($query)->loadResult();
-            if ($data) {
-                $ids[] = $data;
-            }
-
-            $pixParams = JComponentHelper::getParams('com_pixtracker');
-            $id        = $pixParams->get('default_id', 0);
-            if ($id != 0) {
-                $ids[] = $id;
-            }
-
-            $ids = array_filter(array_map('intval', $ids));
-            if ($ids) {
-                $whereIds = sprintf(
-                    'tbl.pixtracker_tag_id IN (%s)',
-                    join(',', $ids)
+            if ($tags = $this->getTags()) {
+                $scripts = array_map(
+                    function ($row) {
+                        return $row->script;
+                    },
+                    $tags
                 );
 
-                $query->clear()
-                    ->select('tbl.script')
-                    ->from('#__pixtracker_tags tbl')
-                    ->where(
-                        array(
-                            $whereIds,
-                            'tbl.state = 1'
-                        )
-                    );
-
-                $data = $db->setQuery($query)->loadColumn();
-
-                if ($data) {
+                $scripts = array_filter($scripts);
+                if ($scripts) {
                     $body = JFactory::getApplication()->getBody();
-                    $body = str_ireplace('</body>', implode(PHP_EOL, $data) . '</body>', $body);
+                    $body = str_ireplace('</body>', implode("\n", $scripts) . '</body>', $body);
+
                     JFactory::getApplication()->setBody($body);
                 }
             }
@@ -472,5 +370,66 @@ class plgSystemPixanalytic extends JPlugin
         }
 
         return static::$enabled;
+    }
+
+    /**
+     * Get all the tags that apply to the current context
+     *
+     * @return object[]
+     */
+    protected function getTags()
+    {
+        if ($this->currentTags === null) {
+            $tagIds = array();
+
+            $db    = JFactory::getDbo();
+            $input = $this->app->input;
+
+            $context = $input->getCmd('option') . '.' . $input->getCmd('view');
+            switch ($context) {
+                case 'com_content.article':
+                    $id    = (int)$input->getInt('id');
+                    $query = $db->getQuery(true)
+                        ->select('tbl.pixtracker_tag_id')
+                        ->from('#__pixtracker_content tbl')
+                        ->where('tbl.content_id = ' . $id);
+
+                    $tagIds[] = (int)$db->setQuery($query)->loadResult();
+                    break;
+            }
+
+            $menuId = $this->app->getMenu()->getActive()->id;
+            $query  = $db->getQuery(true)
+                ->select('tbl.pixtracker_tag_id')
+                ->from('#__pixtracker_content AS tbl')
+                ->where('tbl.menu_id = ' . (int)$menuId);
+
+            $tagIds[] = (int)$db->setQuery($query)->loadResult();
+
+            $params = JComponentHelper::getParams('com_pixtracker');
+
+            if ($defaultIds = $params->get('default_id', array())) {
+                $tagIds = array_merge($tagIds, $defaultIds);
+            }
+
+            $tagIds = array_values(array_filter(array_unique(array_map('intval', $tagIds))));
+
+            $query = $db->getQuery(true)
+                ->select('*')
+                ->from('#__pixtracker_tags tbl')
+                ->where(
+                    array(
+                        sprintf(
+                            'tbl.pixtracker_tag_id IN (%s)',
+                            join(',', $tagIds)
+                        ),
+                        'tbl.state = 1'
+                    )
+                );
+
+            $this->currentTags = $db->setQuery($query)->loadObjectList();
+        }
+
+        return $this->currentTags;
     }
 }
