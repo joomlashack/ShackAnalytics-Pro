@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension type="component" version="3.7" method="upgrade">
+<extension type="component" version="3.9" method="upgrade">
     <name>com_pixtracker</name>
-    <creationDate>May 13 2019</creationDate>
-    <copyright>Copyright (C) 2018. All rights reserved.</copyright>
-    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <creationDate>January 15 2020</creationDate>
+    <copyright>Copyright 2018-2020 Joomlashack.com. All rights reserved</copyright>
+    <license>https://www.gnu.org/licenses/gpl.html GNU/GPL</license>
     <author>Joomlashack</author>
     <authorEmail>help@joomlashack.com</authorEmail>
     <authorUrl>https://www.joomlashack.com</authorUrl>
-    <version>1.0.4</version>
+    <version>1.0.5</version>
     <variant>PRO</variant>
     <description>COM_PIXTRACKER_XML_DESCRIPTION</description>
 
@@ -67,7 +67,7 @@
         <element>pixtracker</element>
         <namespace>PixTracker</namespace>
         <license>pro</license>
-        <targetplatform>3.7</targetplatform>
+        <targetplatform>3.9</targetplatform>
         <phpminimum>5.6</phpminimum>
 
         <relatedExtensions downgrade="true">

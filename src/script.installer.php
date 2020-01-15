@@ -3,7 +3,7 @@
  * @package    Shack Analytics Pro
  * @contact    www.joomlashack.com, help@joomlashack.com
  * @author     Joomlashack <help@joomlashack.com>
- * @copyright  2018-2019 Joomlashack.com. All rights reserved
+ * @copyright  2018-2020 Joomlashack.com. All rights reserved
  * @license    http://www.gnu.org/licenses/gpl.html GNU/GPL
  *
  * This file is part of Shack Analytics Pro.

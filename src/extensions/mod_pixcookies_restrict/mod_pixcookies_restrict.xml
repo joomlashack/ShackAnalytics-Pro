@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension type="module" version="3.7" client="site" method="upgrade">
+<extension type="module" version="3.9" client="site" method="upgrade">
     <name>mod_pixcookies_restrict</name>
-    <creationDate>May 13 2019</creationDate>
-    <version>1.0.4</version>
+    <creationDate>January 15 2020</creationDate>
+    <version>1.0.5</version>
     <description>MOD_PIXCOOKIES_RESTRICT_DESC</description>
     <author>Joomlashack</author>
-    <copyright>Copyright (C) 2018. All rights reserved.</copyright>
-    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <copyright>Copyright 2018-2020 Joomlashack.com. All rights reserved</copyright>
+    <license>https://www.gnu.org/licenses/gpl.html GNU/GPL</license>
     <authorEmail>help@joomlashack.com</authorEmail>
     <authorUrl>https://www.joomlashack.com</authorUrl>
 
