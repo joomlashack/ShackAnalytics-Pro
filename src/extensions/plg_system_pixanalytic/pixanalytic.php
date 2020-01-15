@@ -380,6 +380,8 @@ class plgSystemPixanalytic extends JPlugin
     protected function getTags()
     {
         if ($this->currentTags === null) {
+            $this->currentTags = array();
+
             $tagIds = array();
 
             $db    = JFactory::getDbo();
@@ -412,22 +414,23 @@ class plgSystemPixanalytic extends JPlugin
                 $tagIds = array_merge($tagIds, $defaultIds);
             }
 
-            $tagIds = array_values(array_filter(array_unique(array_map('intval', $tagIds))));
+            if ($tagIds = array_values(array_filter(array_unique(array_map('intval', $tagIds))))) {
+                $query = $db->getQuery(true)
+                    ->select('*')
+                    ->from('#__pixtracker_tags tbl')
+                    ->where(
+                        array(
+                            sprintf(
+                                'tbl.pixtracker_tag_id IN (%s)',
+                                join(',', $tagIds)
+                            ),
+                            'tbl.state = 1'
+                        )
+                    );
 
-            $query = $db->getQuery(true)
-                ->select('*')
-                ->from('#__pixtracker_tags tbl')
-                ->where(
-                    array(
-                        sprintf(
-                            'tbl.pixtracker_tag_id IN (%s)',
-                            join(',', $tagIds)
-                        ),
-                        'tbl.state = 1'
-                    )
-                );
+                $this->currentTags = $db->setQuery($query)->loadObjectList();
+            }
 
-            $this->currentTags = $db->setQuery($query)->loadObjectList();
         }
 
         return $this->currentTags;
