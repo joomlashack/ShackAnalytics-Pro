@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension type="module" version="3.7" client="site" method="upgrade">
+<extension type="module" version="3.9" client="site" method="upgrade">
     <name>mod_pixcookies_restrict</name>
     <creationDate>January 15 2020</creationDate>
     <version>1.0.5b1</version>
