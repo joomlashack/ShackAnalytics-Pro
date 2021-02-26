@@ -2,7 +2,7 @@
 <extension type="component" version="3.9" method="upgrade">
     <name>com_pixtracker</name>
     <creationDate>February 26 2021</creationDate>
-    <copyright>Copyright 2018-2020 Joomlashack.com. All rights reserved</copyright>
+    <copyright>Copyright 2018-2021 Joomlashack.com. All rights reserved</copyright>
     <license>https://www.gnu.org/licenses/gpl.html GNU/GPL</license>
     <author>Joomlashack</author>
     <authorEmail>help@joomlashack.com</authorEmail>
