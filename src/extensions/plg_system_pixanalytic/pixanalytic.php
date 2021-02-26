@@ -25,9 +25,12 @@
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Application\CMSApplication;
+use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\Registry\Registry;
 
-class plgSystemPixanalytic extends JPlugin
+class plgSystemPixanalytic extends CMSPlugin
 {
     protected static $components = [];
 
@@ -52,12 +55,13 @@ class plgSystemPixanalytic extends JPlugin
      */
     public function onBeforeRender()
     {
-        if ($this->isEnabled()
+        if (
+            $this->isEnabled()
             && $this->isCookiesAllowed()
             && self::getComponent('com_pixtracker', true)->enabled
         ) {
             if ($tags = $this->getTags()) {
-                $doc = JFactory::getDocument();
+                $doc = Factory::getDocument();
 
                 foreach ($tags as $tag) {
                     if ($tag->head_script) {
@@ -78,7 +82,7 @@ class plgSystemPixanalytic extends JPlugin
      */
     public function onAfterRender()
     {
-        $app = JFactory::getApplication();
+        $app = Factory::getApplication();
         if ($app->isClient('administrator') || JDEBUG) {
             return;
         }
@@ -86,13 +90,13 @@ class plgSystemPixanalytic extends JPlugin
         $params = $this->getParams();
 
         $script = '';
-        $files = [];
+        $files  = [];
 
         if ($params->classicAccountId != ''
             && $params->classicModeEnabled
             && $this->isCookiesAllowed()
         ) {
-            $script .= "var _gaq = _gaq || [];";
+            $script .= 'var _gaq = _gaq || [];';
 
             if ($params->enchancedAttributionEnabled) {
                 $script .=
@@ -128,26 +132,33 @@ class plgSystemPixanalytic extends JPlugin
                     $params->anonymizeIp .
                     "_pixGAnalytics('send', 'pageview');\n";
 
-            } else {
+            } elseif ($this->isCookiesAllowed()) {
                 // In regular mode we need to be blessed to create cookies
-                if ($this->isCookiesAllowed()) {
-                    $script .=
-                        "(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){" .
-                        "(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o)," .
-                        "m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)" .
-                        "})(window,document,'script','//www.google-analytics.com/analytics.js','_pixGAnalytics');" .
-                        "_pixGAnalytics('create', '{$params->universalAccountId}', {cookieDomain: '{$params->universalCookieDomain}'});" .
-                        $params->anonymizeIp .
-                        "_pixGAnalytics('send', 'pageview');\n";
-                }
+                $script .=
+                    "(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){" .
+                    "(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o)," .
+                    "m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)" .
+                    "})(window,document,'script','//www.google-analytics.com/analytics.js','_pixGAnalytics');" .
+                    sprintf(
+                        "_pixGAnalytics('create', '%s', {cookieDomain: '%s'});",
+                        $params->universalAccountId,
+                        $params->universalCookieDomain
+                    ) .
+                    $params->anonymizeIp .
+                    "_pixGAnalytics('send', 'pageview');\n";
             }
         }
 
         if ($params->meassureID != '' && $params->ga4) {
-            $script = "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '{$params->meassureID}');";
+            $script = "window.dataLayer = window.dataLayer || [];"
+                . "function gtag(){dataLayer.push(arguments);}"
+                . "gtag('js', new Date()); gtag('config', '{$params->meassureID}');";
 
-            $files[] = "<!-- Global site tag (gtag.js) - Google Analytics -->
-            <script async src=\"https://www.googletagmanager.com/gtag/js?id={$params->meassureID}\"></script>";
+            $files[] = sprintf(
+                "<!-- Global site tag (gtag.js) - Google Analytics -->\n"
+                . '<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>',
+                $params->meassureID
+            );
         }
 
         if (!empty($script)) {
@@ -158,7 +169,7 @@ class plgSystemPixanalytic extends JPlugin
             $app->setBody($out);
         }
 
-        if ($this->isCookiesAllowed() && JComponentHelper::getComponent('com_pixtracker', true)->enabled) {
+        if ($this->isCookiesAllowed() && ComponentHelper::getComponent('com_pixtracker', true)->enabled) {
             if ($tags = $this->getTags()) {
                 $scripts = array_map(
                     function ($row) {
@@ -169,10 +180,10 @@ class plgSystemPixanalytic extends JPlugin
 
                 $scripts = array_filter($scripts);
                 if ($scripts) {
-                    $body = JFactory::getApplication()->getBody();
+                    $body = Factory::getApplication()->getBody();
                     $body = str_ireplace('</body>', implode("\n", $scripts) . '</body>', $body);
 
-                    JFactory::getApplication()->setBody($body);
+                    Factory::getApplication()->setBody($body);
                 }
             }
         }
@@ -218,27 +229,27 @@ class plgSystemPixanalytic extends JPlugin
         $params->universalAccountId = trim($this->params->get('universal_account_id', ''));
 
         $params->meassureID = trim($this->params->get('measure_id', ''));
-        $params->ga4 = $this->params->get('analytics_mode', '0') == 'ga4';
+        $params->ga4        = $this->params->get('analytics_mode') == 'ga4';
 
         // Checking GA version
         // Classic
         // Update proofing version checks
-        if ($this->params->get('classic_mode_enabled', '0') == '1') {
-            $params->classicModeEnabled = $this->params->get('classic_mode_enabled', '0') == '1';
+        if ($this->params->get('classic_mode_enabled') == '1') {
+            $params->classicModeEnabled = $this->params->get('classic_mode_enabled') == '1';
         } else {
-            $params->classicModeEnabled = $this->params->get('analytics_mode', '0') == 'classic';
+            $params->classicModeEnabled = $this->params->get('analytics_mode') == 'classic';
         }
 
         // Universal
         // Update proofing version checks
-        if ($this->params->get('universal_mode_enabled', '0') == '1') {
-            $params->universalModeEnabled = $this->params->get('universal_mode_enabled', '0') == '1';
+        if ($this->params->get('universal_mode_enabled') == '1') {
+            $params->universalModeEnabled = $this->params->get('universal_mode_enabled') == '1';
         } else {
-            $params->universalModeEnabled = $this->params->get('analytics_mode', '0') == 'universal';
+            $params->universalModeEnabled = $this->params->get('analytics_mode') == 'universal';
         }
 
         // Is enchanced attribution on? Default is OFF.
-        $params->enchancedAttributionEnabled = $this->params->get('enchanced_attribution_enabled', '0') == '1';
+        $params->enchancedAttributionEnabled = $this->params->get('enchanced_attribution_enabled') == '1';
 
         // If there is Universal analytics
         $arr = explode('.', $_SERVER['HTTP_HOST']);
@@ -259,9 +270,9 @@ class plgSystemPixanalytic extends JPlugin
             $params->universalCookieDomain = $topLevelDomain;
         }
 
-        $params->ipAsClientId = $this->params->get('ip_as_clientid', '0') == '1';
+        $params->ipAsClientId = $this->params->get('ip_as_clientid') == '1';
 
-        $params->anonymizeIp = ($this->params->get('anonymize_ip', '0') == '1')
+        $params->anonymizeIp = ($this->params->get('anonymize_ip') == '1')
             ? "_pixGAnalytics('set', 'anonymizeIp', true);\n"
             : '';
 
@@ -274,7 +285,7 @@ class plgSystemPixanalytic extends JPlugin
      */
     protected function getClientId()
     {
-        $server = JFactory::getApplication()->input->server;
+        $server = Factory::getApplication()->input->server;
 
         return md5(
             $server->getString('REMOTE_ADDR', '')
@@ -298,10 +309,10 @@ class plgSystemPixanalytic extends JPlugin
                 $result = static::$components[$option];
 
             } else {
-                $result = (object)array(
+                $result = (object)[
                     'enabled' => $strict ? false : true,
                     'params'  => new Registry()
-                );
+                ];
             }
 
         } else {
@@ -322,17 +333,17 @@ class plgSystemPixanalytic extends JPlugin
      */
     protected static function load($option)
     {
-        $db    = JFactory::getDbo();
+        $db    = Factory::getDbo();
         $query = $db->getQuery(true)
             ->select('extension_id AS id, element AS "option", params, enabled')
             ->from('#__extensions')
             ->where($db->quoteName('type') . ' = ' . $db->quote('component'));
         $db->setQuery($query);
 
-        $cache = JFactory::getCache('_system', 'callback');
+        $cache = Factory::getCache('_system', 'callback');
 
         try {
-            $components = $cache->get(array($db, 'loadObjectList'), array('option'), $option, false);
+            $components = $cache->get([$db, 'loadObjectList'], ['option'], $option, false);
 
             /**
              * Verify $components is an array, some cache handlers return an object even though
@@ -391,11 +402,11 @@ class plgSystemPixanalytic extends JPlugin
     protected function getTags()
     {
         if ($this->currentTags === null) {
-            $this->currentTags = array();
+            $this->currentTags = [];
 
-            $tagIds = array();
+            $tagIds = [];
 
-            $db    = JFactory::getDbo();
+            $db    = Factory::getDbo();
             $input = $this->app->input;
 
             $context = $input->getCmd('option') . '.' . $input->getCmd('view');
@@ -419,9 +430,9 @@ class plgSystemPixanalytic extends JPlugin
 
             $tagIds[] = (int)$db->setQuery($query)->loadResult();
 
-            $params = JComponentHelper::getParams('com_pixtracker');
+            $params = ComponentHelper::getParams('com_pixtracker');
 
-            if ($defaultIds = $params->get('default_id', array())) {
+            if ($defaultIds = $params->get('default_id', [])) {
                 $tagIds = array_merge($tagIds, $defaultIds);
             }
 
@@ -429,15 +440,13 @@ class plgSystemPixanalytic extends JPlugin
                 $query = $db->getQuery(true)
                     ->select('*')
                     ->from('#__pixtracker_tags tbl')
-                    ->where(
-                        array(
-                            sprintf(
-                                'tbl.pixtracker_tag_id IN (%s)',
-                                join(',', $tagIds)
-                            ),
-                            'tbl.state = 1'
-                        )
-                    );
+                    ->where([
+                        sprintf(
+                            'tbl.pixtracker_tag_id IN (%s)',
+                            join(',', $tagIds)
+                        ),
+                        'tbl.state = 1'
+                    ]);
 
                 $this->currentTags = $db->setQuery($query)->loadObjectList();
             }
