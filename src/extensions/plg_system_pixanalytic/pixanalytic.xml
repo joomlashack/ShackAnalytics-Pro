@@ -28,8 +28,15 @@
                        class="chzn-color-state">
                     <option value="universal">PLG_SYSTEM_PIXANALYTIC_OPTION_UNIVERSAL_MODE</option>
                     <option value="classic">PLG_SYSTEM_PIXANALYTIC_OPTION_CLASSIC_MODE</option>
+                    <option value="ga4">PLG_SYSTEM_PIXANALYTIC_OPTION_GA4_MODE</option>
                     <option value="0">JDISABLED</option>
                 </field>
+
+                <field name="measure_id"
+                       type="text"
+                       label="PLG_SYSTEM_PIXANALYTIC_FIELD_GA4_MEASURE_ID_LABEL"
+                       description="PLG_SYSTEM_PIXANALYTIC_FIELD_GA4_MEASURE_ID_DESC"
+                       showon="analytics_mode:ga4"/>
 
                 <field name="universal_account_id"
                        type="text"

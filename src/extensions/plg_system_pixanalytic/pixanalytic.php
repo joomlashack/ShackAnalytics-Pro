@@ -29,7 +29,7 @@ use Joomla\Registry\Registry;
 
 class plgSystemPixanalytic extends JPlugin
 {
-    protected static $components = array();
+    protected static $components = [];
 
     /**
      * @var CMSApplication
@@ -86,6 +86,7 @@ class plgSystemPixanalytic extends JPlugin
         $params = $this->getParams();
 
         $script = '';
+        $files = [];
 
         if ($params->classicAccountId != ''
             && $params->classicModeEnabled
@@ -142,8 +143,15 @@ class plgSystemPixanalytic extends JPlugin
             }
         }
 
+        if ($params->meassureID != '' && $params->ga4) {
+            $script = "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '{$params->meassureID}');";
+
+            $files[] = "<!-- Global site tag (gtag.js) - Google Analytics -->
+            <script async src=\"https://www.googletagmanager.com/gtag/js?id={$params->meassureID}\"></script>";
+        }
+
         if (!empty($script)) {
-            $script = "\n\n<script type=\"text/javascript\">\n" . $script . "\n</script>\n\n";
+            $script = implode("\n", $files) . "\n\n<script type=\"text/javascript\">\n" . $script . "\n</script>\n\n";
 
             $out = $app->getBody();
             $out = $this->strLReplace('</head>', $script . '</head>', $out);
@@ -208,6 +216,9 @@ class plgSystemPixanalytic extends JPlugin
         $params->classicAccountId = trim($this->params->get('account_id', ''));
 
         $params->universalAccountId = trim($this->params->get('universal_account_id', ''));
+
+        $params->meassureID = trim($this->params->get('measure_id', ''));
+        $params->ga4 = $this->params->get('analytics_mode', '0') == 'ga4';
 
         // Checking GA version
         // Classic
