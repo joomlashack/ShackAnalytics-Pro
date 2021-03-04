@@ -422,13 +422,15 @@ class plgSystemPixanalytic extends CMSPlugin
                     break;
             }
 
-            $menuId = $this->app->getMenu()->getActive()->id;
-            $query  = $db->getQuery(true)
-                ->select('tbl.pixtracker_tag_id')
-                ->from('#__pixtracker_content AS tbl')
-                ->where('tbl.menu_id = ' . (int)$menuId);
+            $menu = $this->app->getMenu()->getActive();
+            if ($menu) {
+                $query = $db->getQuery(true)
+                    ->select('tbl.pixtracker_tag_id')
+                    ->from('#__pixtracker_content AS tbl')
+                    ->where('tbl.menu_id = ' . (int)$menu->id);
 
-            $tagIds[] = (int)$db->setQuery($query)->loadResult();
+                $tagIds[] = (int)$db->setQuery($query)->loadResult();
+            }
 
             $params = ComponentHelper::getParams('com_pixtracker');
 
