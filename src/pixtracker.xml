@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="component" version="3.9" method="upgrade">
     <name>com_pixtracker</name>
-    <creationDate>November 23 2021</creationDate>
+    <creationDate>November 29 2021</creationDate>
     <copyright>Copyright 2018-2021 Joomlashack.com. All rights reserved</copyright>
     <license>https://www.gnu.org/licenses/gpl.html GNU/GPL</license>
     <author>Joomlashack</author>
     <authorEmail>help@joomlashack.com</authorEmail>
     <authorUrl>https://www.joomlashack.com</authorUrl>
-    <version>1.0.8a1</version>
+    <version>1.0.8a3</version>
     <variant>PRO</variant>
     <description>COM_PIXTRACKER_XML_DESCRIPTION</description>
 
@@ -40,6 +40,11 @@
 
     <administration>
         <menu>COM_PIXTRACKER</menu>
+        <submenu>
+            <menu link="option=com_pixtracker&amp;view=tags">COM_PIXTRACKER_MENU_TRACKING_TAGS</menu>
+            <menu link="option=com_pixtracker&amp;task=pluginPixAnalytics">COM_PIXTRACKER_MENU_SYSTEM</menu>
+        </submenu>
+
         <files folder="admin">
             <folder>assets</folder>
             <folder>controllers</folder>

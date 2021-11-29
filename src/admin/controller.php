@@ -24,17 +24,26 @@
 
 defined('_JEXEC') or die;
 
+require_once JPATH_COMPONENT . '/helpers/pixtracker.php';
+
 class PixTrackerController extends JControllerLegacy
 {
     public function display($cachable = false, $urlparams = false)
     {
-        require_once JPATH_COMPONENT . '/helpers/pixtracker.php';
-
         $view = JFactory::getApplication()->input->getCmd('view', 'tags');
         JFactory::getApplication()->input->set('view', $view);
 
         parent::display($cachable, $urlparams);
 
         return $this;
+    }
+
+    public function pluginPixAnalytics()
+    {
+        if ($plugin = PixTrackerHelper::getPluginInfo('system', 'pixanalytic')) {
+            $this->setRedirect('index.php?option=com_plugins&task=plugin.edit&extension_id=' . $plugin->id);
+        } else {
+            $this->setRedirect('index.php?option=com_pixtracker&view=tags');
+        }
     }
 }

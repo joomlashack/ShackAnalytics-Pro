@@ -24,11 +24,14 @@
 
 defined('_JEXEC') or die;
 
-JHtml::addIncludePath(JPATH_COMPONENT . '/helpers/html');
-JHtml::_('behavior.tooltip');
-JHtml::_('behavior.formvalidation');
-JHtml::_('formbehavior.chosen', 'select');
-JHtml::_('behavior.keepalive');
+use Joomla\CMS\HTML\HTMLHelper;
+
+HTMLHelper::addIncludePath(JPATH_COMPONENT . '/helpers/html');
+
+HTMLHelper::_('bootstrap.tooltip');
+HTMLHelper::_('behavior.formvalidator');
+HTMLHelper::_('behavior.keepalive');
+HTMLHelper::_('formbehavior.chosen', 'select');
 
 // Load data
 $db = JFactory::getDbo();
@@ -84,8 +87,8 @@ sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
 ?>
 
 <form
-    action="<?php echo JRoute::_('index.php?option=com_pixtracker&layout=edit&pixtracker_tag_id=' . (int)$this->item->pixtracker_tag_id); ?>"
-    method="post" enctype="multipart/form-data" name="adminForm" id="tag-form" class="form-validate">
+        action="<?php echo JRoute::_('index.php?option=com_pixtracker&layout=edit&pixtracker_tag_id=' . (int)$this->item->pixtracker_tag_id); ?>"
+        method="post" enctype="multipart/form-data" name="adminForm" id="tag-form" class="form-validate">
 
     <div class="form-inline form-inline-header">
         <div class="control-group">
@@ -94,12 +97,12 @@ sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
         </div>
     </div>
     <div class="form-horizontal">
-        <?php echo JHtml::_('bootstrap.startTabSet', 'myTab', array('active' => 'general')); ?>
+        <?php echo  HTMLHelper::_('uitab.startTabSet'); ?>
 
-        <?php echo JHtml::_('bootstrap.addTab', 'myTab', 'general', JText::_('COM_PIXTRACKER_LEGEND_TAG_GENERAL'),
+        <?php echo HTMLHelper::_('uitab.addTab', 'myTab', 'general', JText::_('COM_PIXTRACKER_LEGEND_TAG_GENERAL'),
             true); ?>
         <div class="row-fluid">
-            <div class="span12 form-horizontal">
+            <div class="col-lg-12 form-horizontal">
                 <fieldset class="adminform">
 
                     <input type="hidden" name="jform[pixtracker_tag_id]"
@@ -132,12 +135,12 @@ sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
                 </fieldset>
             </div>
         </div>
-        <?php echo JHtml::_('bootstrap.endTab'); ?>
+        <?php echo HTMLHelper::_('uitab.endTab'); ?>
 
-        <?php echo JHtml::_('bootstrap.addTab', 'myTab', 'content_tab', JText::_('COM_PIXTRACKER_LEGEND_TAG_CONTENT'),
+        <?php echo HTMLHelper::_('uitab.addTab', 'myTab', 'content_tab', JText::_('COM_PIXTRACKER_LEGEND_TAG_CONTENT'),
             true); ?>
         <div class="row-fluid">
-            <div class="span12">
+            <div class="col-lg-12">
                 <ul class="horizontal-buttons unstyled">
                     <li>
                         <div class="control-group">
@@ -199,7 +202,7 @@ sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
                                 </td>
                                 <td>
 									<span
-                                        class=<?php echo($item->state ? '"label label-success">' . JText::_('JYES') : '"label label-important">' . JText::_('JNO')); ?></span>
+                                            class=<?php echo($item->state ? '"label label-success">' . JText::_('JYES') : '"label label-important">' . JText::_('JNO')); ?></span>
                                 </td>
                             </tr>
                         <?php endif; ?>
@@ -208,11 +211,10 @@ sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
                 </table>
             </div>
         </div>
-        <?php echo JHtml::_('bootstrap.endTab'); ?>
-        <?php echo JHtml::_('bootstrap.addTab', 'myTab', 'menu_tab',
-            JText::_('COM_PIXTRACKER_LEGEND_TAG_MENU', true)); ?>
+        <?php echo HTMLHelper::_('uitab.endTab'); ?>
+        <?php echo HTMLHelper::_('uitab.addTab', 'myTab', 'menu_tab', JText::_('COM_PIXTRACKER_LEGEND_TAG_MENU', true)); ?>
         <div class="row-fluid">
-            <div class="span12">
+            <div class="col-lg-12">
                 <ul class="horizontal-buttons unstyled">
                     <li>
                         <div class="control-group">
@@ -274,7 +276,7 @@ sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
                                 </td>
                                 <td>
 									<span
-                                        class=<?php echo($item->published ? '"label label-success">' . JText::_('JYES') : '"label label-important">' . JText::_('JNO')); ?></span>
+                                            class=<?php echo($item->published ? '"label label-success">' . JText::_('JYES') : '"label label-important">' . JText::_('JNO')); ?></span>
                                 </td>
                             </tr>
                         <?php endif; ?>
@@ -283,9 +285,9 @@ sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
                 </table>
             </div>
         </div>
-        <?php echo JHtml::_('bootstrap.endTab'); ?>
+        <?php echo HTMLHelper::_('uitab.endTab'); ?>
 
-        <?php echo JHtml::_('bootstrap.endTabSet'); ?>
+        <?php echo HTMLHelper::_('uitab.endTabSet'); ?>
 
         <div id="pp-modal" tabindex="-1" class="modal hide fade jviewport-width80 in" data-backdrop="static"
              data-keyboard="false" aria-hidden="true">

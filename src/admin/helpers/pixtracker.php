@@ -42,7 +42,6 @@ abstract class PixTrackerHelper
         );
 
         static::addPluginSidebarLink('system', 'pixanalytic');
-        static::addPluginSidebarLink('system', 'pixcookiesrestrict');
     }
 
     /**
@@ -83,6 +82,21 @@ abstract class PixTrackerHelper
      */
     public static function addPluginSidebarLink($type, $element, $title = null)
     {
+        if ($plugin = self::getPluginInfo($type, $element)) {
+            $extension = "plg_{$type}_{$element}";
+            $path      = JPATH_SITE . strtolower("/plugins/{$type}/{$element}");
+
+            JFactory::getLanguage()->load($extension, $path);
+
+            JHtmlSidebar::addEntry(
+                JText::_($title ?: $plugin->name),
+                'index.php?option=com_plugins&task=plugin.edit&extension_id=' . $plugin->id
+            );
+        }
+    }
+
+    public static function getPluginInfo($type, $element)
+    {
         $db = JFactory::getDbo();
 
         $query = $db->getQuery(true)
@@ -100,16 +114,6 @@ abstract class PixTrackerHelper
                 )
             );
 
-        if ($plugin = $db->setQuery($query)->loadObject()) {
-            $extension = "plg_{$type}_{$element}";
-            $path      = JPATH_SITE . strtolower("/plugins/{$type}/{$element}");
-
-            JFactory::getLanguage()->load($extension, $path);
-
-            JHtmlSidebar::addEntry(
-                JText::_($title ?: $plugin->name),
-                'index.php?option=com_plugins&task=plugin.edit&extension_id=' . $plugin->id
-            );
-        }
+        return $db->setQuery($query)->loadObject();
     }
 }
