@@ -81,6 +81,16 @@
                 <option value="-2">JTRASHED</option>
             </field>
 
+            <field type="radio" layout="joomla.form.field.radio.switcher" label="COM_PIXTRACKER_EDIT_TOGGLE_CONTENT_LBL" name="toggle_unpublished-articles">
+                <option value="1">JYES</option>
+                <option value="0">JNO</option>
+            </field>
+
+            <field type="radio" layout="joomla.form.field.radio.switcher" label="COM_PIXTRACKER_EDIT_TOGGLE_MENU_ITEMS_LBL" name="toggle_unpublished-menu-items">
+                <option value="1">JYES</option>
+                <option value="0">JNO</option>
+            </field>
+
             <field name="checked_out"
                    type="hidden"
                    filter="unset"/>

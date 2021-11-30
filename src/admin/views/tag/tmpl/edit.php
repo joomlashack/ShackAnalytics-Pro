@@ -85,19 +85,18 @@ sortArrayOnObjectKeys($this->content_items, array("catid", "title"));
 sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
 
 ?>
-
 <form
         action="<?php echo JRoute::_('index.php?option=com_pixtracker&layout=edit&pixtracker_tag_id=' . (int)$this->item->pixtracker_tag_id); ?>"
         method="post" enctype="multipart/form-data" name="adminForm" id="tag-form" class="form-validate">
 
-    <div class="form-inline form-inline-header">
+    <div class="form-vertical form-vertical-header">
         <div class="control-group">
             <div class="control-label"><?php echo $this->form->getLabel('name'); ?></div>
             <div class="controls"><?php echo $this->form->getInput('name'); ?></div>
         </div>
     </div>
     <div class="form-horizontal">
-        <?php echo  HTMLHelper::_('uitab.startTabSet'); ?>
+        <?php echo HTMLHelper::_('uitab.startTabSet'); ?>
 
         <?php echo HTMLHelper::_('uitab.addTab', 'myTab', 'general', JText::_('COM_PIXTRACKER_LEGEND_TAG_GENERAL'),
             true); ?>
@@ -141,34 +140,10 @@ sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
             true); ?>
         <div class="row-fluid">
             <div class="col-lg-12">
-                <ul class="horizontal-buttons unstyled">
-                    <li>
-                        <div class="control-group">
-                            <div class="control-label">
-                                <label id="toggle_unpublished-articles-lbl" for="toggle_unpublished-articles"
-                                       class="hasPopover" title=""
-                                       data-content="Show or hide articles that are unpublished."
-                                       data-original-title="Unpublished Articles">
-                                    <?php echo JText::_('COM_PIXTRACKER_EDIT_TOGGLE_CONTENT_LBL'); ?>
-                                </label>
-                            </div>
-                            <div class="controls">
-                                <fieldset id="toggle_unpublished-articles" class="btn-group btn-group-yesno radio">
-                                    <input type="radio" id="toggle_unpublished-articles1"
-                                           name="toggle_unpublished-articles" value="1" checked="checked">
-                                    <label for="toggle_unpublished-articles1" class="btn active btn-success">
-                                        <?php echo JText::_('JSHOW'); ?>
-                                    </label>
-                                    <input type="radio" id="toggle_unpublished-articles0"
-                                           name="toggle_unpublished-articles" value="0">
-                                    <label for="toggle_unpublished-articles0" class="btn">
-                                        <?php echo JText::_('JHIDE'); ?>
-                                    </label>
-                                </fieldset>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
+                <div class="control-group">
+                    <div class="control-label"><?php echo $this->form->getLabel('toggle_unpublished-articles'); ?></div>
+                    <div class="controls"><?php echo $this->form->getInput('toggle_unpublished-articles'); ?></div>
+                </div>
                 <table id="unpublished-articles" class="table table-striped">
                     <thead>
                     <tr>
@@ -215,34 +190,10 @@ sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
         <?php echo HTMLHelper::_('uitab.addTab', 'myTab', 'menu_tab', JText::_('COM_PIXTRACKER_LEGEND_TAG_MENU', true)); ?>
         <div class="row-fluid">
             <div class="col-lg-12">
-                <ul class="horizontal-buttons unstyled">
-                    <li>
-                        <div class="control-group">
-                            <div class="control-label">
-                                <label id="toggle_unpublished-menu-items-lbl" for="toggle_unpublished-menu-items"
-                                       class="hasPopover" title=""
-                                       data-content="Show or hide menu item that are unpublished."
-                                       data-original-title="Unpublished Menu Items">
-                                    <?php echo JText::_('COM_PIXTRACKER_EDIT_TOGGLE_MENU_ITEMS_LBL'); ?>
-                                </label>
-                            </div>
-                            <div class="controls">
-                                <fieldset id="toggle_unpublished-menu-items" class="btn-group btn-group-yesno radio">
-                                    <input type="radio" id="toggle_unpublished-menu-items1"
-                                           name="toggle_unpublished-menu-items" value="1" checked="checked">
-                                    <label for="toggle_unpublished-menu-items1" class="btn active btn-success">
-                                        <?php echo JText::_('JSHOW'); ?>
-                                    </label>
-                                    <input type="radio" id="toggle_unpublished-menu-items0"
-                                           name="toggle_unpublished-menu-items" value="0">
-                                    <label for="toggle_unpublished-menu-items0" class="btn">
-                                        <?php echo JText::_('JHIDE'); ?>
-                                    </label>
-                                </fieldset>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
+                <div class="control-group">
+                    <div class="control-label"><?php echo $this->form->getLabel('toggle_unpublished-menu-items'); ?></div>
+                    <div class="controls"><?php echo $this->form->getInput('toggle_unpublished-menu-items'); ?></div>
+                </div>
                 <table id="unpublished-menu-items" class="table table-striped">
                     <thead>
                     <tr>

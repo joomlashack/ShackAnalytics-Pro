@@ -28,7 +28,7 @@ jQuery(function($) {
     Joomla.submitbutton = function(task) {
         if (task == 'tag.cancel') {
             Joomla.submitform(task, document.getElementById('tag-form'));
-        } else if (task != 'tag.cancel' && document.formvalidator.isValid(document.id('tag-form'))) {
+        } else if (task != 'tag.cancel' && document.formvalidator.isValid(document.getElementById('tag-form'))) {
             Joomla.submitform(task, document.getElementById('tag-form'));
         }
     };
@@ -111,7 +111,7 @@ jQuery(function($) {
 
         // Load and select tab from the hash value
         var tab = window.location.hash.substr(2);
-        $('ul.nav-tabs > li > a[href="#' + tab + '"]').tab('show');
+        $('ul.nav-tabs > li > a[href="#' + tab + '"]').show();
 
         // Check header script for script tags
         $('#jform_head_script').change(function() {
