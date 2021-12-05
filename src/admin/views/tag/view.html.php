@@ -24,7 +24,9 @@
 
 defined('_JEXEC') or die;
 
-class PixTrackerViewTag extends JViewLegacy
+use Alledia\Framework\Joomla\View\Admin\AbstractBase;
+
+class PixTrackerViewTag extends AbstractBase
 {
     protected $state;
 

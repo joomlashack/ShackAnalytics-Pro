@@ -24,7 +24,9 @@
 
 defined('_JEXEC') or die;
 
-class PixTrackerViewTags extends JViewLegacy
+use Alledia\Framework\Joomla\View\Admin\AbstractList;
+
+class PixTrackerViewTags extends AbstractList
 {
     /**
      * @var object[]
