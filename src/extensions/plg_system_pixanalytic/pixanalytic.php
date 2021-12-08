@@ -57,7 +57,6 @@ class plgSystemPixanalytic extends CMSPlugin
     {
         if (
             $this->isEnabled()
-            && $this->isCookiesAllowed()
             && self::getComponent('com_pixtracker', true)->enabled
         ) {
             if ($tags = $this->getTags()) {
@@ -94,7 +93,6 @@ class plgSystemPixanalytic extends CMSPlugin
 
         if ($params->classicAccountId != ''
             && $params->classicModeEnabled
-            && $this->isCookiesAllowed()
         ) {
             $script .= 'var _gaq = _gaq || [];';
 
@@ -132,7 +130,7 @@ class plgSystemPixanalytic extends CMSPlugin
                     $params->anonymizeIp .
                     "_pixGAnalytics('send', 'pageview');\n";
 
-            } elseif ($this->isCookiesAllowed()) {
+            } else {
                 // In regular mode we need to be blessed to create cookies
                 $script .=
                     "(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){" .
@@ -169,7 +167,7 @@ class plgSystemPixanalytic extends CMSPlugin
             $app->setBody($out);
         }
 
-        if ($this->isCookiesAllowed() && ComponentHelper::getComponent('com_pixtracker', true)->enabled) {
+        if (ComponentHelper::getComponent('com_pixtracker', true)->enabled) {
             if ($tags = $this->getTags()) {
                 $scripts = array_map(
                     function ($row) {
@@ -199,18 +197,6 @@ class plgSystemPixanalytic extends CMSPlugin
     private function strLReplace($search, $replace, $subject)
     {
         return preg_replace('~(.*)' . preg_quote($search, '~') . '~', '$1' . $replace, $subject, 1);
-    }
-
-    /**
-     * @return bool
-     */
-    private function isCookiesAllowed()
-    {
-        if ($this->isEnabled()) {
-            return ModPixCookiesRestrictHelper::isCookiesAllowed() || !ModPixCookiesRestrictHelper::isPluginEnabled();
-        }
-
-        return true;
     }
 
     /**
@@ -384,10 +370,8 @@ class plgSystemPixanalytic extends CMSPlugin
         if (static::$enabled === null) {
             if ($this->app->isClient('administrator') || JDEBUG) {
                 static::$enabled = false;
-
             } else {
-                JLoader::import('modules.mod_pixcookies_restrict.helper', JPATH_ROOT);
-                static::$enabled = class_exists('ModPixCookiesRestrictHelper');
+                static::$enabled = true;
             }
         }
 
