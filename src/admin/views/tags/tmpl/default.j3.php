@@ -41,10 +41,10 @@ $direction = $this->state->get('list.direction');
 $canOrder  = $user->authorise('core.edit.state', 'com_pixtracker');
 $saveOrder = $ordering == 'a.ordering';
 
-if ($saveOrder) {
+if ($saveOrder) :
     $saveOrderingUrl = 'index.php?option=com_pixtracker&task=tags.saveOrderAjax&tmpl=component';
     HTMLHelper::_('sortablelist.sortable', 'tagList', 'adminForm', $direction, $saveOrderingUrl);
-}
+endif;
 
 ?>
 <form action="<?php echo Route::_('index.php?option=com_pixtracker&view=tags'); ?>"
@@ -125,52 +125,68 @@ if ($saveOrder) {
                 $canCheckin = $user->authorise('core.manage', 'com_pixtracker');
                 $canChange = $user->authorise('core.edit.state', 'com_pixtracker');
                 ?>
-                <tr class="row<?php echo $i % 2; ?>">
+                <tr class="<?php echo 'row' . ($i % 2); ?>">
+                    <td class="order nowrap center hidden-phone">
+                        <?php
+                        if ($canChange) :
+                            $disableClassName = '';
+                            $disabledLabel = '';
 
-                    <?php if (isset($this->items[0]->ordering)) : ?>
-                        <td class="order nowrap center hidden-phone">
-                            <?php if ($canChange) :
-                                $disableClassName = '';
-                                $disabledLabel = '';
+                            if (!$saveOrder) :
+                                $disabledLabel    = Text::_('JORDERINGDISABLED');
+                                $disableClassName = 'inactive tip-top';
+                            endif;
+                            ?>
 
-                                if (!$saveOrder) :
-                                    $disabledLabel    = Text::_('JORDERINGDISABLED');
-                                    $disableClassName = 'inactive tip-top';
-                                endif; ?>
-                                <span class="sortable-handler hasTooltip <?php echo $disableClassName ?>"
-                                      title="<?php echo $disabledLabel ?>">
-							<i class="icon-menu"></i>
-						</span>
-                                <input type="text" style="display:none" name="order[]" size="5"
-                                       value="<?php echo $item->ordering; ?>" class="width-20 text-area-order "/>
-                            <?php else : ?>
-                                <span class="sortable-handler inactive">
-							<i class="icon-menu"></i>
-						</span>
-                            <?php endif; ?>
-                        </td>
-                    <?php endif; ?>
-                    <td class="hidden-phone">
-                        <?php echo JHtml::_('grid.id', $i, $item->pixtracker_tag_id); ?>
+                            <span class="sortable-handler hasTooltip <?php echo $disableClassName ?>"
+                                  title="<?php echo $disabledLabel ?>">
+                                <i class="icon-menu"></i>
+                            </span>
+
+                            <input type="text"
+                                   style="display:none"
+                                   name="order[]"
+                                   value="<?php echo $item->ordering; ?>" class="width-20 text-area-order "/>
+                        <?php else : ?>
+                            <span class="sortable-handler inactive">
+                                <i class="icon-menu"></i>
+                            </span>
+                        <?php endif; ?>
                     </td>
-                    <?php if (isset($this->items[0]->state)): ?>
-                        <td class="center">
-                            <?php echo JHtml::_('jgrid.published', $item->state, $i, 'tags.', $canChange, 'cb'); ?>
-                        </td>
-                    <?php endif; ?>
+
+                    <td class="hidden-phone">
+                        <?php echo HTMLHelper::_('grid.id', $i, $item->pixtracker_tag_id); ?>
+                    </td>
+
+                    <td class="center">
+                        <?php echo HTMLHelper::_('jgrid.published', $item->state, $i, 'tags.', $canChange, 'cb'); ?>
+                    </td>
 
                     <td>
-                        <?php if (isset($item->checked_out) && $item->checked_out && ($canEdit || $canChange)) : ?>
-                            <?php echo JHtml::_('jgrid.checkedout', $i, $item->editor, $item->checked_out_time,
-                                'tags.', $canCheckin); ?>
-                        <?php endif; ?>
-                        <?php if ($canEdit) : ?>
-                            <a href="<?php echo JRoute::_('index.php?option=com_pixtracker&task=tag.edit&pixtracker_tag_id=' . (int)$item->pixtracker_tag_id); ?>">
-                                <?php echo $this->escape($item->name); ?></a>
-                        <?php else : ?>
-                            <?php echo $this->escape($item->name); ?>
-                        <?php endif; ?>
+                        <?php
+                        if ($item->checked_out) :
+                            echo HTMLHelper::_(
+                                'jgrid.checkedout',
+                                $i,
+                                $item->editor,
+                                $item->checked_out_time,
+                                'tags.',
+                                $canCheckin
+                            );
+                        endif;
+
+                        if ($canEdit) :
+                            echo HTMLHelper::_(
+                                'link',
+                                Route::_('index.php?option=com_pixtracker&task=tag.edit&pixtracker_tag_id=' . (int)$item->pixtracker_tag_id),
+                                $this->escape($item->name)
+                            );
+                        else :
+                            echo $this->escape($item->name);
+                        endif;
+                        ?>
                     </td>
+
                     <td>
                         <?php echo $item->pixtracker_tag_id; ?>
                     </td>
