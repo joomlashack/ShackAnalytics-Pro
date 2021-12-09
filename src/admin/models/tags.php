@@ -96,7 +96,7 @@ class PixTrackerModelTags extends ListModel
         if ($published == '') {
             $query->where('a.state IN (0, 1)');
 
-        } else {
+        } elseif ($published != '*') {
             $query->where('a.state = ' . (int)$published);
         }
 

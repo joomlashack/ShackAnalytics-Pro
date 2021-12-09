@@ -25,25 +25,17 @@
 defined('_JEXEC') or die;
 
 use Alledia\Framework\Joomla\View\Admin\AbstractList;
+use Joomla\CMS\HTML\Helpers\Sidebar;
+use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Plugin\PluginHelper;
+use Joomla\CMS\Toolbar\ToolbarHelper;
 
 class PixTrackerViewTags extends AbstractList
 {
     /**
-     * @var object[]
-     */
-    protected $items = null;
-
-    /**
-     * @var JPagination
-     */
-    protected $pagination = null;
-
-    /**
-     * @var JObject
-     */
-    protected $state = null;
-
-    /**
+     * Shim for Component Creator?
+     *
      * @var string
      */
     protected $extra_sidebar = '';
@@ -59,55 +51,71 @@ class PixTrackerViewTags extends AbstractList
     protected $system_plugin;
 
     /**
-     * Display the view
-     *
-     * @param   string $tpl Template name
-     *
-     * @return void
-     *
-     * @throws Exception
+     * @inheritDoc
      */
     public function display($tpl = null)
     {
-        $this->state          = $this->get('State');
-        $this->items          = $this->get('Items');
-        $this->pagination     = $this->get('Pagination');
-        $this->content_plugin = JPluginHelper::isEnabled('content', 'pixtracker');
-        $this->system_plugin  = JPluginHelper::isEnabled('system', 'pixanalytic');
+        $this->model         = $this->getModel();
+        $this->state         = $this->model->getState();
+        $this->items         = $this->model->getItems();
+        $this->pagination    = $this->model->getPagination();
+        $this->filterForm    = $this->model->getFilterForm();
+        $this->activeFilters = $this->model->getActiveFilters();
 
-        // Check for errors.
-        if (count($errors = $this->get('Errors'))) {
-            throw new Exception(implode("\n", $errors));
-        }
+        $this->content_plugin = PluginHelper::isEnabled('content', 'pixtracker');
+        $this->system_plugin  = PluginHelper::isEnabled('system', 'pixanalytic');
 
         PixTrackerHelper::addSubmenu('tags');
 
         $this->addToolbar();
 
-        $this->sidebar = JHtmlSidebar::render();
+        $this->sidebar = Sidebar::render();
+        // Shim for Component Creator?
+        if ($this->extra_sidebar) {
+            $this->sidebar .= $this->extra_sidebar;
+        }
+
+        $pluginErrors = [];
+        if (empty($this->content_plugin)) {
+            $pluginErrors[] = Text::_('COM_PIXTRACKER_PLUGIN_ERROR_CONTENT');
+        }
+        if (empty($this->system_plugin)) {
+            $pluginErrors[] = Text::_('COM_PIXTRACKER_PLUGIN_ERROR_SYSTEM');
+        }
+        if ($pluginErrors) {
+            $msg = sprintf(
+                '%s<ul><li>%s</li></ul>',
+                Text::_('COM_PIXTRACKER_PLUGIN_ERROR'),
+                join('</li><li>', $pluginErrors)
+            );
+            $this->app->enqueueMessage($msg, 'warning');
+        }
 
         parent::display($tpl);
     }
 
+    /**
+     * @return void
+     */
     protected function addToolbar()
     {
         $state = $this->get('State');
         $canDo = PixTrackerHelper::getActions();
 
-        JToolBarHelper::title(JText::_('COM_PIXTRACKER_TITLE_TAGS'), 'tags.png');
+        ToolbarHelper::title(Text::_('COM_PIXTRACKER_TITLE_TAGS'), 'tags.png');
 
         if ($canDo->get('core.create')) {
-            JToolBarHelper::addNew('tag.add', 'JTOOLBAR_NEW');
-            JToolbarHelper::custom('tags.duplicate', 'copy.png', 'copy_f2.png', 'JTOOLBAR_DUPLICATE', true);
+            ToolbarHelper::addNew('tag.add');
+            ToolbarHelper::custom('tags.duplicate', 'copy.png', 'copy_f2.png', 'JTOOLBAR_DUPLICATE', true);
         }
 
         if ($canDo->get('core.edit')) {
-            JToolBarHelper::editList('tag.edit', 'JTOOLBAR_EDIT');
+            ToolbarHelper::editList('tag.edit');
         }
 
         if ($canDo->get('core.edit.state')) {
-            JToolBarHelper::custom('tags.publish', 'publish.png', 'publish_f2.png', 'JTOOLBAR_PUBLISH', true);
-            JToolBarHelper::custom(
+            ToolbarHelper::custom('tags.publish', 'publish.png', 'publish_f2.png', 'JTOOLBAR_PUBLISH', true);
+            ToolbarHelper::custom(
                 'tags.unpublish',
                 'unpublish.png',
                 'unpublish_f2.png',
@@ -115,51 +123,23 @@ class PixTrackerViewTags extends AbstractList
                 true
             );
 
-            JToolBarHelper::divider();
+            ToolbarHelper::divider();
 
             if ($state->get('filter.state') == -2 && $canDo->get('core.delete')) {
-                JToolBarHelper::deleteList('', 'tags.delete', 'JTOOLBAR_EMPTY_TRASH');
+                ToolbarHelper::deleteList('', 'tags.delete', 'JTOOLBAR_EMPTY_TRASH');
 
             } else {
-                JToolBarHelper::trash('tags.trash', 'JTOOLBAR_TRASH');
+                ToolbarHelper::trash('tags.trash');
             }
 
-            JToolBarHelper::archiveList('tags.archive', 'JTOOLBAR_ARCHIVE');
+            ToolbarHelper::archiveList('tags.archive');
 
         }
 
         if ($canDo->get('core.admin')) {
-            JToolBarHelper::preferences('com_pixtracker');
+            ToolbarHelper::preferences('com_pixtracker');
         }
 
-        JHtmlSidebar::setAction('index.php?option=com_pixtracker&view=tags');
-
-        JHtmlSidebar::addFilter(
-            JText::_('JOPTION_SELECT_PUBLISHED'),
-            'filter_published',
-            JHtml::_(
-                'select.options',
-                JHtml::_('jgrid.publishedOptions'),
-                "value",
-                "text",
-                $this->state->get('filter.state'),
-                true
-            )
-        );
-    }
-
-    /**
-     * Method to order fields
-     *
-     * @return string[]
-     */
-    protected function getSortFields()
-    {
-        return array(
-            'a.`pixtracker_tag_id`' => JText::_('COM_PIXTRACKER_TAGS_PIXTRACKER_TAG_ID'),
-            'a.`name`'              => JText::_('COM_PIXTRACKER_TAGS_NAME'),
-            'a.`ordering`'          => JText::_('JGRID_HEADING_ORDERING'),
-            'a.`state`'             => JText::_('JSTATUS'),
-        );
+        Sidebar::setAction('index.php?option=com_pixtracker&view=tags');
     }
 }
