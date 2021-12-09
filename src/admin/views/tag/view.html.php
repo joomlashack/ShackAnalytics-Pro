@@ -28,15 +28,14 @@ use Alledia\Framework\Joomla\View\Admin\AbstractBase;
 
 class PixTrackerViewTag extends AbstractBase
 {
-    protected $state;
+    /**
+     * @var object
+     */
+    protected $item = null;
 
-    protected $item;
+    protected $content_items = null;
 
-    protected $form;
-
-    protected $content_items;
-
-    protected $menu_items;
+    protected $menu_items = null;
 
     /**
      * Display the view

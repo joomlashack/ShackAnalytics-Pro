@@ -22,6 +22,10 @@
  * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Object\CMSObject;
+
 defined('_JEXEC') or die();
 
 abstract class PixTrackerHelper
@@ -29,14 +33,14 @@ abstract class PixTrackerHelper
     /**
      * Configure the Linkbar.
      *
-     * @param string $vName string
+     * @param ?string $vName string
      *
      * @return void
      */
-    public static function addSubmenu($vName = '')
+    public static function addSubmenu(?string $vName = '')
     {
         JHtmlSidebar::addEntry(
-            JText::_('COM_PIXTRACKER_LEGEND_TAGS'),
+            Text::_('COM_PIXTRACKER_LEGEND_TAGS'),
             'index.php?option=com_pixtracker&view=tags',
             $vName == 'tags'
         );
@@ -45,16 +49,16 @@ abstract class PixTrackerHelper
     }
 
     /**
-     * @return    JObject
+     * @return CMSObject
      */
-    public static function getActions()
+    public static function getActions(): CMSObject
     {
-        $user   = JFactory::getUser();
-        $result = new JObject;
+        $user   = Factory::getUser();
+        $result = new CMSObject();
 
         $assetName = 'com_pixtracker';
 
-        $actions = array(
+        $actions = [
             'core.admin',
             'core.manage',
             'core.create',
@@ -62,7 +66,7 @@ abstract class PixTrackerHelper
             'core.edit.own',
             'core.edit.state',
             'core.delete'
-        );
+        ];
 
         foreach ($actions as $action) {
             $result->set($action, $user->authorise($action, $assetName));
@@ -74,45 +78,47 @@ abstract class PixTrackerHelper
     /**
      * Add an edit link to the sidebar for plugins
      *
-     * @param string $type
-     * @param string $element
-     * @param string $title
+     * @param string  $type
+     * @param string  $element
+     * @param ?string $title
      *
      * @return void
      */
-    public static function addPluginSidebarLink($type, $element, $title = null)
+    public static function addPluginSidebarLink(string $type, string $element, ?string $title = null)
     {
         if ($plugin = self::getPluginInfo($type, $element)) {
             $extension = "plg_{$type}_{$element}";
             $path      = JPATH_SITE . strtolower("/plugins/{$type}/{$element}");
 
-            JFactory::getLanguage()->load($extension, $path);
+            Factory::getLanguage()->load($extension, $path);
 
             JHtmlSidebar::addEntry(
-                JText::_($title ?: $plugin->name),
+                Text::_($title ?: $plugin->name),
                 'index.php?option=com_plugins&task=plugin.edit&extension_id=' . $plugin->id
             );
         }
     }
 
-    public static function getPluginInfo($type, $element)
+    /**
+     * @param string $type
+     * @param string $element
+     *
+     * @return object
+     */
+    public static function getPluginInfo(string $type, string $element): object
     {
-        $db = JFactory::getDbo();
+        $db = Factory::getDbo();
 
         $query = $db->getQuery(true)
-            ->select(
-                array(
-                    'extension_id AS id',
-                    'name'
-                )
-            )
+            ->select([
+                'extension_id AS id',
+                'name'
+            ])
             ->from('#__extensions')
-            ->where(
-                array(
-                    'folder = ' . $db->quote($type),
-                    'element =' . $db->quote($element)
-                )
-            );
+            ->where([
+                'folder = ' . $db->quote($type),
+                'element =' . $db->quote($element)
+            ]);
 
         return $db->setQuery($query)->loadObject();
     }

@@ -24,9 +24,10 @@
 
 defined('_JEXEC') or die;
 
+use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
-
-HTMLHelper::addIncludePath(JPATH_COMPONENT . '/helpers/html');
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Uri\Uri;
 
 HTMLHelper::_('bootstrap.tooltip');
 HTMLHelper::_('behavior.formvalidator');
@@ -34,22 +35,22 @@ HTMLHelper::_('behavior.keepalive');
 HTMLHelper::_('formbehavior.chosen', 'select');
 
 // Load data
-$db = JFactory::getDbo();
+$db = Factory::getDbo();
 // Categories
 $query = $db->getQuery(true);
-$query->select($db->quoteName(array('id', 'title')));
+$query->select($db->quoteName(['id', 'title']));
 $query->from($db->quoteName('#__categories'));
 $db->setQuery($query);
 $categories = $db->loadAssocList('id', 'title');
 // View Levels
 $query = $db->getQuery(true);
-$query->select($db->quoteName(array('id', 'title')));
+$query->select($db->quoteName(['id', 'title']));
 $query->from($db->quoteName('#__viewlevels'));
 $db->setQuery($query);
 $viewlevels = $db->loadAssocList('id', 'title');
 // Menues
 $query = $db->getQuery(true);
-$query->select($db->quoteName(array('menutype', 'title')));
+$query->select($db->quoteName(['menutype', 'title']));
 $query->from($db->quoteName('#__menu_types'));
 $db->setQuery($query);
 $menutypes = $db->loadAssocList('menutype', 'title');
@@ -80,9 +81,9 @@ function sortArrayOnObjectKeys(&$array, $props)
 }
 
 // Articles
-sortArrayOnObjectKeys($this->content_items, array("catid", "title"));
+sortArrayOnObjectKeys($this->content_items, ['catid', 'title']);
 // Menu Items
-sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
+sortArrayOnObjectKeys($this->menu_items, ['menutype', 'title']);
 
 ?>
 <form
@@ -98,7 +99,7 @@ sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
     <div class="form-horizontal">
         <?php echo HTMLHelper::_('uitab.startTabSet'); ?>
 
-        <?php echo HTMLHelper::_('uitab.addTab', 'myTab', 'general', JText::_('COM_PIXTRACKER_LEGEND_TAG_GENERAL'),
+        <?php echo HTMLHelper::_('uitab.addTab', 'myTab', 'general', Text::_('COM_PIXTRACKER_LEGEND_TAG_GENERAL'),
             true); ?>
         <div class="row-fluid">
             <div class="col-lg-12 form-horizontal">
@@ -136,7 +137,7 @@ sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
         </div>
         <?php echo HTMLHelper::_('uitab.endTab'); ?>
 
-        <?php echo HTMLHelper::_('uitab.addTab', 'myTab', 'content_tab', JText::_('COM_PIXTRACKER_LEGEND_TAG_CONTENT'),
+        <?php echo HTMLHelper::_('uitab.addTab', 'myTab', 'content_tab', Text::_('COM_PIXTRACKER_LEGEND_TAG_CONTENT'),
             true); ?>
         <div class="row-fluid">
             <div class="col-lg-12">
@@ -148,16 +149,16 @@ sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
                     <thead>
                     <tr>
                         <th class="left">
-                            <?php echo JText::_('COM_PIXTRACKER_EDIT_TABLE_CONTENT'); ?>
+                            <?php echo Text::_('COM_PIXTRACKER_EDIT_TABLE_CONTENT'); ?>
                         </th>
                         <th class="left">
-                            <?php echo JText::_('COM_PIXTRACKER_EDIT_TABLE_CATEGORY'); ?>
+                            <?php echo Text::_('COM_PIXTRACKER_EDIT_TABLE_CATEGORY'); ?>
                         </th>
                         <th class="left">
-                            <?php echo JText::_('COM_PIXTRACKER_EDIT_TABLE_ACCESS'); ?>
+                            <?php echo Text::_('COM_PIXTRACKER_EDIT_TABLE_ACCESS'); ?>
                         </th>
                         <th class="left">
-                            <?php echo JText::_('COM_PIXTRACKER_EDIT_TABLE_PUBLISHED'); ?>
+                            <?php echo Text::_('COM_PIXTRACKER_EDIT_TABLE_PUBLISHED'); ?>
                         </th>
                     </tr>
                     </thead>
@@ -167,7 +168,7 @@ sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
                             <tr class="state-<?php echo $item->state; ?>">
                                 <td>
                                     <a class="modal-trigger" data-type="article"
-                                       href="<?php echo JURI::base(); ?>index.php?option=com_content&amp;task=article.edit&amp;id=<?php echo $item->id; ?>&amp;tmpl=component&amp;layout=modal"><?php echo $item->title; ?></a>
+                                       href="<?php echo Uri::base(); ?>index.php?option=com_content&amp;task=article.edit&amp;id=<?php echo $item->id; ?>&amp;tmpl=component&amp;layout=modal"><?php echo $item->title; ?></a>
                                 </td>
                                 <td>
                                     <?php echo $item->catid; ?>
@@ -177,7 +178,7 @@ sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
                                 </td>
                                 <td>
 									<span
-                                            class=<?php echo($item->state ? '"label label-success">' . JText::_('JYES') : '"label label-important">' . JText::_('JNO')); ?></span>
+                                            class=<?php echo($item->state ? '"label label-success">' . Text::_('JYES') : '"label label-important">' . Text::_('JNO')); ?></span>
                                 </td>
                             </tr>
                         <?php endif; ?>
@@ -187,7 +188,7 @@ sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
             </div>
         </div>
         <?php echo HTMLHelper::_('uitab.endTab'); ?>
-        <?php echo HTMLHelper::_('uitab.addTab', 'myTab', 'menu_tab', JText::_('COM_PIXTRACKER_LEGEND_TAG_MENU', true)); ?>
+        <?php echo HTMLHelper::_('uitab.addTab', 'myTab', 'menu_tab', Text::_('COM_PIXTRACKER_LEGEND_TAG_MENU', true)); ?>
         <div class="row-fluid">
             <div class="col-lg-12">
                 <div class="control-group">
@@ -198,16 +199,16 @@ sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
                     <thead>
                     <tr>
                         <th class="left">
-                            <?php echo JText::_('COM_PIXTRACKER_EDIT_TABLE_MENU_ITEM'); ?>
+                            <?php echo Text::_('COM_PIXTRACKER_EDIT_TABLE_MENU_ITEM'); ?>
                         </th>
                         <th class="left">
-                            <?php echo JText::_('COM_PIXTRACKER_EDIT_TABLE_MENUTYPE'); ?>
+                            <?php echo Text::_('COM_PIXTRACKER_EDIT_TABLE_MENUTYPE'); ?>
                         </th>
                         <th class="left">
-                            <?php echo JText::_('COM_PIXTRACKER_EDIT_TABLE_ACCESS'); ?>
+                            <?php echo Text::_('COM_PIXTRACKER_EDIT_TABLE_ACCESS'); ?>
                         </th>
                         <th class="left">
-                            <?php echo JText::_('COM_PIXTRACKER_EDIT_TABLE_PUBLISHED'); ?>
+                            <?php echo Text::_('COM_PIXTRACKER_EDIT_TABLE_PUBLISHED'); ?>
                         </th>
                     </tr>
                     </thead>
@@ -217,7 +218,7 @@ sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
                             <tr class="state-<?php echo $item->published; ?>">
                                 <td>
                                     <a class="modal-trigger" data-type="item"
-                                       href="<?php echo JURI::base(); ?>index.php?option=com_menus&amp;task=item.edit&amp;id=<?php echo $item->id; ?>&amp;tmpl=component"><?php echo $item->title; ?></a>
+                                       href="<?php echo Uri::base(); ?>index.php?option=com_menus&amp;task=item.edit&amp;id=<?php echo $item->id; ?>&amp;tmpl=component"><?php echo $item->title; ?></a>
                                 </td>
                                 <td>
                                     <?php echo $item->menutype; ?>
@@ -227,7 +228,7 @@ sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
                                 </td>
                                 <td>
 									<span
-                                            class=<?php echo($item->published ? '"label label-success">' . JText::_('JYES') : '"label label-important">' . JText::_('JNO')); ?></span>
+                                            class=<?php echo($item->published ? '"label label-success">' . Text::_('JYES') : '"label label-important">' . Text::_('JNO')); ?></span>
                                 </td>
                             </tr>
                         <?php endif; ?>
@@ -244,8 +245,8 @@ sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
              data-keyboard="false" aria-hidden="true">
             <div class="modal-header">
                 <button type="button" class="close" data-action="#closeBtn" data-dismiss="modal">&times;</button>
-                <h3 data-type="article"><?php echo JText::_('COM_PIXTRACKER_MODAL_TITLE_CONTENT'); ?></h3>
-                <h3 data-type="item"><?php echo JText::_('COM_PIXTRACKER_MODAL_TITLE_MENU_ITEM'); ?></h3>
+                <h3 data-type="article"><?php echo Text::_('COM_PIXTRACKER_MODAL_TITLE_CONTENT'); ?></h3>
+                <h3 data-type="item"><?php echo Text::_('COM_PIXTRACKER_MODAL_TITLE_MENU_ITEM'); ?></h3>
             </div>
             <div class="modal-body jviewport-height70">
                 <iframe class="iframe jviewport-height70" src="" name="modal-iframe" height="400px" width="800px">

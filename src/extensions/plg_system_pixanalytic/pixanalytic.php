@@ -25,6 +25,7 @@
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Application\CMSApplication;
+use Joomla\CMS\Cache\Controller\CallbackController;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Plugin\CMSPlugin;
@@ -32,6 +33,9 @@ use Joomla\Registry\Registry;
 
 class plgSystemPixanalytic extends CMSPlugin
 {
+    /**
+     * @var array
+     */
     protected static $components = [];
 
     /**
@@ -81,8 +85,7 @@ class plgSystemPixanalytic extends CMSPlugin
      */
     public function onAfterRender()
     {
-        $app = Factory::getApplication();
-        if ($app->isClient('administrator') || JDEBUG) {
+        if ($this->app->isClient('administrator') || JDEBUG) {
             return;
         }
 
@@ -94,7 +97,7 @@ class plgSystemPixanalytic extends CMSPlugin
         if ($params->classicAccountId != ''
             && $params->classicModeEnabled
         ) {
-            $script .= 'var _gaq = _gaq || [];';
+            $script .= 'let _gaq = _gaq || [];';
 
             if ($params->enchancedAttributionEnabled) {
                 $script .=
@@ -110,12 +113,16 @@ class plgSystemPixanalytic extends CMSPlugin
 
             $script .= "_gaq.push(['_trackPageview']);";
 
-            $script .=
-                "(function() {" .
-                "var ga = document.createElement('script');     ga.type = 'text/javascript'; ga.async = true;" .
-                "ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';" .
-                "var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);" .
-                "})();\n";
+            $script .= <<<JSCRIPT
+(function() {
+    let ga = document.createElement('script'),
+        s  = document.getElementsByTagName('script')[0];
+     
+    ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' === document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    s.parentNode.insertBefore(ga, s);
+})();
+JSCRIPT;
         }
 
         if ($params->universalAccountId != '' && $params->universalModeEnabled) {
@@ -160,11 +167,11 @@ class plgSystemPixanalytic extends CMSPlugin
         }
 
         if (!empty($script)) {
-            $script = implode("\n", $files) . "\n\n<script type=\"text/javascript\">\n" . $script . "\n</script>\n\n";
+            $script = join("\n", $files) . "\n\n<script>\n" . $script . "\n</script>\n\n";
 
-            $out = $app->getBody();
+            $out = $this->app->getBody();
             $out = $this->strLReplace('</head>', $script . '</head>', $out);
-            $app->setBody($out);
+            $this->app->setBody($out);
         }
 
         if (ComponentHelper::getComponent('com_pixtracker', true)->enabled) {
@@ -194,7 +201,7 @@ class plgSystemPixanalytic extends CMSPlugin
      *
      * @return string|string[]
      */
-    private function strLReplace($search, $replace, $subject)
+    protected function strLReplace(string $search, string $replace, string $subject)
     {
         return preg_replace('~(.*)' . preg_quote($search, '~') . '~', '$1' . $replace, $subject, 1);
     }
@@ -203,11 +210,11 @@ class plgSystemPixanalytic extends CMSPlugin
      * Normalizes params and returns it.
      * Set defaults if param is not set.
      *
-     * @return stdClass
+     * @return object
      */
-    private function getParams()
+    protected function getParams(): object
     {
-        $params = new stdClass();
+        $params = (object)[];
 
         // Name should be the same as in prev versions
         $params->classicAccountId = trim($this->params->get('account_id', ''));
@@ -269,7 +276,7 @@ class plgSystemPixanalytic extends CMSPlugin
      * @return string
      * @throws Exception
      */
-    protected function getClientId()
+    protected function getClientId(): string
     {
         $server = Factory::getApplication()->input->server;
 
@@ -284,11 +291,11 @@ class plgSystemPixanalytic extends CMSPlugin
      * @TODO: This method sucks
      *
      * @param string $option
-     * @param bool   $strict
+     * @param ?bool   $strict
      *
      * @return mixed|stdClass
      */
-    protected static function getComponent($option, $strict = false)
+    protected static function getComponent(string $option, ?bool $strict = false)
     {
         if (!isset(static::$components[$option])) {
             if (static::load($option)) {
@@ -296,7 +303,7 @@ class plgSystemPixanalytic extends CMSPlugin
 
             } else {
                 $result = (object)[
-                    'enabled' => $strict ? false : true,
+                    'enabled' => !$strict,
                     'params'  => new Registry()
                 ];
             }
@@ -317,7 +324,7 @@ class plgSystemPixanalytic extends CMSPlugin
      *
      * @return bool
      */
-    protected static function load($option)
+    protected static function load(string $option): bool
     {
         $db    = Factory::getDbo();
         $query = $db->getQuery(true)
@@ -326,7 +333,8 @@ class plgSystemPixanalytic extends CMSPlugin
             ->where($db->quoteName('type') . ' = ' . $db->quote('component'));
         $db->setQuery($query);
 
-        $cache = Factory::getCache('_system', 'callback');
+        /** @var CallbackController $cache */
+        $cache = Factory::getCache('_system');
 
         try {
             $components = $cache->get([$db, 'loadObjectList'], ['option'], $option, false);
@@ -365,7 +373,7 @@ class plgSystemPixanalytic extends CMSPlugin
     /**
      * @return bool
      */
-    protected function isEnabled()
+    protected function isEnabled(): bool
     {
         if (static::$enabled === null) {
             if ($this->app->isClient('administrator') || JDEBUG) {
@@ -383,7 +391,7 @@ class plgSystemPixanalytic extends CMSPlugin
      *
      * @return object[]
      */
-    protected function getTags()
+    protected function getTags(): array
     {
         if ($this->currentTags === null) {
             $this->currentTags = [];
@@ -396,7 +404,7 @@ class plgSystemPixanalytic extends CMSPlugin
             $context = $input->getCmd('option') . '.' . $input->getCmd('view');
             switch ($context) {
                 case 'com_content.article':
-                    $id    = (int)$input->getInt('id');
+                    $id    = $input->getInt('id');
                     $query = $db->getQuery(true)
                         ->select('tbl.pixtracker_tag_id')
                         ->from('#__pixtracker_content tbl')
@@ -411,7 +419,7 @@ class plgSystemPixanalytic extends CMSPlugin
                 $query = $db->getQuery(true)
                     ->select('tbl.pixtracker_tag_id')
                     ->from('#__pixtracker_content AS tbl')
-                    ->where('tbl.menu_id = ' . (int)$menu->id);
+                    ->where('tbl.menu_id = ' . $menu->id);
 
                 $tagIds[] = (int)$db->setQuery($query)->loadResult();
             }

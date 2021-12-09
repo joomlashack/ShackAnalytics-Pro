@@ -26,9 +26,9 @@ jQuery(function($) {
 
     // Def Joomla submit button actions
     Joomla.submitbutton = function(task) {
-        if (task == 'tag.cancel') {
+        if (task === 'tag.cancel') {
             Joomla.submitform(task, document.getElementById('tag-form'));
-        } else if (task != 'tag.cancel' && document.formvalidator.isValid(document.getElementById('tag-form'))) {
+        } else if (task !== 'tag.cancel' && document.formvalidator.isValid(document.getElementById('tag-form'))) {
             Joomla.submitform(task, document.getElementById('tag-form'));
         }
     };
@@ -37,14 +37,14 @@ jQuery(function($) {
         // Toggle unpublished Articles / Menu items
         $('[id^=toggle_] label').click(function() {
             // Def vars
-            var label = $(this),
+            let label = $(this),
                 radio = $('#' + $(this).attr('for')),
                 value = radio.val(),
                 run   = label.not('active'),
                 rows  = $('#' + $(this).parent().attr('id').split('_')[1] + ' .state-0');
             // Checking state
             if (run) {
-                if (value == 1) {
+                if (value === 1) {
                     label.addClass('active btn-success');
                     label.siblings('label').removeClass('active btn-danger');
                     rows.show();
@@ -59,7 +59,7 @@ jQuery(function($) {
         // Opening modal
         $('a.modal-trigger').click(function(e) {
             e.preventDefault();
-            var modal    = $('#pp-modal'),
+            let modal    = $('#pp-modal'),
                 type     = $(this).data('type'),
                 iframe   = $('[name=modal-iframe]'),
                 backdrop = '<div id="pp-backdrop" class="modal-backdrop fade in"></div>';
@@ -76,14 +76,14 @@ jQuery(function($) {
         $('#pp-modal > div > button').click(function(e) {
             e.preventDefault();
 
-            var iframe   = $('[name=modal-iframe]'),
+            let iframe   = $('[name=modal-iframe]'),
                 action   = $(this).data('action'),
                 dismiss  = $(this).data('dismiss'),
                 modal    = $('#pp-modal'),
                 backdrop = $('#pp-backdrop');
 
             iframe[0].contentWindow.Joomla.submitbutton($(iframe).data('type') + '.' + action);
-            if (action == 'apply' || action == 'save') {
+            if (action === 'apply' || action === 'save') {
                 modal.data('reload', true);
             }
 
@@ -104,19 +104,19 @@ jQuery(function($) {
         });
 
         // Store selected tab in the hash value
-        $('ul.nav-tabs > li > a').on('shown.bs.tab', function(e) {
-            var tab = 'T' + $(this).attr("href").substr(1);
+        $('ul.nav-tabs > li > a').on('shown.bs.tab', function() {
+            tab = 'T' + $(this).attr("href").substr(1);
             window.location.hash = tab;
         });
 
         // Load and select tab from the hash value
-        var tab = window.location.hash.substr(2);
+        let tab = window.location.hash.substr(2);
         $('ul.nav-tabs > li > a[href="#' + tab + '"]').show();
 
         // Check header script for script tags
         $('#jform_head_script').change(function() {
             // Def vars
-            var text  = $(this).val(),
+            let text  = $(this).val(),
                 regex = /<script|<\/script>/ig;
             // Handle
             if (text.match(regex) != null) {
