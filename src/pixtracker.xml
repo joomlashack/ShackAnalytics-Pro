@@ -33,9 +33,7 @@
 
     <media destination="com_pixtracker" folder="media">
         <folder>css</folder>
-        <folder>fonts</folder>
         <folder>images</folder>
-        <folder>js</folder>
     </media>
 
     <administration>
