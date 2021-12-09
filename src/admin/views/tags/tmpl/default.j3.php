@@ -39,7 +39,7 @@ $userId    = $user->get('id');
 $ordering  = $this->state->get('list.ordering');
 $direction = $this->state->get('list.direction');
 $canOrder  = $user->authorise('core.edit.state', 'com_pixtracker');
-$saveOrder = $ordering == 'a.`ordering`';
+$saveOrder = $ordering == 'a.ordering';
 
 if ($saveOrder) {
     $saveOrderingUrl = 'index.php?option=com_pixtracker&task=tags.saveOrderAjax&tmpl=component';
@@ -59,40 +59,64 @@ if ($saveOrder) {
         <table class="table table-striped" id="tagList">
             <thead>
             <tr>
-                <?php if (isset($this->items[0]->ordering)): ?>
-                    <th width="1%" class="nowrap center hidden-phone">
-                        <?php echo JHtml::_('grid.sort', '<i class="icon-menu-2"></i>', 'a.`ordering`',
-                            $direction,
-                            $ordering, null, 'asc', 'JGRID_HEADING_ORDERING'); ?>
-                    </th>
-                <?php endif; ?>
-                <th width="1%" class="hidden-phone">
-                    <input type="checkbox" name="checkall-toggle" value=""
-                           title="<?php echo Text::_('JGLOBAL_CHECK_ALL'); ?>" onclick="Joomla.checkAll(this)"/>
+                <th style="width: 1%" class="nowrap center hidden-phone">
+                    <?php
+                    echo HTMLHelper::_(
+                        'searchtools.sort',
+                        null,
+                        'a.ordering',
+                        $direction,
+                        $ordering,
+                        null,
+                        'asc',
+                        'JGRID_HEADING_ORDERING',
+                        'icon-menu-2'
+                    );
+                    ?>
                 </th>
-                <?php if (isset($this->items[0]->state)): ?>
-                    <th width="1%" class="nowrap center">
-                        <?php echo JHtml::_('grid.sort', 'JSTATUS', 'a.`state`', $direction, $ordering); ?>
-                    </th>
-                <?php endif; ?>
+
+                <th style="width: 1%" class="hidden-phone">
+                    <?php echo HTMLHelper::_('grid.checkall'); ?>
+                </th>
+
+                <th style="width: 1%" class="nowrap center">
+                    <?php
+                    echo HTMLHelper::_(
+                        'searchtools.sort',
+                        'JSTATUS',
+                        'a.state',
+                        $direction,
+                        $ordering
+                    );
+                    ?>
+                </th>
 
                 <th class='left'>
-                    <?php echo JHtml::_('grid.sort', 'COM_PIXTRACKER_TAGS_NAME', 'a.`name`', $direction,
-                        $ordering); ?>
+                    <?php
+                    echo HTMLHelper::_(
+                        'searchtools.sort',
+                        'COM_PIXTRACKER_TAGS_NAME',
+                        'a.name',
+                        $direction,
+                        $ordering
+                    );
+                    ?>
                 </th>
-                <th width="1%" class="nowrap left">
-                    <?php echo JHtml::_('grid.sort', 'COM_PIXTRACKER_TAGS_PIXTRACKER_TAG_ID',
-                        'a.`pixtracker_tag_id`', $direction, $ordering); ?>
+
+                <th style="width: 1%" class="nowrap left">
+                    <?php
+                    echo HTMLHelper::_(
+                        'searchtools.sort',
+                        'COM_PIXTRACKER_TAGS_PIXTRACKER_TAG_ID',
+                        'a.pixtracker_tag_id',
+                        $direction,
+                        $ordering
+                    );
+                    ?>
                 </th>
             </tr>
             </thead>
-            <tfoot>
-            <tr>
-                <td colspan="<?php echo isset($this->items[0]) ? count(get_object_vars($this->items[0])) : 10; ?>">
-                    <?php echo $this->pagination->getListFooter(); ?>
-                </td>
-            </tr>
-            </tfoot>
+
             <tbody>
             <?php foreach ($this->items as $i => $item) :
                 $ordering = ($ordering == 'a.ordering');
@@ -155,11 +179,11 @@ if ($saveOrder) {
             </tbody>
         </table>
 
+        <?php echo $this->pagination->getListFooter(); ?>
+
         <input type="hidden" name="task" value=""/>
         <input type="hidden" name="boxchecked" value="0"/>
-        <input type="hidden" name="filter_order" value="<?php echo $ordering; ?>"/>
-        <input type="hidden" name="filter_order_Dir" value="<?php echo $direction; ?>"/>
-        <?php echo JHtml::_('form.token'); ?>
+        <?php echo HTMLHelper::_('form.token'); ?>
     </div>
 </form>
 

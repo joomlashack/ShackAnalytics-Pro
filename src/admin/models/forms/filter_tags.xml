@@ -16,16 +16,16 @@
         <field name="fullordering"
                type="list"
                onchange="this.form.submit();"
-               default="a.title ASC">
+               default="a.name ASC">
             <option value="">JGLOBAL_SORT_BY</option>
-            <option value="a.pixtracker_tag_id ASC">COM_PIXTRACKER_TAGS_PIXTRACKER_TAG_ID</option>
-            <option value="a.pixtracker_tag_id DESC">COM_PIXTRACKER_TAGS_PIXTRACKER_TAG_ID</option>
-            <option value="a.name ASC">COM_PIXTRACKER_TAGS_NAME</option>
-            <option value="a.name ASC">COM_PIXTRACKER_TAGS_NAME</option>
-            <option value="a.ordering ASC">JGRID_HEADING_ORDERING</option>
-            <option value="a.ordering DESC">JGRID_HEADING_ORDERING</option>
-            <option value="a.state ASC">JSTATUS</option>
-            <option value="a.state DESC">JSTATUS</option>
+            <option value="a.pixtracker_tag_id ASC">JGRID_HEADING_ID_ASC</option>
+            <option value="a.pixtracker_tag_id DESC">JGRID_HEADING_ID_DESC</option>
+            <option value="a.name ASC">JGLOBAL_TITLE_ASC</option>
+            <option value="a.name DESC">JGLOBAL_TITLE_DESC</option>
+            <option value="a.ordering ASC">JGRID_HEADING_ORDERING_ASC</option>
+            <option value="a.ordering DESC">JGRID_HEADING_ORDERING_DESC</option>
+            <option value="a.state ASC">JSTATUS_ASC</option>
+            <option value="a.state DESC">JSTATUS_DESC</option>
         </field>
 
         <field name="limit"
