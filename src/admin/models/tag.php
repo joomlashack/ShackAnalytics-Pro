@@ -22,9 +22,10 @@
  * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+use Alledia\Framework\Factory;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Model\AdminModel;
+use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Table\Table;
 
 defined('_JEXEC') or die;
@@ -36,6 +37,9 @@ class PixTrackerModelTag extends AdminModel
      */
     protected $text_prefix = 'COM_PIXTRACKER';
 
+    /**
+     * @var object
+     */
     protected $item = null;
 
     /**
@@ -109,76 +113,82 @@ class PixTrackerModelTag extends AdminModel
      */
     public function duplicate(array $pks): bool
     {
-        $user = JFactory::getUser();
+        $user = Factory::getUser();
 
-        // Access checks.
         if (!$user->authorise('core.create', 'com_pixtracker')) {
             throw new Exception(Text::_('JERROR_CORE_CREATE_NOT_PERMITTED'));
         }
 
-        $dispatcher = JEventDispatcher::getInstance();
+        $dispatcher = Factory::getDispatcher();
         $context    = $this->option . '.' . $this->name;
 
         // Include the plugins for the save events.
-        JPluginHelper::importPlugin($this->events_map['save']);
+        PluginHelper::importPlugin($this->events_map['save']);
 
         $table = $this->getTable();
 
         foreach ($pks as $pk) {
             if ($table->load($pk, true)) {
-                // Reset the id to create a new record.
                 $table->pixtracker_tag_id = 0;
 
                 if (!$table->check()) {
                     throw new Exception($table->getError());
                 }
 
-
-                // Trigger the before save event.
                 $result = $dispatcher->trigger($this->event_before_save, [$context, $table, true]);
 
                 if (in_array(false, $result, true) || !$table->store()) {
                     throw new Exception($table->getError());
                 }
 
-                // Trigger the after save event.
                 $dispatcher->trigger($this->event_after_save, [$context, $table, true]);
             } else {
                 throw new Exception($table->getError());
             }
         }
 
-        // Clean cache
         $this->cleanCache();
 
         return true;
     }
 
-    public function getContentItems($id = null)
+    /**
+     * @param ?int $id
+     *
+     * @return object[]
+     */
+    public function getContentItems(?int $id = null): array
     {
         if ($id == null) {
             return [];
         }
-        $db    = JFactory::getDbo();
+        $db    = Factory::getDbo();
         $query = $db->getQuery(true);
         $query->select('c.*')
             ->from('#__pixtracker_content pc')
             ->innerJoin('#__content c ON c.id = pc.content_id')
             ->where('pc.pixtracker_tag_id = ' . $id);
+
         return $db->setQuery($query)->loadObjectList();
     }
 
-    public function getMenuItems($id = null)
+    /**
+     * @param ?int $id
+     *
+     * @return object[]
+     */
+    public function getMenuItems(?int $id = null): array
     {
         if ($id == null) {
             return [];
         }
-        $db    = JFactory::getDbo();
+        $db    = Factory::getDbo();
         $query = $db->getQuery(true);
         $query->select('m.*')
             ->from('#__pixtracker_content pc')
             ->innerJoin('#__menu m ON m.id = pc.menu_id')
             ->where('pc.pixtracker_tag_id = ' . $id);
+
         return $db->setQuery($query)->loadObjectList();
     }
 }

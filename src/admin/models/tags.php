@@ -22,56 +22,44 @@
  * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-defined('_JEXEC') or die;
+use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Factory;
+use Joomla\CMS\MVC\Model\ListModel;
 
-class PixTrackerModelTags extends JModelList
+defined('_JEXEC') or die();
+
+class PixTrackerModelTags extends ListModel
 {
     /**
-     * Constructor.
-     *
-     * @param   array $config An optional associative array of configuration settings.
-     *
-     * @see        JController
-     * @since      1.6
+     * @inheritDoc
      */
-    public function __construct($config = array())
+    public function __construct($config = [])
     {
-        if (empty($config['filter_fields'])) {
-            $config['filter_fields'] = array(
-                'pixtracker_tag_id',
-                'a.`pixtracker_tag_id`',
-                'name',
-                'a.`name`',
-                'ordering',
-                'a.`ordering`',
-                'state',
-                'a.`state`',
-                'created_by',
-                'a.`created_by`',
-                'script',
-                'a.`script`',
-            );
-        }
+        $config['filter_fields'] = [
+            'pixtracker_tag_id',
+            'a.pixtracker_tag_id',
+            'name',
+            'a.name',
+            'ordering',
+            'a.ordering',
+            'state',
+            'a.state',
+            'created_by',
+            'a.created_by',
+            'script',
+            'a.script',
+        ];
 
         parent::__construct($config);
     }
 
     /**
-     * Method to auto-populate the model state.
-     *
-     * Note. Calling getState in this method will result in recursion.
-     *
-     * @param   string $ordering  Elements order
-     * @param   string $direction Order direction
-     *
-     * @return void
-     *
-     * @throws Exception
+     * @inheritDoc
      */
-    protected function populateState($ordering = null, $direction = null)
+    protected function populateState($ordering = 'a.name', $direction = 'asc')
     {
         // Initialise variables.
-        $app = JFactory::getApplication('administrator');
+        $app = Factory::getApplication();
 
         // Load the filter state.
         $search = $app->getUserStateFromRequest($this->context . '.filter.search', 'filter_search');
@@ -81,105 +69,55 @@ class PixTrackerModelTags extends JModelList
         $this->setState('filter.state', $published);
 
         // Load the parameters.
-        $params = JComponentHelper::getParams('com_pixtracker');
+        $params = ComponentHelper::getParams('com_pixtracker');
         $this->setState('params', $params);
 
-        // List state information.
-        parent::populateState('a.name', 'asc');
+        parent::populateState($ordering, $direction);
     }
 
     /**
-     * Method to get a store id based on model configuration state.
-     *
-     * This is necessary because the model is used by the component and
-     * different modules that might need different sets of data or different
-     * ordering requirements.
-     *
-     * @param   string $id A prefix for the store id.
-     *
-     * @return   string A store id.
-     *
-     * @since    1.6
-     */
-    protected function getStoreId($id = '')
-    {
-        // Compile the store id.
-        $id .= ':' . $this->getState('filter.search');
-        $id .= ':' . $this->getState('filter.state');
-
-        return parent::getStoreId($id);
-    }
-
-    /**
-     * Build an SQL query to load the list data.
-     *
-     * @return   JDatabaseQuery
-     *
-     * @since    1.6
+     * @inheritDoc
      */
     protected function getListQuery()
     {
         // Create a new query object.
         $db    = $this->getDbo();
-        $query = $db->getQuery(true);
+        $query = $db->getQuery(true)
+            ->select([
+                'a.*',
+                'uc.name AS editor',
+                'created_by.name AS created_by'
+            ])
+            ->from('#__pixtracker_tags AS a')
+            ->leftJoin('#__users AS uc ON uc.id = a.checked_out')
+            ->leftJoin('#__users AS created_by ON created_by.id = a.created_by');
 
-        // Select the required fields from the table.
-        $query->select(
-            $this->getState(
-                'list.select', 'DISTINCT a.*'
-            )
-        );
-        $query->from('`#__pixtracker_tags` AS a');
-
-        // Join over the users for the checked out user
-        $query->select("uc.name AS editor");
-        $query->join("LEFT", "#__users AS uc ON uc.id=a.checked_out");
-
-        // Join over the user field 'created_by'
-        $query->select('`created_by`.name AS `created_by`');
-        $query->join('LEFT', '#__users AS `created_by` ON `created_by`.id = a.`created_by`');
-
-        // Filter by published state
         $published = $this->getState('filter.state');
+        if ($published == '') {
+            $query->where('a.state IN (0, 1)');
 
-        if (is_numeric($published)) {
+        } else {
             $query->where('a.state = ' . (int)$published);
-        } elseif ($published === '') {
-            $query->where('(a.state IN (0, 1))');
         }
 
-        // Filter by search in title
         $search = $this->getState('filter.search');
-
-        if (!empty($search)) {
+        if (empty($search) == false) {
             if (stripos($search, 'id:') === 0) {
                 $query->where('a.id = ' . (int)substr($search, 3));
+
             } else {
-                $search = $db->Quote('%' . $db->escape($search, true) . '%');
-                $query->where('( a.`name` LIKE ' . $search . ' )');
+                $search = $db->quote('%' . $db->escape($search, true) . '%');
+                $query->where('a.name LIKE ' . $search);
             }
         }
 
-        // Add the list ordering clause.
-        $orderCol  = $this->state->get('list.ordering');
-        $orderDirn = $this->state->get('list.direction');
+        $ordering  = $this->state->get('list.ordering');
+        $direction = $this->state->get('list.direction');
 
-        if ($orderCol && $orderDirn) {
-            $query->order($db->escape($orderCol . ' ' . $orderDirn));
+        if ($ordering && $direction) {
+            $query->order($db->escape($ordering . ' ' . $direction));
         }
 
         return $query;
-    }
-
-    /**
-     * Get an array of data items
-     *
-     * @return mixed Array of data items on success, false on failure.
-     */
-    public function getItems()
-    {
-        $items = parent::getItems();
-
-        return $items;
     }
 }
