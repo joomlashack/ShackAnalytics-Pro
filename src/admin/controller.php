@@ -27,8 +27,6 @@ use Joomla\CMS\MVC\Controller\BaseController;
 
 defined('_JEXEC') or die;
 
-JLoader::register('PixTrackerHelper', JPATH_ADMINISTRATOR . '/components/com_pistracker/helpers/pixtracker.php');
-
 class PixTrackerController extends BaseController
 {
     /**

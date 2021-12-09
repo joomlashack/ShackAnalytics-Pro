@@ -22,13 +22,18 @@
  * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+use Joomla\CMS\Factory;
+use Joomla\CMS\MVC\Controller\BaseController;
+
 defined('_JEXEC') or die;
 
 // Access check.
-if (!JFactory::getUser()->authorise('core.manage', 'com_pixtracker')) {
+if (!Factory::getUser()->authorise('core.manage', 'com_pixtracker')) {
     throw new Exception(JText::_('JERROR_ALERTNOAUTHOR'));
 }
 
-$controller = JControllerLegacy::getInstance('PixTracker');
-$controller->execute(JFactory::getApplication()->input->get('task'));
+JLoader::register('PixTrackerHelper', JPATH_ADMINISTRATOR . '/components/com_pixtracker/helpers/pixtracker.php');
+
+$controller = BaseController::getInstance('PixTracker');
+$controller->execute(Factory::getApplication()->input->get('task'));
 $controller->redirect();
