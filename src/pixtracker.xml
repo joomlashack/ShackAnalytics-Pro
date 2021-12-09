@@ -69,9 +69,10 @@
     <alledia>
         <element>pixtracker</element>
         <namespace>PixTracker</namespace>
+        <name>Shack Analytics</name>
         <license>pro</license>
         <targetplatform>3.9</targetplatform>
-        <phpminimum>5.6</phpminimum>
+        <phpminimum>7.2</phpminimum>
 
         <relatedExtensions downgrade="true">
             <extension type="library"
