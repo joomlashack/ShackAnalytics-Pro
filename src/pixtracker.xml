@@ -98,6 +98,7 @@
         <include>ShackDefaultFiles</include>
 
         <obsolete>
+            <file>/administrator/components/com_pixtracker/sql/updates/mysql/0.0.1.sql</file>
             <file>/administrator/components/com_pixtracker/sql/updates/mysql/1.0.3.sql</file>
         </obsolete>
     </alledia>
