@@ -23,6 +23,7 @@
  */
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\HTML\Helpers\Sidebar;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Object\CMSObject;
 
@@ -39,7 +40,7 @@ abstract class PixTrackerHelper
      */
     public static function addSubmenu(?string $vName = '')
     {
-        JHtmlSidebar::addEntry(
+        Sidebar::addEntry(
             Text::_('COM_PIXTRACKER_LEGEND_TAGS'),
             'index.php?option=com_pixtracker&view=tags',
             $vName == 'tags'
@@ -92,7 +93,7 @@ abstract class PixTrackerHelper
 
             Factory::getLanguage()->load($extension, $path);
 
-            JHtmlSidebar::addEntry(
+            Sidebar::addEntry(
                 Text::_($title ?: $plugin->name),
                 'index.php?option=com_plugins&task=plugin.edit&extension_id=' . $plugin->id
             );
