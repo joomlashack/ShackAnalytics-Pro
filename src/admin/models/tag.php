@@ -22,28 +22,42 @@
  * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Factory;
+use Joomla\CMS\MVC\Model\AdminModel;
+use Joomla\CMS\Table\Table;
+
 defined('_JEXEC') or die;
 
-class PixTrackerModelTag extends JModelAdmin
+class PixTrackerModelTag extends AdminModel
 {
+    /**
+     * @inheritdoc
+     */
     protected $text_prefix = 'COM_PIXTRACKER';
 
     protected $item = null;
 
-    public function getTable($type = 'Tag', $prefix = 'PixTrackerTable', $config = array())
+    /**
+     * @inheritDoc
+     */
+    public function getTable($name = 'Tag', $prefix = 'PixTrackerTable', $options = [])
     {
-        return JTable::getInstance($type, $prefix, $config);
+        return Table::getInstance($name, $prefix, $options);
     }
 
-    public function getForm($data = array(), $loadData = true)
+    /**
+     * @inheritDoc
+     */
+    public function getForm($data = [], $loadData = true)
     {
         $form = $this->loadForm(
             'com_pixtracker.tag',
             'tag',
-            array(
+            [
                 'control'   => 'jform',
                 'load_data' => $loadData
-            )
+            ]
         );
 
         if (empty($form)) {
@@ -53,10 +67,13 @@ class PixTrackerModelTag extends JModelAdmin
         return $form;
     }
 
+    /**
+     * @inheritDoc
+     * @throws Exception
+     */
     protected function loadFormData()
     {
-        // Check the session for previously entered form data.
-        $data = JFactory::getApplication()->getUserState('com_pixtracker.edit.tag.data', array());
+        $data = Factory::getApplication()->getUserState('com_pixtracker.edit.tag.data', []);
 
         if (empty($data)) {
             if ($this->item === null) {
@@ -70,20 +87,33 @@ class PixTrackerModelTag extends JModelAdmin
     }
 
     /**
+     * @inheritDoc
+     * @throws Exception
+     */
+    public function save($data)
+    {
+        if (empty($data['pixtracker_tag_id'])) {
+            $data['ordering'] = $this->getTable()->getNextOrder();
+        }
+
+        return parent::save($data);
+    }
+
+    /**
      * Method to duplicate a Tag
      *
      * @param int[] $pks An array of primary key IDs.
      *
-     * @return boolean
+     * @return bool
      * @throws Exception
      */
-    public function duplicate(&$pks)
+    public function duplicate(array $pks): bool
     {
         $user = JFactory::getUser();
 
         // Access checks.
         if (!$user->authorise('core.create', 'com_pixtracker')) {
-            throw new Exception(JText::_('JERROR_CORE_CREATE_NOT_PERMITTED'));
+            throw new Exception(Text::_('JERROR_CORE_CREATE_NOT_PERMITTED'));
         }
 
         $dispatcher = JEventDispatcher::getInstance();
@@ -105,14 +135,14 @@ class PixTrackerModelTag extends JModelAdmin
 
 
                 // Trigger the before save event.
-                $result = $dispatcher->trigger($this->event_before_save, array($context, &$table, true));
+                $result = $dispatcher->trigger($this->event_before_save, [$context, $table, true]);
 
                 if (in_array(false, $result, true) || !$table->store()) {
                     throw new Exception($table->getError());
                 }
 
                 // Trigger the after save event.
-                $dispatcher->trigger($this->event_after_save, array($context, &$table, true));
+                $dispatcher->trigger($this->event_after_save, [$context, $table, true]);
             } else {
                 throw new Exception($table->getError());
             }
@@ -124,25 +154,10 @@ class PixTrackerModelTag extends JModelAdmin
         return true;
     }
 
-    protected function prepareTable($table)
-    {
-        jimport('joomla.filter.output');
-
-        if (empty($table->id)) {
-            // Set ordering to the last item if not set
-            if (@$table->ordering === '') {
-                $db = JFactory::getDbo();
-                $db->setQuery('SELECT MAX(ordering) FROM #__pixtracker_tags');
-                $max             = $db->loadResult();
-                $table->ordering = $max + 1;
-            }
-        }
-    }
-
     public function getContentItems($id = null)
     {
         if ($id == null) {
-            return array();
+            return [];
         }
         $db    = JFactory::getDbo();
         $query = $db->getQuery(true);
@@ -156,7 +171,7 @@ class PixTrackerModelTag extends JModelAdmin
     public function getMenuItems($id = null)
     {
         if ($id == null) {
-            return array();
+            return [];
         }
         $db    = JFactory::getDbo();
         $query = $db->getQuery(true);
