@@ -22,11 +22,12 @@
  * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+use Alledia\Framework\Joomla\View\Admin\AbstractForm;
+use Joomla\CMS\HTML\HTMLHelper;
+
 defined('_JEXEC') or die;
 
-use Alledia\Framework\Joomla\View\Admin\AbstractBase;
-
-class PixTrackerViewTag extends AbstractBase
+class PixTrackerViewTag extends AbstractForm
 {
     /**
      * @var object
@@ -40,7 +41,7 @@ class PixTrackerViewTag extends AbstractBase
     /**
      * Display the view
      *
-     * @param   string $tpl Template name
+     * @param string $tpl Template name
      *
      * @return void
      *
@@ -59,11 +60,11 @@ class PixTrackerViewTag extends AbstractBase
             throw new Exception(implode("\n", $errors));
         }
 
-        JHtml::_('jquery.framework');
-        JFactory::getDocument()
-            ->addScript(JUri::root() . 'administrator/components/com_pixtracker/assets/js/pixtracker.js');
+        HTMLHelper::_('jquery.framework');
+        HTMLHelper::_('script', 'com_pixtracker/pixtracker.js', ['relative' => true]);
 
         $this->addToolbar();
+
         parent::display($tpl);
     }
 

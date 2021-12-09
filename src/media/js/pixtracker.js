@@ -24,7 +24,7 @@
 jQuery(function($) {
     $.noConflict();
 
-    // Def Joomla submit button actions
+    // Defaul Joomla submit button actions
     Joomla.submitbutton = function(task) {
         if (task === 'tag.cancel') {
             Joomla.submitform(task, document.getElementById('tag-form'));

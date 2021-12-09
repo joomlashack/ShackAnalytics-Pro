@@ -34,6 +34,7 @@
     <media destination="com_pixtracker" folder="media">
         <folder>css</folder>
         <folder>images</folder>
+        <folder>js</folder>
     </media>
 
     <administration>
@@ -44,7 +45,6 @@
         </submenu>
 
         <files folder="admin">
-            <folder>assets</folder>
             <folder>controllers</folder>
             <folder>form</folder>
             <folder>helpers</folder>
@@ -99,8 +99,11 @@
         <include>ShackDefaultFiles</include>
 
         <obsolete>
-            <file>/administrator/components/com_pixtracker/sql/updates/mysql/0.0.1.sql</file>
-            <file>/administrator/components/com_pixtracker/sql/updates/mysql/1.0.3.sql</file>
+            <preflight>
+                <folder>/administrator/components/com_pixtracker/sql/updates</folder>
+            </preflight>
+
+            <folder>/administrator/components/com_pixtracker/assets</folder>
         </obsolete>
     </alledia>
 </extension>
