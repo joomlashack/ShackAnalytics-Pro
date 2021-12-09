@@ -23,17 +23,21 @@
  */
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\BaseController;
 
 defined('_JEXEC') or die;
 
 // Access check.
 if (!Factory::getUser()->authorise('core.manage', 'com_pixtracker')) {
-    throw new Exception(JText::_('JERROR_ALERTNOAUTHOR'));
+    throw new Exception(Text::_('JERROR_ALERTNOAUTHOR'));
 }
 
-JLoader::register('PixTrackerHelper', JPATH_ADMINISTRATOR . '/components/com_pixtracker/helpers/pixtracker.php');
+$frameworkLoader = JPATH_LIBRARIES . '/allediaframework/include.php';
+if (is_file($frameworkLoader) && include $frameworkLoader) {
+    JLoader::register('PixTrackerHelper', JPATH_ADMINISTRATOR . '/components/com_pixtracker/helpers/pixtracker.php');
 
-$controller = BaseController::getInstance('PixTracker');
-$controller->execute(Factory::getApplication()->input->get('task'));
-$controller->redirect();
+    $controller = BaseController::getInstance('PixTracker');
+    $controller->execute(Factory::getApplication()->input->get('task'));
+    $controller->redirect();
+}
