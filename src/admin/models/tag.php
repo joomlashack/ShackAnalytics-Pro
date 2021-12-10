@@ -28,7 +28,7 @@ use Joomla\CMS\MVC\Model\AdminModel;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Table\Table;
 
-defined('_JEXEC') or die;
+defined('_JEXEC') or die();
 
 class PixTrackerModelTag extends AdminModel
 {
@@ -41,6 +41,31 @@ class PixTrackerModelTag extends AdminModel
      * @var object
      */
     protected $item = null;
+
+    /**
+     * @var array[]
+     */
+    protected $contentItems = [];
+
+    /**
+     * @var array[]
+     */
+    protected $menuItems = [];
+
+    /**
+     * @var string[]
+     */
+    protected $categories = null;
+
+    /**
+     * @var string[]
+     */
+    protected $viewLevels = null;
+
+    /**
+     * @var string[]
+     */
+    protected $menuTypes = null;
 
     /**
      * @inheritDoc
@@ -162,14 +187,23 @@ class PixTrackerModelTag extends AdminModel
         if ($id == null) {
             return [];
         }
-        $db    = Factory::getDbo();
-        $query = $db->getQuery(true);
-        $query->select('c.*')
-            ->from('#__pixtracker_content pc')
-            ->innerJoin('#__content c ON c.id = pc.content_id')
-            ->where('pc.pixtracker_tag_id = ' . $id);
 
-        return $db->setQuery($query)->loadObjectList();
+        if ($id && isset($this->contentItems[$id]) == false) {
+            $db    = Factory::getDbo();
+            $query = $db->getQuery(true);
+            $query->select('c.*')
+                ->from('#__pixtracker_content pc')
+                ->innerJoin('#__content c ON c.id = pc.content_id')
+                ->where([
+                    'pc.pixtracker_tag_id = ' . $id,
+                    'c.state IN (0,1)'
+                ]);
+
+            $this->contentItems[$id] = $db->setQuery($query)->loadObjectList();
+            $this->prepareContentItems($this->contentItems[$id]);
+        }
+
+        return $this->contentItems[$id] ?? [];
     }
 
     /**
@@ -179,16 +213,131 @@ class PixTrackerModelTag extends AdminModel
      */
     public function getMenuItems(?int $id = null): array
     {
-        if ($id == null) {
-            return [];
-        }
-        $db    = Factory::getDbo();
-        $query = $db->getQuery(true);
-        $query->select('m.*')
-            ->from('#__pixtracker_content pc')
-            ->innerJoin('#__menu m ON m.id = pc.menu_id')
-            ->where('pc.pixtracker_tag_id = ' . $id);
+        if ($id && isset($this->menuItems[$id]) == false) {
+            $db    = Factory::getDbo();
+            $query = $db->getQuery(true)
+            ->select('m.*')
+                ->from('#__pixtracker_content pc')
+                ->innerJoin('#__menu m ON m.id = pc.menu_id')
+                ->where([
+                    'pc.pixtracker_tag_id = ' . $id,
+                    'm.published IN (0,1)'
+                ]);
 
-        return $db->setQuery($query)->loadObjectList();
+            $this->menuItems[$id] =  $db->setQuery($query)->loadObjectList();
+
+            $this->prepareMenuItems($this->menuItems[$id]);
+        }
+
+        return $this->menuItems[$id] ?? [];
+    }
+
+    /**
+     * @param object[] $contentItems
+     *
+     * @return void
+     */
+    protected function prepareContentItems(array &$contentItems)
+    {
+        $categories = $this->getCategories();
+        $viewLevels = $this->getViewLevels();
+
+        foreach ($contentItems as &$contentItem) {
+            $contentItem->catid  = $categories[$contentItem->catid];
+            $contentItem->access = $viewLevels[$contentItem->access];
+        }
+
+        $this->sortTagArray($contentItems, ['catid', 'title']);
+    }
+
+    /**
+     * @param object[] $menuItems
+     *
+     * @return void
+     */
+    protected function prepareMenuItems(array &$menuItems)
+    {
+        $menuTypes  = $this->getMenuTypes();
+        $viewLevels = $this->getViewLevels();
+
+        foreach ($menuItems as &$menuItem) {
+            $menuItem->menutype = $menuTypes[$menuItem->menutype];
+            $menuItem->access   = $viewLevels[$menuItem->access];
+        }
+
+        $this->sortTagArray($menuItems, ['menutype', 'title']);
+    }
+
+    /**
+     * @return string[]
+     */
+    protected function getCategories(): array
+    {
+        if ($this->categories === null) {
+            $db = $this->getDbo();
+
+            $query = $db->getQuery(true)
+                ->select($db->quoteName(['id', 'title']))
+                ->from($db->quoteName('#__categories'));
+
+            $this->categories = $db->setQuery($query)->loadAssocList('id', 'title');
+        }
+
+        return $this->categories;
+    }
+
+    /**
+     * @return string[]
+     */
+    protected function getMenuTypes(): array
+    {
+        if ($this->menuTypes === null) {
+            $db = $this->getDbo();
+
+            $query = $db->getQuery(true)
+                ->select($db->quoteName(['menutype', 'title']))
+                ->from($db->quoteName('#__menu_types'));
+
+            $this->menuTypes = $db->setQuery($query)->loadAssocList('menutype', 'title');
+        }
+
+        return $this->menuTypes;
+    }
+
+    /**
+     * @return string[]
+     */
+    protected function getViewLevels(): array
+    {
+        if ($this->viewLevels === null) {
+            $db = $this->getDbo();
+
+            $query = $db->getQuery(true)
+                ->select($db->quoteName(['id', 'title']))
+                ->from($db->quoteName('#__viewlevels'));
+
+            $this->viewLevels = $db->setQuery($query)->loadAssocList('id', 'title');
+        }
+
+        return $this->viewLevels;
+    }
+
+    /**
+     * @param object[] $array
+     * @param string[] $props
+     *
+     * @return void
+     */
+    protected function sortTagArray(array &$array, array $props)
+    {
+        usort($array, function ($a, $b) use ($props) {
+            for ($i = 1; $i < count($props); $i++) {
+                if ($a->$props[$i - 1] == $b->$props[$i - 1]) {
+                    return $a->$props[$i] > $b->$props[$i] ? 1 : -1;
+                }
+            }
+
+            return $a->$props[0] > $b->$props[0] ? 1 : -1;
+        });
     }
 }

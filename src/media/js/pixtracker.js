@@ -24,7 +24,7 @@
 jQuery(function($) {
     $.noConflict();
 
-    // Defaul Joomla submit button actions
+    // Default Joomla submit button actions
     Joomla.submitbutton = function(task) {
         if (task === 'tag.cancel') {
             Joomla.submitform(task, document.getElementById('tag-form'));
@@ -34,25 +34,15 @@ jQuery(function($) {
     };
 
     $(document).ready(function() {
-        // Toggle unpublished Articles / Menu items
-        $('[id^=toggle_] label').click(function() {
-            // Def vars
-            let label = $(this),
-                radio = $('#' + $(this).attr('for')),
-                value = radio.val(),
-                run   = label.not('active'),
-                rows  = $('#' + $(this).parent().attr('id').split('_')[1] + ' .state-0');
-            // Checking state
-            if (run) {
-                if (value === 1) {
-                    label.addClass('active btn-success');
-                    label.siblings('label').removeClass('active btn-danger');
-                    rows.show();
-                } else {
-                    label.addClass('active btn-danger');
-                    label.siblings('label').removeClass('active btn-success');
-                    rows.hide();
-                }
+        $('.toggle_unpublished input').click(function(evt) {
+            let $this = $(this),
+                value = parseInt($this.val()),
+                $rows = $this.parents('.tab-pane').find('.state-0');
+
+            if (value === 1) {
+                $rows.show();
+            } else {
+                $rows.hide()
             }
         });
 
@@ -100,27 +90,6 @@ jQuery(function($) {
                         $('body').css({'overflow': 'auto'});
                     }
                 });
-            }
-        });
-
-        // Store selected tab in the hash value
-        $('ul.nav-tabs > li > a').on('shown.bs.tab', function() {
-            tab = 'T' + $(this).attr("href").substr(1);
-            window.location.hash = tab;
-        });
-
-        // Load and select tab from the hash value
-        let tab = window.location.hash.substr(2);
-        $('ul.nav-tabs > li > a[href="#' + tab + '"]').show();
-
-        // Check header script for script tags
-        $('#jform_head_script').change(function() {
-            // Def vars
-            let text  = $(this).val(),
-                regex = /<script|<\/script>/ig;
-            // Handle
-            if (text.match(regex) != null) {
-                alert($(this).attr('placeholder'));
             }
         });
     });
