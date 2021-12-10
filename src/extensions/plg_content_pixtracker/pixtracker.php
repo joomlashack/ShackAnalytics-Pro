@@ -23,11 +23,18 @@
  */
 
 use Joomla\CMS\Application\CMSApplication;
+use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Form\Form;
+use Joomla\CMS\Plugin\CMSPlugin;
 
-defined('_JEXEC') or die;
+defined('_JEXEC') or die();
 
-class PlgContentPixTracker extends JPlugin
+class PlgContentPixTracker extends CMSPlugin
 {
+    /**
+     * @inheritdoc
+     */
     protected $autoloadLanguage = true;
 
     /**
@@ -35,112 +42,127 @@ class PlgContentPixTracker extends JPlugin
      */
     protected $app = null;
 
+    protected $contexts = [
+        'content_id' => 'com_content.article',
+        'menu_id'    => 'com_menus.item'
+    ];
+
     /**
      * Adds additional fields to the user editing form
      *
-     * @param   JForm $form The form to be altered.
-     * @param   mixed $data The associated data for the form.
+     * @param Form $form The form to be altered.
      *
-     * @return  boolean
-     *
-     * @since   1.6
+     * @return void
      */
-    public function onContentPrepareForm($form, $data)
+    public function onContentPrepareForm($form): bool
     {
-        if (!($form instanceof JForm)) {
-            $this->_subject->setError('JERROR_NOT_A_FORM');
-            return false;
-        }
-        $name = $form->getName();
+        if ($form instanceof Form) {
+            $name = $form->getName();
 
-        if (!in_array($name, $this->getContextNames())
-            || !JComponentHelper::getComponent('com_pixtracker', true)->enabled
-        ) {
-            return true;
-        }
-        JForm::addFormPath(__DIR__ . '/forms');
-        $form->loadFile('pixtracker', false);
-
-        return true;
-    }
-
-    public function onContentPrepareData($context, &$data)
-    {
-        if (!in_array($context, $this->getContextNames())
-            || !JComponentHelper::getComponent('com_pixtracker', true)->enabled
-        ) {
-            return true;
-        }
-
-        $was_array = false;
-        if (is_array($data)) {
-            $data      = new JObject($data);
-            $was_array = true;
-        }
-        $item = $this->getItem($data->id, $context);
-        if ($item) {
-            $data->pixtracker                = array();
-            $data->pixtracker['tracking_id'] = $item->pixtracker_tag_id;
-        }
-        if ($was_array) {
-            $data = $data->getProperties();
-        }
-
-        return true;
-    }
-
-    public function onContentAfterSave($context, $article, $isNew)
-    {
-        if (!in_array($context, $this->getContextNames())
-            || !JComponentHelper::getComponent('com_pixtracker', true)->enabled
-        ) {
-            return;
-        }
-
-        $data  = $this->app->input->post->get('jform', array(), 'array');
-
-        $db    = JFactory::getDbo();
-        $query = $db->getQuery(true);
-
-        if (!$this->getItem($article->id, $context)) {
-            $query->insert('#__pixtracker_content');
-            foreach ($this->getContextNames() as $key => $row) {
-                if ($context == $row) {
-                    $query->set($key . ' = ' . (int)$article->id);
-                }
+            if ($this->isEnabled($name)) {
+                Form::addFormPath(__DIR__ . '/forms');
+                $form->loadFile('pixtracker', false);
             }
 
-        } else {
-            $query->update('#__pixtracker_content');
-            foreach ($this->getContextNames() as $key => $row) {
-                if ($context == $row) {
-                    $query->where($key . ' = ' . (int)$article->id);
+            return true;
+        }
+
+        $this->_subject->setError('JERROR_NOT_A_FORM');
+
+        return false;
+    }
+
+    /**
+     * @param string $context
+     * @param mixed  $data
+     *
+     * @return bool
+     */
+    public function onContentPrepareData(string $context, &$data)
+    {
+        if ($this->isEnabled($context)) {
+            if ($item = $this->getItem($data->id, $context)) {
+                $trackingId = ['tracking_id' => $item->pixtracker_tag_id];
+
+                if (is_array($data)) {
+                    $data['pixtracker'] = $trackingId;
+
+                } elseif (is_object($data)) {
+                    $data->pixtracker = (object)$trackingId;
                 }
             }
         }
 
-        $query->set('pixtracker_tag_id = ' . (int)$data['pixtracker']['tracking_id']);
-        $db->setQuery($query)->execute();
+        return true;
     }
 
-    protected function getItem($id, $context)
+    /**
+     * @param string  $context
+     * @param ?object $article
+     *
+     * @return void
+     */
+    public function onContentAfterSave(string $context, ?object $article)
     {
-        $db    = JFactory::getDbo();
-        $query = $db->getQuery(true);
-        $query->select('tbl.*')
+        if ($this->isEnabled($context) && empty($article->id) == false) {
+            $data = $this->app->input->post->get('jform', [], 'array');
+
+            $db    = Factory::getDbo();
+            $query = $db->getQuery(true);
+
+            if ($this->getItem($article->id, $context)) {
+                $query->update('#__pixtracker_content');
+                foreach ($this->contexts as $key => $row) {
+                    if ($context == $row) {
+                        $query->where($key . ' = ' . (int)$article->id);
+                    }
+                }
+
+            } else {
+                $query->insert('#__pixtracker_content');
+                foreach ($this->contexts as $key => $row) {
+                    if ($context == $row) {
+                        $query->set($key . ' = ' . (int)$article->id);
+                    }
+                }
+            }
+
+            $query->set('pixtracker_tag_id = ' . (int)$data['pixtracker']['tracking_id']);
+
+            $db->setQuery($query)->execute();
+        }
+    }
+
+    /**
+     * @param int    $id
+     * @param string $context
+     *
+     * @return ?object
+     */
+    protected function getItem(int $id, string $context): ?object
+    {
+        $db    = Factory::getDbo();
+        $query = $db->getQuery(true)
+            ->select('tbl.*')
             ->from('#__pixtracker_content AS tbl');
 
-        foreach ($this->getContextNames() as $key => $row) {
+        foreach ($this->contexts as $key => $row) {
             if ($context == $row) {
-                $query->where($key . ' = ' . (int)$id);
+                $query->where($key . ' = ' . $id);
             }
         }
 
         return $db->setQuery($query)->loadObject();
     }
 
-    protected function getContextNames()
+    /**
+     * @param string $formName
+     *
+     * @return bool
+     */
+    protected function isEnabled(string $formName): bool
     {
-        return array('content_id' => 'com_content.article', 'menu_id' => 'com_menus.item');
+        return in_array($formName, $this->contexts)
+            && ComponentHelper::getComponent('com_pixtracker', true)->enabled;
     }
 }
