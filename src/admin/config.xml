@@ -3,6 +3,7 @@
     <fieldset label="COM_PIXTRACKER" name="pixtracker">
         <field name="default_id"
                type="sql"
+               layout="joomla.form.field.list-fancy-select"
                label="COM_PIXTRACKER_FORM_LBL_DEFAULT_ID"
                description="COM_PIXTRACKER_FORM_DESC_DEFAULT_ID"
                multiple="multiple"
