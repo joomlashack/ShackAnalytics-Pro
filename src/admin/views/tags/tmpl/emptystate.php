@@ -31,7 +31,7 @@ $displayData = [
     'textPrefix' => 'COM_PIXTRACKER',
     'formURL'    => 'index.php?option=com_pixtracker&view=tags',
     'helpURL'    => 'https://www.joomlashack.com/docs/shack-analytics/',
-    'icon'       => 'icon-copy article',
+    'icon'       => 'icon-tags',
 ];
 
 $user = Factory::getApplication()->getIdentity();
