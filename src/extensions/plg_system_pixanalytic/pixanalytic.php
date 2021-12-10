@@ -291,7 +291,7 @@ JSCRIPT;
      * @TODO: This method sucks
      *
      * @param string $option
-     * @param ?bool   $strict
+     * @param ?bool  $strict
      *
      * @return mixed|stdClass
      */
@@ -343,10 +343,11 @@ JSCRIPT;
              * Verify $components is an array, some cache handlers return an object even though
              * the original was a single object array.
              */
-            if (!is_array($components)) {
-                static::$components[$option] = $components;
-            } else {
+            if (is_array($components)) {
                 static::$components = $components;
+
+            } else {
+                static::$components[$option] = $components;
             }
 
         } catch (RuntimeException $e) {
@@ -402,16 +403,14 @@ JSCRIPT;
             $input = $this->app->input;
 
             $context = $input->getCmd('option') . '.' . $input->getCmd('view');
-            switch ($context) {
-                case 'com_content.article':
-                    $id    = $input->getInt('id');
-                    $query = $db->getQuery(true)
-                        ->select('tbl.pixtracker_tag_id')
-                        ->from('#__pixtracker_content tbl')
-                        ->where('tbl.content_id = ' . $id);
+            if ($context == 'com_content.article') {
+                $id    = $input->getInt('id');
+                $query = $db->getQuery(true)
+                    ->select('tbl.pixtracker_tag_id')
+                    ->from('#__pixtracker_content AS tbl')
+                    ->where('tbl.content_id = ' . $id);
 
-                    $tagIds[] = (int)$db->setQuery($query)->loadResult();
-                    break;
+                $tagIds[] = (int)$db->setQuery($query)->loadResult();
             }
 
             $menu = $this->app->getMenu()->getActive();
@@ -433,7 +432,7 @@ JSCRIPT;
             if ($tagIds = array_values(array_filter(array_unique(array_map('intval', $tagIds))))) {
                 $query = $db->getQuery(true)
                     ->select('*')
-                    ->from('#__pixtracker_tags tbl')
+                    ->from('#__pixtracker_tags AS tbl')
                     ->where([
                         sprintf(
                             'tbl.pixtracker_tag_id IN (%s)',
