@@ -80,7 +80,7 @@ class PlgContentPixTracker extends CMSPlugin
      */
     public function onContentPrepareData(string $context, &$data)
     {
-        if ($this->isEnabled($context)) {
+        if ($this->isEnabled($context) && empty($data->id) == false) {
             if ($item = $this->getItem($data->id, $context)) {
                 $trackingId = ['tracking_id' => $item->pixtracker_tag_id];
 
