@@ -202,4 +202,3 @@ endif;
         <?php echo HTMLHelper::_('form.token'); ?>
     </div>
 </form>
-
