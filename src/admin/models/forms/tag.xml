@@ -48,7 +48,6 @@
                type="textarea"
                class="input-xxlarge"
                label="COM_PIXTRACKER_FORM_LBL_TAG_HEAD_SCRIPT"
-               description="COM_PIXTRACKER_FORM_DESC_TAG_HEAD_SCRIPT"
                hint="COM_PIXTRACKER_FORM_HINT_TAG_HEAD_SCRIPT"
                rows="16"
                filter="raw"/>
@@ -57,7 +56,6 @@
                type="textarea"
                class="input-xxlarge"
                label="COM_PIXTRACKER_FORM_LBL_TAG_HEAD_CUSTOM"
-               description="COM_PIXTRACKER_FORM_DESC_TAG_HEAD_CUSTOM"
                hint="COM_PIXTRACKER_FORM_HINT_TAG_HEAD_CUSTOM"
                rows="16"
                filter="raw"/>
@@ -66,7 +64,6 @@
                type="textarea"
                class="input-xxlarge"
                label="COM_PIXTRACKER_FORM_LBL_TAG_SCRIPT"
-               description="COM_PIXTRACKER_FORM_DESC_TAG_SCRIPT"
                hint="COM_PIXTRACKER_FORM_HINT_TAG_SCRIPT"
                rows="16"
                filter="raw"/>
