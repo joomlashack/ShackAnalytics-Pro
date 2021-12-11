@@ -37,7 +37,7 @@ jQuery(function($) {
         $('.toggle_unpublished input').click(function(evt) {
             let $this = $(this),
                 value = parseInt($this.val()),
-                $rows = $this.parents('.tab-pane').find('.state-0');
+                $rows = $this.parents('.toggle_items').find('.state-0');
 
             if (value === 1) {
                 $rows.show();

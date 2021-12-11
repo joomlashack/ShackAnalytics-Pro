@@ -75,8 +75,10 @@ HTMLHelper::_('behavior.keepalive');
         );
         ?>
         <div class="row-fluid">
-            <div class="span12">
-                <?php echo $this->form->renderField('toggle_unpublished-articles'); ?>
+            <div class="span12 toggle_items">
+                <div class="toggle_unpublished">
+                    <?php echo $this->form->renderField('toggle_unpublished-articles'); ?>
+                </div>
                 <table id="unpublished-articles" class="table table-striped">
                     <thead>
                     <tr>
@@ -152,8 +154,10 @@ HTMLHelper::_('behavior.keepalive');
         );
         ?>
         <div class="row-fluid">
-            <div class="span12">
-                <?php echo $this->form->renderField('toggle_unpublished-menu-items'); ?>
+            <div class="span12 toggle_items">
+                <div class="toggle_unpublished">
+                    <?php echo $this->form->renderField('toggle_unpublished-menu-items'); ?>
+                </div>
 
                 <table id="unpublished-menu-items" class="table table-striped">
                     <thead>

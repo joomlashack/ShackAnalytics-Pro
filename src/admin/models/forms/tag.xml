@@ -21,7 +21,6 @@
 
         <field name="toggle_unpublished-articles"
                type="radio"
-               class="toggle_unpublished"
                layout="joomla.form.field.radio.switcher"
                label="COM_PIXTRACKER_EDIT_TOGGLE_CONTENT_LBL"
                default="1">
@@ -31,7 +30,6 @@
 
         <field name="toggle_unpublished-menu-items"
                type="radio"
-               class="toggle_unpublished"
                layout="joomla.form.field.radio.switcher"
                label="COM_PIXTRACKER_EDIT_TOGGLE_MENU_ITEMS_LBL"
                default="1">
