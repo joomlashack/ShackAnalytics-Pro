@@ -124,7 +124,7 @@ HTMLHelper::_('behavior.formvalidator');
                             <?php
                             echo sprintf(
                                 '<span class="%s">%s</span>',
-                                $item->state ? 'alert alert-success' : 'alert alert-error',
+                                'btn ' . ($item->state ? 'btn-success' : 'btn-danger'),
                                 $item->state ? Text::_('JYES') : Text::_('JNO')
                             );
                             ?>
@@ -198,7 +198,7 @@ HTMLHelper::_('behavior.formvalidator');
                             <?php
                             echo sprintf(
                                 '<span class="%s">%s</span>',
-                                $item->published ? 'alert alert-success' : 'alert alert-error',
+                                'btn ' . ($item->published ? 'btn-success' : 'btn-danger'),
                                 $item->published ? Text::_('JYES') : Text::_('JNO')
                             );
                             ?>
