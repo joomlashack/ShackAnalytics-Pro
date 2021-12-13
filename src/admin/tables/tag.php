@@ -24,11 +24,9 @@
 
 defined('_JEXEC') or die;
 
-use Joomla\CMS\Factory;
 use Joomla\CMS\Table\Table;
-use Joomla\Registry\Registry;
 
-class PixTrackerTabletag extends JTable
+class PixTrackerTabletag extends Table
 {
     /**
      * @inheritdoc
