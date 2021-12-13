@@ -22,9 +22,11 @@
  * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+use Joomla\CMS\MVC\Controller\FormController;
+
 defined('_JEXEC') or die();
 
-class PixTrackerControllerTag extends JControllerForm
+class PixTrackerControllerTag extends FormController
 {
     protected $view_list = 'tags';
 }
