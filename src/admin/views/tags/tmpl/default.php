@@ -28,6 +28,8 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Router\Route;
+use Joomla\CMS\Session\Session;
+use Joomla\Utilities\ArrayHelper;
 
 defined('_JEXEC') or die();
 
@@ -40,9 +42,22 @@ $direction = $this->state->get('list.direction');
 $canOrder  = $user->authorise('core.edit.state', 'com_pixtracker');
 $saveOrder = $ordering == 'a.ordering';
 
-if ($saveOrder) :
-    $saveOrderingUrl = 'index.php?option=com_pixtracker&task=tags.saveOrderAjax&tmpl=component';
-    HTMLHelper::_('draggablelist.draggable', 'tagList', 'adminForm', $direction, $saveOrderingUrl);
+if ($saveOrder && $this->items) :
+    HTMLHelper::_('draggablelist.draggable');
+
+    $saveOrderingUrl = 'index.php?' . http_build_query([
+            'option'                => 'com_pixtracker',
+            'task'                  => 'tags.saveOrderAjax',
+            'tmpl'                  => 'component',
+            Session::getFormToken() => '1'
+        ]);
+
+    $bodyAttribs = ArrayHelper::toString([
+        'class'          => 'js-draggable',
+        'data-url'       => $saveOrderingUrl,
+        'data-direction' => strtolower($direction),
+    ]);
+
 endif;
 
 ?>
@@ -113,7 +128,7 @@ endif;
             </tr>
             </thead>
 
-            <tbody>
+            <tbody <?php echo $bodyAttribs ?? ''; ?>>
             <?php foreach ($this->items as $i => $item) :
                 $ordering = ($ordering == 'a.ordering');
                 $canCreate = $user->authorise('core.create', 'com_pixtracker');
