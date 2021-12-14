@@ -25,7 +25,7 @@
 use Alledia\Framework\Joomla\View\Admin\AbstractForm;
 use Joomla\CMS\HTML\HTMLHelper;
 
-defined('_JEXEC') or die;
+defined('_JEXEC') or die();
 
 class PixTrackerViewTag extends AbstractForm
 {

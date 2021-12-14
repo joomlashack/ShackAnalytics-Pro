@@ -22,7 +22,7 @@
  * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-defined('_JEXEC') or die;
+defined('_JEXEC') or die();
 
 use Alledia\Framework\Joomla\View\Admin\AbstractList;
 use Joomla\CMS\HTML\Helpers\Sidebar;
