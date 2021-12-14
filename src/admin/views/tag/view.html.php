@@ -22,8 +22,11 @@
  * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+use Alledia\Framework\Factory;
 use Alledia\Framework\Joomla\View\Admin\AbstractForm;
 use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Toolbar\ToolbarHelper;
 
 defined('_JEXEC') or die();
 
@@ -77,9 +80,9 @@ class PixTrackerViewTag extends AbstractForm
      */
     protected function addToolbar()
     {
-        JFactory::getApplication()->input->set('hidemainmenu', true);
+        $this->app->input->set('hidemainmenu', true);
 
-        $user  = JFactory::getUser();
+        $user  = Factory::getUser();
         $isNew = ($this->item->pixtracker_tag_id == 0);
 
         if (isset($this->item->checked_out)) {
@@ -91,31 +94,31 @@ class PixTrackerViewTag extends AbstractForm
         $canDo = PixTrackerHelper::getActions();
 
         if ($isNew) {
-            JToolBarHelper::title(JText::_('COM_PIXTRACKER_TITLE_TAG_NEW'), 'tag.png');
+            ToolbarHelper::title(Text::_('COM_PIXTRACKER_TITLE_TAG_NEW'), 'tag.png');
         } else {
-            JToolBarHelper::title(JText::_('COM_PIXTRACKER_TITLE_TAG_EDIT'), 'tag.png');
+            ToolbarHelper::title(Text::_('COM_PIXTRACKER_TITLE_TAG_EDIT'), 'tag.png');
         }
 
         // If not checked out, can save the item.
         if (!$checkedOut && ($canDo->get('core.edit') || ($canDo->get('core.create')))) {
-            JToolBarHelper::apply('tag.apply', 'JTOOLBAR_APPLY');
-            JToolBarHelper::save('tag.save', 'JTOOLBAR_SAVE');
+            ToolbarHelper::apply('tag.apply', 'JTOOLBAR_APPLY');
+            ToolbarHelper::save('tag.save', 'JTOOLBAR_SAVE');
         }
 
         if (!$checkedOut && ($canDo->get('core.create'))) {
-            JToolBarHelper::custom('tag.save2new', 'save-new.png', 'save-new_f2.png', 'JTOOLBAR_SAVE_AND_NEW', false);
+            ToolbarHelper::custom('tag.save2new', 'save-new.png', 'save-new_f2.png', 'JTOOLBAR_SAVE_AND_NEW', false);
         }
 
         // If an existing item, can save to a copy.
         if (!$isNew && $canDo->get('core.create')) {
-            JToolBarHelper::custom('tag.save2copy', 'save-copy.png', 'save-copy_f2.png', 'JTOOLBAR_SAVE_AS_COPY',
+            ToolbarHelper::custom('tag.save2copy', 'save-copy.png', 'save-copy_f2.png', 'JTOOLBAR_SAVE_AS_COPY',
                 false);
         }
 
         if (empty($this->item->id)) {
-            JToolBarHelper::cancel('tag.cancel', 'JTOOLBAR_CANCEL');
+            ToolbarHelper::cancel('tag.cancel', 'JTOOLBAR_CANCEL');
         } else {
-            JToolBarHelper::cancel('tag.cancel', 'JTOOLBAR_CLOSE');
+            ToolbarHelper::cancel('tag.cancel', 'JTOOLBAR_CLOSE');
         }
     }
 }

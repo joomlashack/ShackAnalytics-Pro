@@ -217,8 +217,8 @@ HTMLHelper::_('behavior.formvalidator');
              data-keyboard="false" aria-hidden="true">
             <div class="modal-header">
                 <button type="button" class="close" data-action="#closeBtn" data-dismiss="modal">&times;</button>
-                <h3 data-type="article"><?php echo JText::_('COM_PIXTRACKER_MODAL_TITLE_CONTENT'); ?></h3>
-                <h3 data-type="item"><?php echo JText::_('COM_PIXTRACKER_MODAL_TITLE_MENU_ITEM'); ?></h3>
+                <h3 data-type="article"><?php echo Text::_('COM_PIXTRACKER_MODAL_TITLE_CONTENT'); ?></h3>
+                <h3 data-type="item"><?php echo Text::_('COM_PIXTRACKER_MODAL_TITLE_MENU_ITEM'); ?></h3>
             </div>
             <div class="modal-body jviewport-height70">
                 <iframe class="iframe jviewport-height70" src="" name="modal-iframe" height="400px" width="800px">
