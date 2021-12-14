@@ -100,6 +100,7 @@
 
         <obsolete>
             <preflight>
+                <folder>/administrator/components/com_pixtracker/models/fields</folder>
                 <folder>/administrator/components/com_pixtracker/sql/updates</folder>
             </preflight>
 
