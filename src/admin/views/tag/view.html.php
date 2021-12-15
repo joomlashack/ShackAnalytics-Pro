@@ -22,24 +22,35 @@
  * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-defined('_JEXEC') or die;
+use Alledia\Framework\Factory;
+use Alledia\Framework\Joomla\View\Admin\AbstractForm;
+use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Toolbar\ToolbarHelper;
 
-class PixTrackerViewTag extends JViewLegacy
+defined('_JEXEC') or die();
+
+class PixTrackerViewTag extends AbstractForm
 {
-    protected $state;
+    /**
+     * @var object
+     */
+    protected $item = null;
 
-    protected $item;
+    /**
+     * @var object[]
+     */
+    protected $content_items = null;
 
-    protected $form;
-
-    protected $content_items;
-
-    protected $menu_items;
+    /**
+     * @var object[]
+     */
+    protected $menu_items = null;
 
     /**
      * Display the view
      *
-     * @param   string $tpl Template name
+     * @param string $tpl Template name
      *
      * @return void
      *
@@ -58,11 +69,11 @@ class PixTrackerViewTag extends JViewLegacy
             throw new Exception(implode("\n", $errors));
         }
 
-        JHtml::_('jquery.framework');
-        JFactory::getDocument()
-            ->addScript(JUri::root() . 'administrator/components/com_pixtracker/assets/js/pixtracker.js');
+        HTMLHelper::_('jquery.framework');
+        HTMLHelper::_('script', 'com_pixtracker/pixtracker.js', ['relative' => true]);
 
         $this->addToolbar();
+
         parent::display($tpl);
     }
 
@@ -75,9 +86,9 @@ class PixTrackerViewTag extends JViewLegacy
      */
     protected function addToolbar()
     {
-        JFactory::getApplication()->input->set('hidemainmenu', true);
+        $this->app->input->set('hidemainmenu', true);
 
-        $user  = JFactory::getUser();
+        $user  = Factory::getUser();
         $isNew = ($this->item->pixtracker_tag_id == 0);
 
         if (isset($this->item->checked_out)) {
@@ -89,31 +100,63 @@ class PixTrackerViewTag extends JViewLegacy
         $canDo = PixTrackerHelper::getActions();
 
         if ($isNew) {
-            JToolBarHelper::title(JText::_('COM_PIXTRACKER_TITLE_TAG_NEW'), 'tag.png');
+            ToolbarHelper::title(Text::_('COM_PIXTRACKER_TITLE_TAG_NEW'), 'tag.png');
         } else {
-            JToolBarHelper::title(JText::_('COM_PIXTRACKER_TITLE_TAG_EDIT'), 'tag.png');
+            ToolbarHelper::title(Text::_('COM_PIXTRACKER_TITLE_TAG_EDIT'), 'tag.png');
         }
 
-        // If not checked out, can save the item.
         if (!$checkedOut && ($canDo->get('core.edit') || ($canDo->get('core.create')))) {
-            JToolBarHelper::apply('tag.apply', 'JTOOLBAR_APPLY');
-            JToolBarHelper::save('tag.save', 'JTOOLBAR_SAVE');
+            ToolbarHelper::apply('tag.apply');
+            ToolbarHelper::save('tag.save');
         }
 
         if (!$checkedOut && ($canDo->get('core.create'))) {
-            JToolBarHelper::custom('tag.save2new', 'save-new.png', 'save-new_f2.png', 'JTOOLBAR_SAVE_AND_NEW', false);
+            ToolbarHelper::custom('tag.save2new', 'save-new.png', 'save-new_f2.png', 'JTOOLBAR_SAVE_AND_NEW', false);
         }
 
         // If an existing item, can save to a copy.
         if (!$isNew && $canDo->get('core.create')) {
-            JToolBarHelper::custom('tag.save2copy', 'save-copy.png', 'save-copy_f2.png', 'JTOOLBAR_SAVE_AS_COPY',
+            ToolbarHelper::custom('tag.save2copy', 'save-copy.png', 'save-copy_f2.png', 'JTOOLBAR_SAVE_AS_COPY',
                 false);
         }
 
         if (empty($this->item->id)) {
-            JToolBarHelper::cancel('tag.cancel', 'JTOOLBAR_CANCEL');
+            ToolbarHelper::cancel('tag.cancel', 'JTOOLBAR_CANCEL');
         } else {
-            JToolBarHelper::cancel('tag.cancel', 'JTOOLBAR_CLOSE');
+            ToolbarHelper::cancel('tag.cancel', 'JTOOLBAR_CLOSE');
         }
+    }
+
+    /**
+     * @param object $item
+     * @param string $type
+     *
+     * @return string
+     */
+    protected function createItemLink(object $item, string $type): string
+    {
+        $type   = strtolower($type);
+        $task   = array_search($type, [
+            'article.edit' => 'article',
+            'item.edit'    => 'menu'
+        ]);
+        $option = array_search($type,
+            [
+                'com_content' => 'article',
+                'com_menus'   => 'menu'
+            ]);
+
+        return HTMLHelper::_(
+            'link',
+            'index.php?' . http_build_query([
+                'option' => $option,
+                'task'   => $task,
+                'id'     => $item->id,
+            ]),
+            $item->title,
+            [
+                'target' => '_blank'
+            ]
+        );
     }
 }

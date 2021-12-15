@@ -22,292 +22,167 @@
  * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-defined('_JEXEC') or die;
+use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Router\Route;
 
-JHtml::addIncludePath(JPATH_COMPONENT . '/helpers/html');
-JHtml::_('behavior.tooltip');
-JHtml::_('behavior.formvalidation');
-JHtml::_('formbehavior.chosen', 'select');
-JHtml::_('behavior.keepalive');
+defined('_JEXEC') or die();
 
-// Load data
-$db = JFactory::getDbo();
-// Categories
-$query = $db->getQuery(true);
-$query->select($db->quoteName(array('id', 'title')));
-$query->from($db->quoteName('#__categories'));
-$db->setQuery($query);
-$categories = $db->loadAssocList('id', 'title');
-// View Levels
-$query = $db->getQuery(true);
-$query->select($db->quoteName(array('id', 'title')));
-$query->from($db->quoteName('#__viewlevels'));
-$db->setQuery($query);
-$viewlevels = $db->loadAssocList('id', 'title');
-// Menues
-$query = $db->getQuery(true);
-$query->select($db->quoteName(array('menutype', 'title')));
-$query->from($db->quoteName('#__menu_types'));
-$db->setQuery($query);
-$menutypes = $db->loadAssocList('menutype', 'title');
-
-// Replace values
-// Articles
-for ($i = 0; $i < count($this->content_items); $i++) {
-    $this->content_items[$i]->catid = $categories[$this->content_items[$i]->catid];
-    $this->content_items[$i]->access = $viewlevels[$this->content_items[$i]->access];
-}
-// Menu Items
-for ($i = 0; $i < count($this->menu_items); $i++) {
-    $this->menu_items[$i]->menutype = $menutypes[$this->menu_items[$i]->menutype];
-    $this->menu_items[$i]->access   = $viewlevels[$this->menu_items[$i]->access];
-}
-
-// Sort data
-function sortArrayOnObjectKeys(&$array, $props)
-{
-    usort($array, function ($a, $b) use ($props) {
-        for ($i = 1; $i < count($props); $i++) {
-            if ($a->$props[$i - 1] == $b->$props[$i - 1]) {
-                return $a->$props[$i] > $b->$props[$i] ? 1 : -1;
-            }
-        }
-        return $a->$props[0] > $b->$props[0] ? 1 : -1;
-    });
-}
-
-// Articles
-sortArrayOnObjectKeys($this->content_items, array("catid", "title"));
-// Menu Items
-sortArrayOnObjectKeys($this->menu_items, array("menutype", "title"));
+HTMLHelper::_('bootstrap.tooltip');
+HTMLHelper::_('behavior.formvalidator');
 
 ?>
-
 <form
-    action="<?php echo JRoute::_('index.php?option=com_pixtracker&layout=edit&pixtracker_tag_id=' . (int)$this->item->pixtracker_tag_id); ?>"
-    method="post" enctype="multipart/form-data" name="adminForm" id="tag-form" class="form-validate">
+    action="<?php echo Route::_('index.php?option=com_pixtracker&layout=edit&pixtracker_tag_id=' . (int)$this->item->pixtracker_tag_id); ?>"
+    method="post"
+    enctype="multipart/form-data"
+    name="adminForm"
+    id="tag-form"
+    class="form-validate">
 
     <div class="form-inline form-inline-header">
-        <div class="control-group">
-            <div class="control-label"><?php echo $this->form->getLabel('name'); ?></div>
-            <div class="controls"><?php echo $this->form->getInput('name'); ?></div>
-        </div>
+        <?php echo $this->form->renderField('name'); ?>
     </div>
-    <div class="form-horizontal">
-        <?php echo JHtml::_('bootstrap.startTabSet', 'myTab', array('active' => 'general')); ?>
 
-        <?php echo JHtml::_('bootstrap.addTab', 'myTab', 'general', JText::_('COM_PIXTRACKER_LEGEND_TAG_GENERAL'),
-            true); ?>
-        <div class="row-fluid">
-            <div class="span12 form-horizontal">
-                <fieldset class="adminform">
+    <div class="main-card">
+        <?php echo HTMLHelper::_('uitab.startTabSet', 'myTab', ['active' => 'general']); ?>
 
-                    <input type="hidden" name="jform[pixtracker_tag_id]"
-                           value="<?php echo $this->item->pixtracker_tag_id; ?>"/>
-                    <input type="hidden" name="jform[ordering]" value="<?php echo $this->item->ordering; ?>"/>
-                    <input type="hidden" name="jform[state]" value="<?php echo $this->item->state; ?>"/>
-                    <input type="hidden" name="jform[checked_out]" value="<?php echo $this->item->checked_out; ?>"/>
-                    <input type="hidden" name="jform[checked_out_time]"
-                           value="<?php echo $this->item->checked_out_time; ?>"/>
+        <?php
+        echo HTMLHelper::_(
+            'uitab.addTab',
+            'myTab',
+            'general',
+            Text::_('COM_PIXTRACKER_LEGEND_TAG_GENERAL'),
+            true
+        );
 
-                    <?php if (empty($this->item->created_by)) : ?>
-                        <input type="hidden" name="jform[created_by]" value="<?php echo JFactory::getUser()->id; ?>"/>
-                    <?php else : ?>
-                        <input type="hidden" name="jform[created_by]" value="<?php echo $this->item->created_by; ?>"/>
-                    <?php endif; ?>
-                    <div class="control-group">
-                        <div class="control-label"><?php echo $this->form->getLabel('head_script'); ?></div>
-                        <div class="controls"><?php echo $this->form->getInput('head_script'); ?></div>
-                    </div>
-                    <div class="control-group">
-                        <div class="control-label"><?php echo $this->form->getLabel('head_custom'); ?></div>
-                        <div class="controls"><?php echo $this->form->getInput('head_custom'); ?></div>
-                    </div>
-                    <div class="control-group">
-                        <div class="control-label"><?php echo $this->form->getLabel('script'); ?></div>
-                        <div class="controls"><?php echo $this->form->getInput('script'); ?></div>
-                    </div>
+        echo $this->form->renderFieldset('main');
 
+        echo HTMLHelper::_('uitab.endTab');
 
-                </fieldset>
+        echo HTMLHelper::_(
+            'uitab.addTab',
+            'myTab',
+            'content_tab',
+            Text::_('COM_PIXTRACKER_LEGEND_TAG_CONTENT', true)
+        );
+        ?>
+        <div class="toggle_items">
+            <div class="toggle_unpublished">
+                <?php echo $this->form->renderField('toggle_unpublished-articles'); ?>
             </div>
-        </div>
-        <?php echo JHtml::_('bootstrap.endTab'); ?>
 
-        <?php echo JHtml::_('bootstrap.addTab', 'myTab', 'content_tab', JText::_('COM_PIXTRACKER_LEGEND_TAG_CONTENT'),
-            true); ?>
-        <div class="row-fluid">
-            <div class="span12">
-                <ul class="horizontal-buttons unstyled">
-                    <li>
-                        <div class="control-group">
-                            <div class="control-label">
-                                <label id="toggle_unpublished-articles-lbl" for="toggle_unpublished-articles"
-                                       class="hasPopover" title=""
-                                       data-content="Show or hide articles that are unpublished."
-                                       data-original-title="Unpublished Articles">
-                                    <?php echo JText::_('COM_PIXTRACKER_EDIT_TOGGLE_CONTENT_LBL'); ?>
-                                </label>
-                            </div>
-                            <div class="controls">
-                                <fieldset id="toggle_unpublished-articles" class="btn-group btn-group-yesno radio">
-                                    <input type="radio" id="toggle_unpublished-articles1"
-                                           name="toggle_unpublished-articles" value="1" checked="checked">
-                                    <label for="toggle_unpublished-articles1" class="btn active btn-success">
-                                        <?php echo JText::_('JSHOW'); ?>
-                                    </label>
-                                    <input type="radio" id="toggle_unpublished-articles0"
-                                           name="toggle_unpublished-articles" value="0">
-                                    <label for="toggle_unpublished-articles0" class="btn">
-                                        <?php echo JText::_('JHIDE'); ?>
-                                    </label>
-                                </fieldset>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
-                <table id="unpublished-articles" class="table table-striped">
-                    <thead>
-                    <tr>
-                        <th class="left">
-                            <?php echo JText::_('COM_PIXTRACKER_EDIT_TABLE_CONTENT'); ?>
-                        </th>
-                        <th class="left">
-                            <?php echo JText::_('COM_PIXTRACKER_EDIT_TABLE_CATEGORY'); ?>
-                        </th>
-                        <th class="left">
-                            <?php echo JText::_('COM_PIXTRACKER_EDIT_TABLE_ACCESS'); ?>
-                        </th>
-                        <th class="left">
-                            <?php echo JText::_('COM_PIXTRACKER_EDIT_TABLE_PUBLISHED'); ?>
-                        </th>
+            <table id="unpublished-articles" class="table table-striped">
+                <thead>
+                <tr>
+                    <th class="left">
+                        <?php echo Text::_('COM_PIXTRACKER_EDIT_TABLE_CONTENT'); ?>
+                    </th>
+                    <th class="left">
+                        <?php echo Text::_('COM_PIXTRACKER_EDIT_TABLE_CATEGORY'); ?>
+                    </th>
+                    <th class="left">
+                        <?php echo Text::_('COM_PIXTRACKER_EDIT_TABLE_ACCESS'); ?>
+                    </th>
+                    <th class="left">
+                        <?php echo Text::_('COM_PIXTRACKER_EDIT_TABLE_PUBLISHED'); ?>
+                    </th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <?php
+                foreach ($this->content_items as $item) :
+                    ?>
+                    <tr class="<?php echo 'state-' . $item->state; ?>">
+                        <td>
+                            <?php echo $this->createItemLink($item, 'article'); ?>
+                        </td>
+                        <td>
+                            <?php echo $item->catid; ?>
+                        </td>
+                        <td>
+                            <?php echo $item->access; ?>
+                        </td>
+                        <td>
+                            <?php
+                            echo sprintf(
+                                '<span class="%s">%s</span>',
+                                'btn ' . ($item->state ? 'btn-success' : 'btn-danger'),
+                                $item->state ? Text::_('JYES') : Text::_('JNO')
+                            );
+                            ?>
+                        </td>
                     </tr>
-                    </thead>
-                    <tbody>
-                    <?php foreach ($this->content_items AS $item) : ?>
-                        <?php if ($item->state == 1 || $item->state == 0) : ?>
-                            <tr class="state-<?php echo $item->state; ?>">
-                                <td>
-                                    <a class="modal-trigger" data-type="article"
-                                       href="<?php echo JURI::base(); ?>index.php?option=com_content&amp;task=article.edit&amp;id=<?php echo $item->id; ?>&amp;tmpl=component&amp;layout=modal"><?php echo $item->title; ?></a>
-                                </td>
-                                <td>
-                                    <?php echo $item->catid; ?>
-                                </td>
-                                <td>
-                                    <?php echo $item->access; ?>
-                                </td>
-                                <td>
-									<span
-                                        class=<?php echo($item->state ? '"label label-success">' . JText::_('JYES') : '"label label-important">' . JText::_('JNO')); ?></span>
-                                </td>
-                            </tr>
-                        <?php endif; ?>
-                    <?php endforeach; ?>
-                    </tbody>
-                </table>
-            </div>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
         </div>
-        <?php echo JHtml::_('bootstrap.endTab'); ?>
-        <?php echo JHtml::_('bootstrap.addTab', 'myTab', 'menu_tab',
-            JText::_('COM_PIXTRACKER_LEGEND_TAG_MENU', true)); ?>
-        <div class="row-fluid">
-            <div class="span12">
-                <ul class="horizontal-buttons unstyled">
-                    <li>
-                        <div class="control-group">
-                            <div class="control-label">
-                                <label id="toggle_unpublished-menu-items-lbl" for="toggle_unpublished-menu-items"
-                                       class="hasPopover" title=""
-                                       data-content="Show or hide menu item that are unpublished."
-                                       data-original-title="Unpublished Menu Items">
-                                    <?php echo JText::_('COM_PIXTRACKER_EDIT_TOGGLE_MENU_ITEMS_LBL'); ?>
-                                </label>
-                            </div>
-                            <div class="controls">
-                                <fieldset id="toggle_unpublished-menu-items" class="btn-group btn-group-yesno radio">
-                                    <input type="radio" id="toggle_unpublished-menu-items1"
-                                           name="toggle_unpublished-menu-items" value="1" checked="checked">
-                                    <label for="toggle_unpublished-menu-items1" class="btn active btn-success">
-                                        <?php echo JText::_('JSHOW'); ?>
-                                    </label>
-                                    <input type="radio" id="toggle_unpublished-menu-items0"
-                                           name="toggle_unpublished-menu-items" value="0">
-                                    <label for="toggle_unpublished-menu-items0" class="btn">
-                                        <?php echo JText::_('JHIDE'); ?>
-                                    </label>
-                                </fieldset>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
-                <table id="unpublished-menu-items" class="table table-striped">
-                    <thead>
-                    <tr>
-                        <th class="left">
-                            <?php echo JText::_('COM_PIXTRACKER_EDIT_TABLE_MENU_ITEM'); ?>
-                        </th>
-                        <th class="left">
-                            <?php echo JText::_('COM_PIXTRACKER_EDIT_TABLE_MENUTYPE'); ?>
-                        </th>
-                        <th class="left">
-                            <?php echo JText::_('COM_PIXTRACKER_EDIT_TABLE_ACCESS'); ?>
-                        </th>
-                        <th class="left">
-                            <?php echo JText::_('COM_PIXTRACKER_EDIT_TABLE_PUBLISHED'); ?>
-                        </th>
+        <?php
+        echo HTMLHelper::_('uitab.endTab');
+
+        echo HTMLHelper::_(
+            'uitab.addTab',
+            'myTab',
+            'menu_tab',
+            Text::_('COM_PIXTRACKER_LEGEND_TAG_MENU', true)
+        );
+        ?>
+        <div class="toggle_items">
+            <div class="toggle_unpublished">
+                <?php echo $this->form->renderField('toggle_unpublished-menu-items'); ?>
+            </div>
+
+            <table id="unpublished-menu-items" class="table table-striped">
+                <thead>
+                <tr>
+                    <th class="left">
+                        <?php echo Text::_('COM_PIXTRACKER_EDIT_TABLE_MENU_ITEM'); ?>
+                    </th>
+                    <th class="left">
+                        <?php echo Text::_('COM_PIXTRACKER_EDIT_TABLE_MENUTYPE'); ?>
+                    </th>
+                    <th class="left">
+                        <?php echo Text::_('COM_PIXTRACKER_EDIT_TABLE_ACCESS'); ?>
+                    </th>
+                    <th class="left">
+                        <?php echo Text::_('COM_PIXTRACKER_EDIT_TABLE_PUBLISHED'); ?>
+                    </th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <?php foreach ($this->menu_items as $item) : ?>
+                    <tr class="<?php echo 'state-' . $item->published; ?>">
+                        <td>
+                            <?php echo $this->createItemLink($item, 'menu'); ?>
+                        </td>
+                        <td>
+                            <?php echo $item->menutype; ?>
+                        </td>
+                        <td>
+                            <?php echo $item->access; ?>
+                        </td>
+                        <td>
+                            <?php
+                            echo sprintf(
+                                '<span class="%s">%s</span>',
+                                'btn ' . ($item->published ? 'btn-success' : 'btn-danger'),
+                                $item->published ? Text::_('JYES') : Text::_('JNO')
+                            );
+                            ?>
+                        </td>
                     </tr>
-                    </thead>
-                    <tbody>
-                    <?php foreach ($this->menu_items AS $item) : ?>
-                        <?php if ($item->published == 1 || $item->published == 0) : ?>
-                            <tr class="state-<?php echo $item->published; ?>">
-                                <td>
-                                    <a class="modal-trigger" data-type="item"
-                                       href="<?php echo JURI::base(); ?>index.php?option=com_menus&amp;task=item.edit&amp;id=<?php echo $item->id; ?>&amp;tmpl=component"><?php echo $item->title; ?></a>
-                                </td>
-                                <td>
-                                    <?php echo $item->menutype; ?>
-                                </td>
-                                <td>
-                                    <?php echo $item->access; ?>
-                                </td>
-                                <td>
-									<span
-                                        class=<?php echo($item->published ? '"label label-success">' . JText::_('JYES') : '"label label-important">' . JText::_('JNO')); ?></span>
-                                </td>
-                            </tr>
-                        <?php endif; ?>
-                    <?php endforeach; ?>
-                    </tbody>
-                </table>
-            </div>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
         </div>
-        <?php echo JHtml::_('bootstrap.endTab'); ?>
+        <?php
+        echo HTMLHelper::_('uitab.endTab');
 
-        <?php echo JHtml::_('bootstrap.endTabSet'); ?>
-
-        <div id="pp-modal" tabindex="-1" class="modal hide fade jviewport-width80 in" data-backdrop="static"
-             data-keyboard="false" aria-hidden="true">
-            <div class="modal-header">
-                <button type="button" class="close" data-action="#closeBtn" data-dismiss="modal">&times;</button>
-                <h3 data-type="article"><?php echo JText::_('COM_PIXTRACKER_MODAL_TITLE_CONTENT'); ?></h3>
-                <h3 data-type="item"><?php echo JText::_('COM_PIXTRACKER_MODAL_TITLE_MENU_ITEM'); ?></h3>
-            </div>
-            <div class="modal-body jviewport-height70">
-                <iframe class="iframe jviewport-height70" src="" name="modal-iframe" height="400px" width="800px">
-                </iframe>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn" data-action="cancel" data-dismiss="true">Close</button>
-                <button type="button" class="btn btn-primary" data-action="save" data-dismiss="true">Save &amp; Close
-                </button>
-                <button type="button" class="btn btn-success" data-action="apply">Save</button>
-            </div>
-        </div>
+        echo HTMLHelper::_('uitab.endTabSet'); ?>
 
         <input type="hidden" name="task" value=""/>
-        <?php echo JHtml::_('form.token'); ?>
-
+        <?php echo HTMLHelper::_('form.token'); ?>
     </div>
 </form>

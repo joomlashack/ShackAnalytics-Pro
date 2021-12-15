@@ -23,25 +23,20 @@
  */
 
 use Alledia\Installer\AbstractScript;
+use Joomla\CMS\Filesystem\File;
+use Joomla\CMS\Filesystem\Folder;
 
 defined('_JEXEC') or die();
-// Adapt for install and uninstall environments
-if (file_exists(__DIR__ . '/admin/library/Installer/AbstractScript.php')) {
-    require_once __DIR__ . '/admin/library/Installer/AbstractScript.php';
-} else {
-    require_once __DIR__ . '/library/Installer/AbstractScript.php';
-}
+
+$installPath = __DIR__ . (is_dir(__DIR__ . '/admin') ? '/admin' : '');
+require_once $installPath . '/library/Installer/include.php';
 
 class com_pixtrackerInstallerScript extends AbstractScript
 {
     /**
-     * @param string            $type
-     * @param JInstallerAdapter $parent
-     *
-     * @return void
-     * @throws Exception
+     * @inheritDoc
      */
-    public function postFlight($type, $parent)
+    protected function customPostFlight($type, $parent)
     {
         switch ($type) {
             case 'update':
@@ -49,25 +44,23 @@ class com_pixtrackerInstallerScript extends AbstractScript
                 break;
 
         }
-
-        parent::postFlight($type, $parent);
     }
 
     /**
      * Removes all non-localized language files
      * Probably not needed, but better safe than sorry!
      */
-    public function removeLanguageFiles()
+    protected function removeLanguageFiles()
     {
         $regex = '.*(pixtracker|pixcookies|pixanalytics).*';
 
         $files = array_merge(
-            JFolder::files(JPATH_SITE . '/language', $regex, true, true),
-            JFolder::files(JPATH_ADMINISTRATOR . '/language', $regex, true, true)
+            Folder::files(JPATH_SITE . '/language', $regex, true, true),
+            Folder::files(JPATH_ADMINISTRATOR . '/language', $regex, true, true)
         );
 
         foreach ($files as $file) {
-            JFile::delete($file);
+            File::delete($file);
         }
     }
 }

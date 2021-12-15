@@ -2,20 +2,16 @@
 <form>
     <fields name="pixtracker">
         <fieldset name="pixtracker"
-                  label="PLG_CONTENT_PIXTRACKER_SLIDER_LABEL"
-        >
-            <field
-                name="tracking_id"
-                type="sql"
-                label="PLG_CONTENT_PIXTRACKER_FIELD_TRACKING_ID_LABEL"
-                description="PLG_CONTENT_PIXTRACKER_FIELD_TRACKING_ID_DESC"
-                query="SELECT pixtracker_tag_id AS value, name AS name FROM #__pixtracker_tags WHERE state = 1 ORDER BY name"
-                key_field="value"
-                value_field="name"
-            >
+                  label="PLG_CONTENT_PIXTRACKER_SLIDER_LABEL">
+            <field name="tracking_id"
+                   type="sql"
+                   label="PLG_CONTENT_PIXTRACKER_FIELD_TRACKING_ID_LABEL"
+                   description="PLG_CONTENT_PIXTRACKER_FIELD_TRACKING_ID_DESC"
+                   query="SELECT pixtracker_tag_id AS value, name AS name FROM #__pixtracker_tags WHERE state = 1 ORDER BY name"
+                   key_field="value"
+                   value_field="name">
                 <option value="0">PLG_CONTENT_PIXTRACKER_FIELD_TRACKING_SELECT</option>
             </field>
-
         </fieldset>
     </fields>
 </form>

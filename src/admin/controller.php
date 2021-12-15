@@ -22,19 +22,38 @@
  * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-defined('_JEXEC') or die;
+use Joomla\CMS\Factory;
+use Joomla\CMS\MVC\Controller\BaseController;
 
-class PixTrackerController extends JControllerLegacy
+defined('_JEXEC') or die();
+
+class PixTrackerController extends BaseController
 {
+    /**
+     * @inheritDoc
+     * @throws Exception
+     */
     public function display($cachable = false, $urlparams = false)
     {
-        require_once JPATH_COMPONENT . '/helpers/pixtracker.php';
+        $app = Factory::getApplication();
+        $view = $app->input->getCmd('view', 'tags');
+        $app->input->set('view', $view);
 
-        $view = JFactory::getApplication()->input->getCmd('view', 'tags');
-        JFactory::getApplication()->input->set('view', $view);
+        return parent::display($cachable, $urlparams);
+    }
 
-        parent::display($cachable, $urlparams);
+    /**
+     * @return void
+     */
+    public function pluginPixAnalytics()
+    {
+        if ($plugin = PixTrackerHelper::getPluginInfo('system', 'pixanalytic')) {
+            $return = 'index.php?option=com_plugins&task=plugin.edit&extension_id=' . $plugin->id;
 
-        return $this;
+        } else {
+            $return = 'index.php?option=com_pixtracker&view=tags';
+        }
+
+        $this->setRedirect($return);
     }
 }

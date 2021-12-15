@@ -22,11 +22,14 @@
  * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-defined('_JEXEC') or die;
+defined('_JEXEC') or die();
 
+use Alledia\Framework\Factory;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\MVC\Controller\AdminController;
 use Joomla\Utilities\ArrayHelper;
 
-class PixTrackerControllerTags extends JControllerAdmin
+class PixTrackerControllerTags extends AdminController
 {
     /**
      * Method to clone existing Tags
@@ -39,11 +42,11 @@ class PixTrackerControllerTags extends JControllerAdmin
         $this->checkToken();
 
         // Get id(s)
-        $pks = $this->input->post->get('cid', array(), 'array');
+        $pks = $this->input->post->get('cid', [], 'array');
 
         try {
             if (empty($pks)) {
-                throw new Exception(JText::_('COM_PIXTRACKER_NO_ELEMENT_SELECTED'));
+                throw new Exception(Text::_('COM_PIXTRACKER_NO_ELEMENT_SELECTED'));
             }
 
             ArrayHelper::toInteger($pks);
@@ -51,19 +54,20 @@ class PixTrackerControllerTags extends JControllerAdmin
             /** @var PixTrackerModelTag $model */
             $model = $this->getModel();
             $model->duplicate($pks);
-            $this->setMessage(Jtext::_('COM_PIXTRACKER_ITEMS_SUCCESS_DUPLICATED'));
+            $this->setMessage(Text::_('COM_PIXTRACKER_ITEMS_SUCCESS_DUPLICATED'));
 
         } catch (Exception $e) {
-            JFactory::getApplication()->enqueueMessage($e->getMessage(), 'warning');
+            Factory::getApplication()->enqueueMessage($e->getMessage(), 'warning');
         }
 
         $this->setRedirect('index.php?option=com_pixtracker&view=tags');
     }
 
-    public function getModel($name = 'tag', $prefix = 'PixTrackerModel', $config = array())
+    /**
+     * @inheritDoc
+     */
+    public function getModel($name = 'tag', $prefix = 'PixTrackerModel', $config = [])
     {
-        $model = parent::getModel($name, $prefix, $config);
-
-        return $model;
+        return parent::getModel($name, $prefix, $config);
     }
 }

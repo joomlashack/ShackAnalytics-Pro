@@ -1,4 +1,3 @@
-<?php
 /**
  * @package   ShackAnalytics-Pro
  * @contact   www.joomlashack.com, help@joomlashack.com
@@ -22,30 +21,29 @@
  * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-defined('JPATH_BASE') or die;
+jQuery(function($) {
+    $.noConflict();
 
-class JFormFieldCustomField extends JFormField
-{
-    /**
-     * The form field type.
-     *
-     * @var        string
-     * @since    1.6
-     */
-    protected $type = 'text';
+    // Default Joomla submit button actions
+    Joomla.submitbutton = function(task) {
+        if (task === 'tag.cancel') {
+            Joomla.submitform(task, document.getElementById('tag-form'));
+        } else if (task !== 'tag.cancel' && document.formvalidator.isValid(document.getElementById('tag-form'))) {
+            Joomla.submitform(task, document.getElementById('tag-form'));
+        }
+    };
 
-    /**
-     * Method to get the field input markup.
-     *
-     * @return    string    The field input markup.
-     *
-     * @since    1.6
-     */
-    protected function getInput()
-    {
-        // Initialize variables.
-        $html = array();
+    $(document).ready(function() {
+        $('.toggle_unpublished input').click(function(evt) {
+            let $this = $(this),
+                value = parseInt($this.val()),
+                $rows = $this.parents('.toggle_items').find('.state-0');
 
-        return implode($html);
-    }
-}
+            if (value === 1) {
+                $rows.show();
+            } else {
+                $rows.hide()
+            }
+        });
+    });
+});

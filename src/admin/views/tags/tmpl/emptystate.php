@@ -22,33 +22,25 @@
  * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-defined('JPATH_BASE') or die;
+use Alledia\Framework\Factory;
+use Joomla\CMS\Layout\LayoutHelper;
 
-class JFormFieldModifiedby extends JFormField
-{
-    /**
-     * The form field type.
-     *
-     * @var        string
-     * @since    1.6
-     */
-    protected $type = 'modifiedby';
+defined('_JEXEC') or die();
 
-    /**
-     * Method to get the field input markup.
-     *
-     * @return    string    The field input markup.
-     *
-     * @since    1.6
-     */
-    protected function getInput()
-    {
-        // Initialize variables.
-        $html   = array();
-        $user   = JFactory::getUser();
-        $html[] = '<input type="hidden" name="' . $this->name . '" value="' . $user->id . '" />';
-        $html[] = "<div>" . $user->name . " (" . $user->username . ")</div>";
+$displayData = [
+    'textPrefix' => 'COM_PIXTRACKER',
+    'formURL'    => 'index.php?option=com_pixtracker&view=tags',
+    'helpURL'    => 'https://www.joomlashack.com/docs/shack-analytics/',
+    'icon'       => 'icon-tags',
+];
 
-        return implode($html);
-    }
+$user = Factory::getApplication()->getIdentity();
+
+if (
+    $user->authorise('core.create', 'com_pixtracker')
+    || count($user->getAuthorisedCategories('com_pixtracker', 'core.create')) > 0
+) {
+    $displayData['createURL'] = 'index.php?option=com_pixtracker&task=tag.add';
 }
+
+echo LayoutHelper::render('joomla.content.emptystate', $displayData);
