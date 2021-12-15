@@ -45,52 +45,5 @@ jQuery(function($) {
                 $rows.hide()
             }
         });
-
-        // Opening modal
-        $('a.modal-trigger').click(function(e) {
-            e.preventDefault();
-            let modal    = $('#pp-modal'),
-                type     = $(this).data('type'),
-                iframe   = $('[name=modal-iframe]'),
-                backdrop = '<div id="pp-backdrop" class="modal-backdrop fade in"></div>';
-
-            iframe.data('type', type);
-
-            $('body').append(backdrop).css({'overflow': 'hidden'});
-            iframe.attr('src', $(this).attr('href')).one('load', function() {
-                modal.find('h3').hide().parent().find('[data-type=' + type + ']').show();
-                modal.addClass('in').removeClass('hide out').attr('aria-hidden', 'false');
-            });
-        });
-
-        $('#pp-modal > div > button').click(function(e) {
-            e.preventDefault();
-
-            let iframe   = $('[name=modal-iframe]'),
-                action   = $(this).data('action'),
-                dismiss  = $(this).data('dismiss'),
-                modal    = $('#pp-modal'),
-                backdrop = $('#pp-backdrop');
-
-            iframe[0].contentWindow.Joomla.submitbutton($(iframe).data('type') + '.' + action);
-            if (action === 'apply' || action === 'save') {
-                modal.data('reload', true);
-            }
-
-            if (dismiss) {
-                modal.removeClass('in').addClass('out hide').attr('aria-hidden', 'true');
-
-                // Wait for the iframe page to load
-                iframe.one('load', function() {
-                    // Reload main page
-                    if (modal.data('reload')) {
-                        location.reload();
-                    } else {
-                        backdrop.remove();
-                        $('body').css({'overflow': 'auto'});
-                    }
-                });
-            }
-        });
     });
 });

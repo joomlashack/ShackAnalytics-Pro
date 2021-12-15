@@ -96,23 +96,7 @@ HTMLHelper::_('behavior.formvalidator');
                     ?>
                     <tr class="<?php echo 'state-' . $item->state; ?>">
                         <td>
-                            <?php
-                            echo HTMLHelper::_(
-                                'link',
-                                'index.php?' . http_build_query([
-                                    'option' => 'com_content',
-                                    'task'   => 'article.edit',
-                                    'id'     => $item->id,
-                                    'tmpl'   => 'component',
-                                    'layout' => 'modal'
-                                ]),
-                                $item->title,
-                                [
-                                    'class'     => 'modal-trigger',
-                                    'data-type' => 'article'
-                                ]
-                            );
-                            ?>
+                            <?php echo $this->createItemLink($item, 'article'); ?>
                         </td>
                         <td>
                             <?php echo $item->catid; ?>
@@ -171,22 +155,7 @@ HTMLHelper::_('behavior.formvalidator');
                 <?php foreach ($this->menu_items as $item) : ?>
                     <tr class="<?php echo 'state-' . $item->published; ?>">
                         <td>
-                            <?php
-                            echo HTMLHelper::_(
-                                'link',
-                                'index.php?' . http_build_query([
-                                    'option' => 'com_menus',
-                                    'task'   => 'item.edit',
-                                    'id'     => $item->id,
-                                    'tmpl'   => 'component'
-                                ]),
-                                $item->title,
-                                [
-                                    'class'     => 'modal-trigger',
-                                    'data-type' => 'item'
-                                ]
-                            );
-                            ?>
+                            <?php echo $this->createItemLink($item, 'menu'); ?>
                         </td>
                         <td>
                             <?php echo $item->menutype; ?>
@@ -212,25 +181,6 @@ HTMLHelper::_('behavior.formvalidator');
         echo HTMLHelper::_('uitab.endTab');
 
         echo HTMLHelper::_('uitab.endTabSet'); ?>
-
-        <div id="pp-modal" tabindex="-1" class="modal hide fade jviewport-width80 in" data-backdrop="static"
-             data-keyboard="false" aria-hidden="true">
-            <div class="modal-header">
-                <button type="button" class="close" data-action="#closeBtn" data-dismiss="modal">&times;</button>
-                <h3 data-type="article"><?php echo Text::_('COM_PIXTRACKER_MODAL_TITLE_CONTENT'); ?></h3>
-                <h3 data-type="item"><?php echo Text::_('COM_PIXTRACKER_MODAL_TITLE_MENU_ITEM'); ?></h3>
-            </div>
-            <div class="modal-body jviewport-height70">
-                <iframe class="iframe jviewport-height70" src="" name="modal-iframe" height="400px" width="800px">
-                </iframe>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn" data-action="cancel" data-dismiss="true">Close</button>
-                <button type="button" class="btn btn-primary" data-action="save" data-dismiss="true">Save &amp; Close
-                </button>
-                <button type="button" class="btn btn-success" data-action="apply">Save</button>
-            </div>
-        </div>
 
         <input type="hidden" name="task" value=""/>
         <?php echo HTMLHelper::_('form.token'); ?>

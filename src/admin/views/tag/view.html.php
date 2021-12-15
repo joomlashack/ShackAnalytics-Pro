@@ -126,4 +126,37 @@ class PixTrackerViewTag extends AbstractForm
             ToolbarHelper::cancel('tag.cancel', 'JTOOLBAR_CLOSE');
         }
     }
+
+    /**
+     * @param object $item
+     * @param string $type
+     *
+     * @return string
+     */
+    protected function createItemLink(object $item, string $type): string
+    {
+        $type   = strtolower($type);
+        $task   = array_search($type, [
+            'article.edit' => 'article',
+            'item.edit'    => 'menu'
+        ]);
+        $option = array_search($type,
+            [
+                'com_content' => 'article',
+                'com_menus'   => 'menu'
+            ]);
+
+        return HTMLHelper::_(
+            'link',
+            'index.php?' . http_build_query([
+                'option' => $option,
+                'task'   => $task,
+                'id'     => $item->id,
+            ]),
+            $item->title,
+            [
+                'target' => '_blank'
+            ]
+        );
+    }
 }
