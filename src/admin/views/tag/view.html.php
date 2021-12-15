@@ -37,8 +37,14 @@ class PixTrackerViewTag extends AbstractForm
      */
     protected $item = null;
 
+    /**
+     * @var object[]
+     */
     protected $content_items = null;
 
+    /**
+     * @var object[]
+     */
     protected $menu_items = null;
 
     /**
@@ -99,10 +105,9 @@ class PixTrackerViewTag extends AbstractForm
             ToolbarHelper::title(Text::_('COM_PIXTRACKER_TITLE_TAG_EDIT'), 'tag.png');
         }
 
-        // If not checked out, can save the item.
         if (!$checkedOut && ($canDo->get('core.edit') || ($canDo->get('core.create')))) {
-            ToolbarHelper::apply('tag.apply', 'JTOOLBAR_APPLY');
-            ToolbarHelper::save('tag.save', 'JTOOLBAR_SAVE');
+            ToolbarHelper::apply('tag.apply');
+            ToolbarHelper::save('tag.save');
         }
 
         if (!$checkedOut && ($canDo->get('core.create'))) {
