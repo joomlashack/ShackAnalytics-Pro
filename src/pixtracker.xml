@@ -105,6 +105,17 @@
             </preflight>
 
             <folder>/administrator/components/com_pixtracker/assets</folder>
+
+            <extension type="plugin"
+                       group="system"
+                       element="pixcookiesrestrict"/>
+
+            <extension type="plugin"
+                       group="system"
+                       element="pixcookiesrestrict"/>
+
+            <extension type="module"
+                       element="mod_pixcookies_restrict"/>
         </obsolete>
     </alledia>
 </extension>
