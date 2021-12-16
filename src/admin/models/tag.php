@@ -216,7 +216,7 @@ class PixTrackerModelTag extends AdminModel
         if ($id && isset($this->menuItems[$id]) == false) {
             $db    = Factory::getDbo();
             $query = $db->getQuery(true)
-            ->select('m.*')
+                ->select('m.*')
                 ->from('#__pixtracker_content pc')
                 ->innerJoin('#__menu m ON m.id = pc.menu_id')
                 ->where([
@@ -224,7 +224,7 @@ class PixTrackerModelTag extends AdminModel
                     'm.published IN (0,1)'
                 ]);
 
-            $this->menuItems[$id] =  $db->setQuery($query)->loadObjectList();
+            $this->menuItems[$id] = $db->setQuery($query)->loadObjectList();
 
             $this->prepareMenuItems($this->menuItems[$id]);
         }
