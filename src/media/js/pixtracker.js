@@ -22,10 +22,12 @@
  */
 
 jQuery(function($) {
-    $.noConflict();
-
-    // Default Joomla submit button actions
-    Joomla.submitbutton = function(task) {
+    /**
+     * @param {Event} task
+     *
+     * @return void
+     */
+    window.Joomla.submitbutton = function(task) {
         if (task === 'tag.cancel') {
             Joomla.submitform(task, document.getElementById('tag-form'));
         } else if (task !== 'tag.cancel' && document.formvalidator.isValid(document.getElementById('tag-form'))) {
