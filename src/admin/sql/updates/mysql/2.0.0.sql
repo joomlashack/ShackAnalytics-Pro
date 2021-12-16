@@ -8,14 +8,14 @@
 SET @OLD_UNIQUE_CHECKS = @@UNIQUE_CHECKS, UNIQUE_CHECKS = 0;
 SET @OLD_FOREIGN_KEY_CHECKS = @@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS = 0;
 
-ALTER TABLE `analytics`.`#__pixtracker_content`
+ALTER TABLE `#__pixtracker_content`
     DROP COLUMN `state`,
     DROP COLUMN `ordering`,
     CHANGE COLUMN `checked_out` `checked_out` INT(11) NULL DEFAULT NULL,
     CHANGE COLUMN `checked_out_time` `checked_out_time` DATETIME NULL DEFAULT NULL,
     CHANGE COLUMN `created_by` `created_by` INT(11) NULL DEFAULT NULL;
 
-ALTER TABLE `analytics`.`#__pixtracker_tags`
+ALTER TABLE `#__pixtracker_tags`
     CHANGE COLUMN `ordering` `ordering` INT(11) NOT NULL DEFAULT 0,
     CHANGE COLUMN `state` `state` TINYINT(1) NOT NULL DEFAULT 1,
     CHANGE COLUMN `checked_out` `checked_out` INT(11) NULL DEFAULT NULL,
