@@ -35,6 +35,19 @@ jQuery(function($) {
         }
     };
 
+    /**
+     * @param {HTMLElement} button
+     * @param {string}      modalId
+     * @param {string}      task
+     */
+    window.shackProcessModal = function(button, modalId, task) {
+        let $iframe = jQuery('#' + modalId + ' iframe');
+
+        if ($iframe.length) {
+            $iframe.get(0).contentWindow.Joomla.submitbutton(task);
+        }
+    };
+
     $(document).ready(function() {
         $('.toggle_unpublished input').click(function(evt) {
             let $this = $(this),
