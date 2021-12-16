@@ -331,13 +331,14 @@ class PixTrackerModelTag extends AdminModel
     protected function sortTagArray(array &$array, array $props)
     {
         usort($array, function ($a, $b) use ($props) {
-            for ($i = 1; $i < count($props); $i++) {
-                if ($a->$props[$i - 1] == $b->$props[$i - 1]) {
-                    return $a->$props[$i] > $b->$props[$i] ? 1 : -1;
-                }
+            $aValue = [];
+            $bValue = [];
+            foreach ($props as $prop) {
+                $aValue[] = $a->{$prop};
+                $bValue[] = $b->{$prop};
             }
 
-            return $a->$props[0] > $b->$props[0] ? 1 : -1;
+            return strcasecmp(join(' ', $aValue), join(' ', $bValue));
         });
     }
 }
