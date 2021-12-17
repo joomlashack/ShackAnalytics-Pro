@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<config>
+<config addfieldpath="/administrator/components/com_pixtracker/form/fields">
+    <fieldset>
+        <field type="customfooter"
+               name="customfooter"
+               media="com_pixtracker"
+               jedurl="https://extensions.joomla.org/extension/shack-analytics/"/>
+    </fieldset>
+
     <fieldset label="COM_PIXTRACKER" name="pixtracker">
         <field name="default_id"
                type="sql"
