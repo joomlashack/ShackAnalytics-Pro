@@ -44,6 +44,8 @@ class com_pixtrackerInstallerScript extends AbstractScript
                 break;
 
         }
+
+        $this->clearDBUpdateFiles(JPATH_ADMINISTRATOR . '/components/com_pixtracker');
     }
 
     /**
