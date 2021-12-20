@@ -135,27 +135,85 @@ class PixTrackerViewTag extends AbstractForm
      */
     protected function createItemLink(object $item, string $type): string
     {
-        $type   = strtolower($type);
-        $task   = array_search($type, [
-            'article.edit' => 'article',
-            'item.edit'    => 'menu'
+        $type       = strtolower($type);
+        $taskPrefix = array_search($type, [
+            'article.' => 'article',
+            'item.'    => 'menu'
         ]);
-        $option = array_search($type,
+        $option     = array_search($type,
             [
                 'com_content' => 'article',
                 'com_menus'   => 'menu'
             ]);
 
-        return HTMLHelper::_(
-            'link',
-            'index.php?' . http_build_query([
+        $modalId  = $type . '-' . $item->id;
+        $editLink = 'index.php?' . http_build_query([
                 'option' => $option,
-                'task'   => $task,
+                'task'   => $taskPrefix . 'edit',
+                'layout' => 'modal',
+                'tmpl'   => 'component',
                 'id'     => $item->id,
-            ]),
-            $item->title,
+            ]);
+
+        $params = [
+            'title'      => Text::_('COM_PIXTRACKER_EDIT_' . $type),
+            'url'        => $editLink,
+            'height'     => '400px',
+            'width'      => '800px',
+            'bodyHeight' => '70',
+            'modalWidth' => '80',
+            'footer'     => $this->createCloseButton($modalId, $taskPrefix)
+                . $this->createSaveButton($modalId, $taskPrefix)
+                . $this->createApplyButton($modalId, $taskPrefix)
+        ];
+
+        return HTMLHelper::_('alledia.modal.renderLink', $item->title, $modalId, $params);
+    }
+
+    /**
+     * @param string $modalId
+     * @param string $taskPrefix
+     *
+     * @return string
+     */
+    protected function createSaveButton(string $modalId, string $taskPrefix): string
+    {
+        return HTMLHelper::_(
+            'alledia.modal.footerSaveButton',
             [
-                'target' => '_blank'
+                'onclick' => "shackProcessModal(this, '{$modalId}', '{$taskPrefix}save'); return false;"
+            ]
+        );
+    }
+
+    /**
+     * @param string $modalId
+     * @param string $taskPrefix
+     *
+     * @return string
+     */
+    protected function createApplyButton(string $modalId, string $taskPrefix): string
+    {
+        return HTMLHelper::_(
+            'alledia.modal.footerApplyButton',
+            [
+                'onclick' => "shackProcessModal(this, '{$modalId}', '{$taskPrefix}apply'); return false;"
+            ]
+        );
+    }
+
+    /**
+     * @param string $modalId
+     * @param string $taskPrefix
+     *
+     * @return string
+     */
+    protected function createCloseButton(string $modalId, string $taskPrefix): string
+    {
+        return HTMLHelper::_(
+            'alledia.modal.footerCloseButton',
+            [
+                'onclick' => "shackProcessModal(this, '{$modalId}', '{$taskPrefix}cancel'); return false;"
             ]
         );
     }

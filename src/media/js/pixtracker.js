@@ -22,14 +22,29 @@
  */
 
 jQuery(function($) {
-    $.noConflict();
-
-    // Default Joomla submit button actions
-    Joomla.submitbutton = function(task) {
+    /**
+     * @param {Event} task
+     *
+     * @return void
+     */
+    window.Joomla.submitbutton = function(task) {
         if (task === 'tag.cancel') {
             Joomla.submitform(task, document.getElementById('tag-form'));
         } else if (task !== 'tag.cancel' && document.formvalidator.isValid(document.getElementById('tag-form'))) {
             Joomla.submitform(task, document.getElementById('tag-form'));
+        }
+    };
+
+    /**
+     * @param {HTMLElement} button
+     * @param {string}      modalId
+     * @param {string}      task
+     */
+    window.shackProcessModal = function(button, modalId, task) {
+        let $iframe = jQuery('#' + modalId + ' iframe');
+
+        if ($iframe.length) {
+            $iframe.get(0).contentWindow.Joomla.submitbutton(task);
         }
     };
 
