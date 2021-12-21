@@ -8,20 +8,18 @@
 SET @OLD_UNIQUE_CHECKS = @@UNIQUE_CHECKS, UNIQUE_CHECKS = 0;
 SET @OLD_FOREIGN_KEY_CHECKS = @@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS = 0;
 
-ALTER TABLE `#__pixtracker_content`
-    DROP COLUMN `state`,
-    DROP COLUMN `ordering`,
-    CHANGE COLUMN `checked_out` `checked_out` INT(11) NULL DEFAULT NULL,
-    CHANGE COLUMN `checked_out_time` `checked_out_time` DATETIME NULL DEFAULT NULL,
-    CHANGE COLUMN `created_by` `created_by` INT(11) NULL DEFAULT NULL;
+ALTER TABLE `#__pixtracker_content` DROP COLUMN `state`;
+ALTER TABLE `#__pixtracker_content` DROP COLUMN `ordering`;
+ALTER TABLE `#__pixtracker_content` CHANGE `checked_out` `checked_out` INT(11) NULL DEFAULT NULL;
+ALTER TABLE `#__pixtracker_content` CHANGE `checked_out_time` `checked_out_time` DATETIME NULL DEFAULT NULL;
+ALTER TABLE `#__pixtracker_content` CHANGE `created_by` `created_by` INT(11) NULL DEFAULT NULL;
 
-ALTER TABLE `#__pixtracker_tags`
-    CHANGE COLUMN `ordering` `ordering` INT(11) NOT NULL DEFAULT 0,
-    CHANGE COLUMN `state` `state` TINYINT(1) NOT NULL DEFAULT 1,
-    CHANGE COLUMN `checked_out` `checked_out` INT(11) NULL DEFAULT NULL,
-    CHANGE COLUMN `checked_out_time` `checked_out_time` DATETIME NULL DEFAULT NULL,
-    CHANGE COLUMN `created_by` `created_by` INT(11) NULL DEFAULT NULL,
-    CHANGE COLUMN `script` `script` TEXT NULL DEFAULT NULL;
+ALTER TABLE `#__pixtracker_tags` CHANGE  `ordering` `ordering` INT(11) NOT NULL DEFAULT 0;
+ALTER TABLE `#__pixtracker_tags` CHANGE  `state` `state` TINYINT(1) NOT NULL DEFAULT 1;
+ALTER TABLE `#__pixtracker_tags` CHANGE  `checked_out` `checked_out` INT(11) NULL DEFAULT NULL;
+ALTER TABLE `#__pixtracker_tags` CHANGE  `checked_out_time` `checked_out_time` DATETIME NULL DEFAULT NULL;
+ALTER TABLE `#__pixtracker_tags` CHANGE  `created_by` `created_by` INT(11) NULL DEFAULT NULL;
+ALTER TABLE `#__pixtracker_tags` CHANGE  `script` `script` TEXT NULL DEFAULT NULL;
 
 
 SET FOREIGN_KEY_CHECKS = @OLD_FOREIGN_KEY_CHECKS;
