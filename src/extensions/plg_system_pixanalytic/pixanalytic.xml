@@ -7,8 +7,8 @@
     <copyright>Copyright 2018-2023 Joomlashack.com. All rights reserved</copyright>
     <license>GNU GPL; see LICENSE file</license>
     <description>PLG_SYSTEM_PIXANALYTIC_DESC</description>
-    <version>2.0.2</version>
-    <creationDate>January 03 2022</creationDate>
+    <version>2.0.3</version>
+    <creationDate>May 17 2023</creationDate>
 
     <files>
         <folder>language</folder>
