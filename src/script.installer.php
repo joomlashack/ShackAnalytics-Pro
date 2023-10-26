@@ -26,23 +26,25 @@ use Alledia\Installer\AbstractScript;
 use Joomla\CMS\Filesystem\File;
 use Joomla\CMS\Filesystem\Folder;
 
+// phpcs:disable PSR1.Files.SideEffects
 defined('_JEXEC') or die();
 
 $installPath = __DIR__ . (is_dir(__DIR__ . '/admin') ? '/admin' : '');
 require_once $installPath . '/library/Installer/include.php';
+
+// phpcs:enable PSR1.Files.SideEffects
+// phpcs:disable PSR1.Classes.ClassDeclaration.MissingNamespace
+// phpcs:disable Squiz.Classes.ValidClassName.NotCamelCaps
 
 class com_pixtrackerInstallerScript extends AbstractScript
 {
     /**
      * @inheritDoc
      */
-    protected function customPostFlight($type, $parent)
+    protected function customPostFlight($type, $parent): void
     {
-        switch ($type) {
-            case 'update':
-                $this->removeLanguageFiles();
-                break;
-
+        if ($type == 'update') {
+            $this->removeLanguageFiles();
         }
     }
 
