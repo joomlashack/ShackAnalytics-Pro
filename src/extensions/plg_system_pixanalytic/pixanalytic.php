@@ -130,13 +130,18 @@ JSCRIPT;
             if ($params->ipAsClientId) {
                 // Ip-as-client_id does not use cookies.
                 $script .=
-                    "(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){" .
-                    "(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o)," .
-                    "m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)" .
-                    "})(window,document,'script','//www.google-analytics.com/analytics.js','_pixGAnalytics');" .
-                    "_pixGAnalytics('create', '{$params->universalAccountId}', {cookieDomain: '{$params->universalCookieDomain}', 'storage': 'none', clientId:'{$this->getClientId()}'});" .
-                    $params->anonymizeIp .
-                    "_pixGAnalytics('send', 'pageview');\n";
+                    sprintf(
+                        "(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){" .
+                        "(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o)," .
+                        "m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)" .
+                        "})(window,document,'script','//www.google-analytics.com/analytics.js','_pixGAnalytics');" .
+                        "_pixGAnalytics('create', '%s', {cookieDomain: '%s', 'storage': 'none', clientId:'%s'});" .
+                        "%s_pixGAnalytics('send', 'pageview');\n",
+                        $params->universalAccountId,
+                        $params->universalCookieDomain,
+                        $this->getClientId(),
+                        $params->anonymizeIp
+                    );
 
             } else {
                 // In regular mode we need to be blessed to create cookies
