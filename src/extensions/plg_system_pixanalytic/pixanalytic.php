@@ -32,30 +32,31 @@ use Joomla\Registry\Registry;
 
 defined('_JEXEC') or die();
 
+// phpcs:disable PSR1.Files.SideEffects.FoundWithSymbols
+// phpcs:disable PSR1.Classes.ClassDeclaration.MissingNamespace
+// phpcs:disable Squiz.Classes.ValidClassName.NotCamelCaps
+
 class plgSystemPixanalytic extends CMSPlugin
 {
     /**
-     * @var array
-     */
-    protected static $components = [];
-
-    /**
-     * @var CMSApplication
-     */
-    protected $app = null;
-
-    /**
-     * @var bool
-     */
-    protected static $enabled = null;
-    /**
-     * @var CMSApplication
-     */
-    protected $app = null;
-    /**
      * @var object[]
      */
-    protected $currentTags = null;
+    protected static array $components = [];
+
+    /**
+     * @var ?bool
+     */
+    protected static ?bool $enabled = null;
+
+    /**
+     * @var CMSApplication
+     */
+    protected CMSApplication $app;
+
+    /**
+     * @var ?object[]
+     */
+    protected ?array $currentTags = null;
 
     /**
      * @return void
@@ -105,9 +106,9 @@ class plgSystemPixanalytic extends CMSPlugin
      * @param string $option
      * @param ?bool  $strict
      *
-     * @return mixed|stdClass
+     * @return object
      */
-    protected static function getComponent(string $option, ?bool $strict = false)
+    protected static function getComponent(string $option, ?bool $strict = false): object
     {
         if (!isset(static::$components[$option])) {
             if (static::load($option)) {
@@ -149,7 +150,7 @@ class plgSystemPixanalytic extends CMSPlugin
         $cache = Factory::getCache('_system');
 
         try {
-            $components = $cache->get([$db, 'loadObjectList'], ['option'], $option, false);
+            $components = $cache->get([$db, 'loadObjectList'], ['option'], $option);
 
             /**
              * Verify $components is an array, some cache handlers return an object even though
@@ -315,7 +316,7 @@ class plgSystemPixanalytic extends CMSPlugin
      * @return void
      * @throws Exception
      */
-    public function onAfterRender()
+    public function onAfterRender(): void
     {
         if ($this->app->isClient('administrator') || JDEBUG) {
             return;
@@ -326,7 +327,8 @@ class plgSystemPixanalytic extends CMSPlugin
         $script = '';
         $files  = [];
 
-        if ($params->classicAccountId != ''
+        if (
+            $params->classicAccountId != ''
             && $params->classicModeEnabled
         ) {
             $script .= 'let _gaq = _gaq || [];';
