@@ -49,9 +49,9 @@ class plgSystemPixanalytic extends CMSPlugin
     protected static ?bool $enabled = null;
 
     /**
-     * @var CMSApplication
+     * @var ?CMSApplication
      */
-    protected CMSApplication $app;
+    protected ?CMSApplication $app = null;
 
     /**
      * @var ?object[]
