@@ -2,7 +2,7 @@
  * @package   ShackAnalytics-Pro
  * @contact   www.joomlashack.com, help@joomlashack.com
  * @copyright 2003-2017 You Rock AB All Rights Reserved.
- * @copyright 2018-2023 Joomlashack.com. All rights reserved
+ * @copyright 2018-2025 Joomlashack.com. All rights reserved
  * @license   http://www.gnu.org/licenses/gpl.html GNU/GPL
  *
  * This file is part of ShackAnalytics-Pro.
