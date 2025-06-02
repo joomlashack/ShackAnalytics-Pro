@@ -23,14 +23,14 @@
  * along with ShackAnalytics-Pro.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-defined('_JEXEC') or die();
-
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Cache\Controller\CallbackController;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\Registry\Registry;
+
+defined('_JEXEC') or die();
 
 class plgSystemPixanalytic extends CMSPlugin
 {
@@ -48,7 +48,10 @@ class plgSystemPixanalytic extends CMSPlugin
      * @var bool
      */
     protected static $enabled = null;
-
+    /**
+     * @var CMSApplication
+     */
+    protected $app = null;
     /**
      * @var object[]
      */
@@ -78,6 +81,234 @@ class plgSystemPixanalytic extends CMSPlugin
                 }
             }
         }
+    }
+
+    /**
+     * @return bool
+     */
+    protected function isEnabled(): bool
+    {
+        if (static::$enabled === null) {
+            if ($this->app->isClient('administrator') || JDEBUG) {
+                static::$enabled = false;
+            } else {
+                static::$enabled = true;
+            }
+        }
+
+        return static::$enabled;
+    }
+
+    /**
+     * @TODO: This method sucks
+     *
+     * @param string $option
+     * @param ?bool  $strict
+     *
+     * @return mixed|stdClass
+     */
+    protected static function getComponent(string $option, ?bool $strict = false)
+    {
+        if (!isset(static::$components[$option])) {
+            if (static::load($option)) {
+                $result = static::$components[$option];
+
+            } else {
+                $result = (object)[
+                    'enabled' => !$strict,
+                    'params'  => new Registry(),
+                ];
+            }
+
+        } else {
+            $result = static::$components[$option];
+        }
+
+        if (is_string($result->params)) {
+            static::$components[$option]->params = new Registry(static::$components[$option]->params);
+        }
+
+        return $result;
+    }
+
+    /**
+     * @param string $option
+     *
+     * @return bool
+     */
+    protected static function load(string $option): bool
+    {
+        $db    = Factory::getDbo();
+        $query = $db->getQuery(true)
+            ->select('extension_id AS id, element AS "option", params, enabled')
+            ->from('#__extensions')
+            ->where($db->quoteName('type') . ' = ' . $db->quote('component'));
+        $db->setQuery($query);
+
+        /** @var CallbackController $cache */
+        $cache = Factory::getCache('_system');
+
+        try {
+            $components = $cache->get([$db, 'loadObjectList'], ['option'], $option, false);
+
+            /**
+             * Verify $components is an array, some cache handlers return an object even though
+             * the original was a single object array.
+             */
+            if (is_array($components)) {
+                static::$components = $components;
+
+            } else {
+                static::$components[$option] = $components;
+            }
+
+        } catch (RuntimeException $e) {
+            /*
+             * Fatal error
+             * @TODO: Are we supposed to do something?
+             */
+
+            return false;
+        }
+
+        if (empty(static::$components[$option])) {
+            /*
+             * Fatal error
+             * @TODO: Are we supposed to do something?
+             */
+
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Get all the tags that apply to the current context
+     *
+     * @return object[]
+     */
+    protected function getTags(): array
+    {
+        if ($this->currentTags === null) {
+            $this->currentTags = [];
+
+            $tagIds = [];
+
+            $db    = Factory::getDbo();
+            $input = $this->app->input;
+
+            $context = $input->getCmd('option') . '.' . $input->getCmd('view');
+            if ($context == 'com_content.article') {
+                $id    = $input->getInt('id');
+                $query = $db->getQuery(true)
+                    ->select('tbl.pixtracker_tag_id')
+                    ->from('#__pixtracker_content AS tbl')
+                    ->where('tbl.content_id = ' . $id);
+
+                $tagIds[] = (int)$db->setQuery($query)->loadResult();
+            }
+
+            $menu = $this->app->getMenu()->getActive();
+            if ($menu) {
+                $query = $db->getQuery(true)
+                    ->select('tbl.pixtracker_tag_id')
+                    ->from('#__pixtracker_content AS tbl')
+                    ->where('tbl.menu_id = ' . $menu->id);
+
+                $tagIds[] = (int)$db->setQuery($query)->loadResult();
+            }
+
+            $params = ComponentHelper::getParams('com_pixtracker');
+
+            if ($defaultIds = $params->get('default_id', [])) {
+                $tagIds = array_merge($tagIds, $defaultIds);
+            }
+
+            if ($tagIds = array_values(array_filter(array_unique(array_map('intval', $tagIds))))) {
+                $query = $db->getQuery(true)
+                    ->select('*')
+                    ->from('#__pixtracker_tags AS tbl')
+                    ->where([
+                        sprintf(
+                            'tbl.pixtracker_tag_id IN (%s)',
+                            join(',', $tagIds)
+                        ),
+                        'tbl.state = 1',
+                    ]);
+
+                $this->currentTags = $db->setQuery($query)->loadObjectList();
+            }
+
+        }
+
+        return $this->currentTags;
+    }
+
+    /**
+     * Normalizes params and returns it.
+     * Set defaults if param is not set.
+     *
+     * @return object
+     */
+    protected function getParams(): object
+    {
+        $params = (object)[];
+
+        // Name should be the same as in prev versions
+        $params->classicAccountId = trim($this->params->get('account_id', ''));
+
+        $params->universalAccountId = trim($this->params->get('universal_account_id', ''));
+
+        $params->meassureID = trim($this->params->get('measure_id', ''));
+        $params->ga4        = $this->params->get('analytics_mode') == 'ga4';
+
+        // Checking GA version
+        // Classic
+        // Update proofing version checks
+        if ($this->params->get('classic_mode_enabled') == '1') {
+            $params->classicModeEnabled = $this->params->get('classic_mode_enabled') == '1';
+        } else {
+            $params->classicModeEnabled = $this->params->get('analytics_mode') == 'classic';
+        }
+
+        // Universal
+        // Update proofing version checks
+        if ($this->params->get('universal_mode_enabled') == '1') {
+            $params->universalModeEnabled = $this->params->get('universal_mode_enabled') == '1';
+        } else {
+            $params->universalModeEnabled = $this->params->get('analytics_mode') == 'universal';
+        }
+
+        // Is enchanced attribution on? Default is OFF.
+        $params->enchancedAttributionEnabled = $this->params->get('enchanced_attribution_enabled') == '1';
+
+        // If there is Universal analytics
+        $arr = explode('.', $_SERVER['HTTP_HOST']);
+        if (count($arr) > 1) {
+            $topLevelDomain = $arr[count($arr) - 2] . '.' . $arr[count($arr) - 1];
+        } else {
+            $topLevelDomain = $arr[0];
+        }
+
+        // Is enchanced attribution on? Default is OFF.
+        $params->classicCookieDomain = trim($this->params->get('classic_cookie_domain', ''));
+        if ($params->classicCookieDomain == '') {
+            $params->classicCookieDomain = null;
+        }
+
+        $params->universalCookieDomain = trim($this->params->get('universal_cookie_domain', ''));
+        if ($params->universalCookieDomain == '') {
+            $params->universalCookieDomain = $topLevelDomain;
+        }
+
+        $params->ipAsClientId = $this->params->get('ip_as_clientid') == '1';
+
+        $params->anonymizeIp = ($this->params->get('anonymize_ip') == '1')
+            ? "_pixGAnalytics('set', 'anonymizeIp', true);\n"
+            : '';
+
+        return $params;
     }
 
     /**
@@ -201,84 +432,6 @@ JSCRIPT;
     }
 
     /**
-     * @param string $search
-     * @param string $replace
-     * @param string $subject
-     *
-     * @return string|string[]
-     */
-    protected function strLReplace(string $search, string $replace, string $subject)
-    {
-        return preg_replace('~(.*)' . preg_quote($search, '~') . '~', '$1' . $replace, $subject, 1);
-    }
-
-    /**
-     * Normalizes params and returns it.
-     * Set defaults if param is not set.
-     *
-     * @return object
-     */
-    protected function getParams(): object
-    {
-        $params = (object)[];
-
-        // Name should be the same as in prev versions
-        $params->classicAccountId = trim($this->params->get('account_id', ''));
-
-        $params->universalAccountId = trim($this->params->get('universal_account_id', ''));
-
-        $params->meassureID = trim($this->params->get('measure_id', ''));
-        $params->ga4        = $this->params->get('analytics_mode') == 'ga4';
-
-        // Checking GA version
-        // Classic
-        // Update proofing version checks
-        if ($this->params->get('classic_mode_enabled') == '1') {
-            $params->classicModeEnabled = $this->params->get('classic_mode_enabled') == '1';
-        } else {
-            $params->classicModeEnabled = $this->params->get('analytics_mode') == 'classic';
-        }
-
-        // Universal
-        // Update proofing version checks
-        if ($this->params->get('universal_mode_enabled') == '1') {
-            $params->universalModeEnabled = $this->params->get('universal_mode_enabled') == '1';
-        } else {
-            $params->universalModeEnabled = $this->params->get('analytics_mode') == 'universal';
-        }
-
-        // Is enchanced attribution on? Default is OFF.
-        $params->enchancedAttributionEnabled = $this->params->get('enchanced_attribution_enabled') == '1';
-
-        // If there is Universal analytics
-        $arr = explode('.', $_SERVER['HTTP_HOST']);
-        if (count($arr) > 1) {
-            $topLevelDomain = $arr[count($arr) - 2] . '.' . $arr[count($arr) - 1];
-        } else {
-            $topLevelDomain = $arr[0];
-        }
-
-        // Is enchanced attribution on? Default is OFF.
-        $params->classicCookieDomain = trim($this->params->get('classic_cookie_domain', ''));
-        if ($params->classicCookieDomain == '') {
-            $params->classicCookieDomain = null;
-        }
-
-        $params->universalCookieDomain = trim($this->params->get('universal_cookie_domain', ''));
-        if ($params->universalCookieDomain == '') {
-            $params->universalCookieDomain = $topLevelDomain;
-        }
-
-        $params->ipAsClientId = $this->params->get('ip_as_clientid') == '1';
-
-        $params->anonymizeIp = ($this->params->get('anonymize_ip') == '1')
-            ? "_pixGAnalytics('set', 'anonymizeIp', true);\n"
-            : '';
-
-        return $params;
-    }
-
-    /**
      * @return string
      * @throws Exception
      */
@@ -294,164 +447,14 @@ JSCRIPT;
     }
 
     /**
-     * @TODO: This method sucks
+     * @param string $search
+     * @param string $replace
+     * @param string $subject
      *
-     * @param string $option
-     * @param ?bool  $strict
-     *
-     * @return mixed|stdClass
+     * @return string|string[]
      */
-    protected static function getComponent(string $option, ?bool $strict = false)
+    protected function strLReplace(string $search, string $replace, string $subject)
     {
-        if (!isset(static::$components[$option])) {
-            if (static::load($option)) {
-                $result = static::$components[$option];
-
-            } else {
-                $result = (object)[
-                    'enabled' => !$strict,
-                    'params'  => new Registry()
-                ];
-            }
-
-        } else {
-            $result = static::$components[$option];
-        }
-
-        if (is_string($result->params)) {
-            static::$components[$option]->params = new Registry(static::$components[$option]->params);
-        }
-
-        return $result;
-    }
-
-    /**
-     * @param string $option
-     *
-     * @return bool
-     */
-    protected static function load(string $option): bool
-    {
-        $db    = Factory::getDbo();
-        $query = $db->getQuery(true)
-            ->select('extension_id AS id, element AS "option", params, enabled')
-            ->from('#__extensions')
-            ->where($db->quoteName('type') . ' = ' . $db->quote('component'));
-        $db->setQuery($query);
-
-        /** @var CallbackController $cache */
-        $cache = Factory::getCache('_system');
-
-        try {
-            $components = $cache->get([$db, 'loadObjectList'], ['option'], $option, false);
-
-            /**
-             * Verify $components is an array, some cache handlers return an object even though
-             * the original was a single object array.
-             */
-            if (is_array($components)) {
-                static::$components = $components;
-
-            } else {
-                static::$components[$option] = $components;
-            }
-
-        } catch (RuntimeException $e) {
-            /*
-             * Fatal error
-             * @TODO: Are we supposed to do something?
-             */
-
-            return false;
-        }
-
-        if (empty(static::$components[$option])) {
-            /*
-             * Fatal error
-             * @TODO: Are we supposed to do something?
-             */
-
-            return false;
-        }
-
-        return true;
-    }
-
-    /**
-     * @return bool
-     */
-    protected function isEnabled(): bool
-    {
-        if (static::$enabled === null) {
-            if ($this->app->isClient('administrator') || JDEBUG) {
-                static::$enabled = false;
-            } else {
-                static::$enabled = true;
-            }
-        }
-
-        return static::$enabled;
-    }
-
-    /**
-     * Get all the tags that apply to the current context
-     *
-     * @return object[]
-     */
-    protected function getTags(): array
-    {
-        if ($this->currentTags === null) {
-            $this->currentTags = [];
-
-            $tagIds = [];
-
-            $db    = Factory::getDbo();
-            $input = $this->app->input;
-
-            $context = $input->getCmd('option') . '.' . $input->getCmd('view');
-            if ($context == 'com_content.article') {
-                $id    = $input->getInt('id');
-                $query = $db->getQuery(true)
-                    ->select('tbl.pixtracker_tag_id')
-                    ->from('#__pixtracker_content AS tbl')
-                    ->where('tbl.content_id = ' . $id);
-
-                $tagIds[] = (int)$db->setQuery($query)->loadResult();
-            }
-
-            $menu = $this->app->getMenu()->getActive();
-            if ($menu) {
-                $query = $db->getQuery(true)
-                    ->select('tbl.pixtracker_tag_id')
-                    ->from('#__pixtracker_content AS tbl')
-                    ->where('tbl.menu_id = ' . $menu->id);
-
-                $tagIds[] = (int)$db->setQuery($query)->loadResult();
-            }
-
-            $params = ComponentHelper::getParams('com_pixtracker');
-
-            if ($defaultIds = $params->get('default_id', [])) {
-                $tagIds = array_merge($tagIds, $defaultIds);
-            }
-
-            if ($tagIds = array_values(array_filter(array_unique(array_map('intval', $tagIds))))) {
-                $query = $db->getQuery(true)
-                    ->select('*')
-                    ->from('#__pixtracker_tags AS tbl')
-                    ->where([
-                        sprintf(
-                            'tbl.pixtracker_tag_id IN (%s)',
-                            join(',', $tagIds)
-                        ),
-                        'tbl.state = 1'
-                    ]);
-
-                $this->currentTags = $db->setQuery($query)->loadObjectList();
-            }
-
-        }
-
-        return $this->currentTags;
+        return preg_replace('~(.*)' . preg_quote($search, '~') . '~', '$1' . $replace, $subject, 1);
     }
 }
