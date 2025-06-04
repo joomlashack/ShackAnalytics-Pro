@@ -69,7 +69,7 @@ class plgSystemPixanalytic extends CMSPlugin
             && self::getComponent('com_pixtracker', true)->enabled
         ) {
             if ($tags = $this->getTags()) {
-                $doc = Factory::getDocument();
+                $doc = $this->app->getDocument();
 
                 foreach ($tags as $tag) {
                     if ($tag->head_script) {
@@ -90,7 +90,11 @@ class plgSystemPixanalytic extends CMSPlugin
     protected function isEnabled(): bool
     {
         if (static::$enabled === null) {
-            if ($this->app->isClient('administrator') || JDEBUG) {
+            if (
+                JDEBUG
+                || $this->app->isClient('administrator')
+                || $this->app->getDocument()->getType() != 'html'
+            ) {
                 static::$enabled = false;
             } else {
                 static::$enabled = true;
@@ -318,7 +322,7 @@ class plgSystemPixanalytic extends CMSPlugin
      */
     public function onAfterRender(): void
     {
-        if ($this->app->isClient('administrator') || JDEBUG) {
+        if ($this->isEnabled() == false) {
             return;
         }
 
