@@ -7,8 +7,8 @@
     <copyright>Copyright 2018-2025 Joomlashack.com. All rights reserved.</copyright>
     <license>GNU GPL; see LICENSE file</license>
     <description>COM_PIXTRACKER_XML_DESCRIPTION</description>
-    <version>2.0.4</version>
-    <creationDate>June 09 2025</creationDate>
+    <version>2.0.5</version>
+    <creationDate>August 07 2025</creationDate>
     <variant>PRO</variant>
 
     <scriptfile>script.installer.php</scriptfile>
